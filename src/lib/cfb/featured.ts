@@ -4,43 +4,43 @@ import type { ScheduleGame } from "./types";
  * Board chrome week (Rankings / home PageHead). Ranking *rows* stay
  * `season = 2026 AND week = 0` — that is what queries read.
  */
-export const BOARD_WEEK = 13;
+export const BOARD_WEEK = 14;
 
 /**
- * Last stamped AP ballot on the live board: Week 12 AP (Nov. 16), ESPN rankings API
- * (25/25 ranks, records, points; no ties; through games Nov. 14).
- * Source: data/week12_ap_top25_2026.json (migration 0112).
+ * Last stamped AP ballot on the live board: Week 13 AP (Nov. 22), ESPN rankings API with an
+ * NCAA.com cross-check (25/25 ranks, records, points; no ties; through games Nov. 21).
+ * Source: data/week13_ap_top25_2026.json (migration 0120).
  */
 export const AP_STAMP = {
-  week: 12,
-  asOf: "Nov. 16",
-  label: "Week 12 AP",
-  columnHint: "W12 stamp",
-  vsHx: "the last stamped AP poll (Week 12, Nov. 16)",
-  lede: "AP is the last stamped poll (Week 12, Nov. 16). CFP is the committee ranking of Nov. 17.",
+  week: 13,
+  asOf: "Nov. 22",
+  label: "Week 13 AP",
+  columnHint: "W13 stamp",
+  vsHx: "the last stamped AP poll (Week 13, Nov. 22)",
+  lede: "AP is the last stamped poll (Week 13, Nov. 22). CFP is the committee ranking of Nov. 24.",
 } as const;
 
 /**
  * Last stamped CFP committee ranking (top 25), ESPN rankings API with an NCAA.com
- * (25/25 ranks and records). Source: data/cfp_rankings_2026_11_17.json (0112).
+ * (25/25 ranks and records). Source: data/cfp_rankings_2026_11_24.json (0120).
  * The committee's number, not HASHMARK's — HX stays the only rating.
  */
 export const CFP_STAMP = {
-  release: "2026-11-17",
-  asOf: "Nov. 17",
-  label: "CFP rankings · Nov. 17",
-  columnHint: "Committee · Nov. 17",
+  release: "2026-11-24",
+  asOf: "Nov. 24",
+  label: "CFP rankings · Nov. 24",
+  columnHint: "Committee · Nov. 24",
 } as const;
 
 /**
- * Featured kick reads the HASHMARK Week 13 slate (`/schedule?w=13`).
- * Board chrome is Week 13. Live ratings are HX 2026.8 (weekly refit). The Week 12 tape
+ * Featured kick reads the HASHMARK Week 14 slate (`/schedule?w=14`).
+ * Board chrome is Week 14. Live ratings are HX 2026.8 (weekly refit). The Week 13 tape
  * grades the pregame HX 2026.8 locks. Make the 12 is the HX 2026.8
  * 10k table (make-field only on free chrome). Home desk aligns to the
- * Week 13 pin (Auburn @ Alabama), matching `/schedule?w=13` featured —
+ * Week 14 pin (Texas @ Georgia, SEC Championship), matching `/schedule?w=14` featured —
  * not the earliest kick. FCS rows are never featured. Never invent Vegas.
  */
-export const FEATURED_SLATE_WEEK = 13;
+export const FEATURED_SLATE_WEEK = 14;
 
 /** Thursday night flag: Colorado at Georgia Tech, Bobby Dodd. */
 export const WEEK1_FLAG = {
@@ -187,11 +187,25 @@ export const WEEK12_FEATURED = {
  * Week 13 slate with a CLEAR kick + TV, on the 2026-11-22 refit board).
  * Sat 2026-11-28 18:30 CT · ABC (ESPN scoreboard; migration 0111).
  * Vegas blank: CFBD lists DraftKings only for Week 13 (no Bovada), so no two-book exact match.
- * Home desk FEATURED_SLATE_WEEK is 13.
+ * Historical pin (FINAL). Home desk FEATURED_SLATE_WEEK is 14.
  */
 export const WEEK13_FEATURED = {
   homeSlug: "alabama",
   awaySlug: "auburn",
+} as const;
+
+/**
+ * Saturday ABC: Texas vs. Georgia, the SEC Championship at Mercedes-Benz Stadium (Atlanta, neutral).
+ * Schedule-page pin for `/schedule?w=14` and the home desk featured card (best combined HX 2026.8
+ * rank on the Week 14 title-game slate, with a CLEAR kick + TV, on the 2026-11-29 refit board).
+ * Sat 2026-12-05 15:00 CT (4 p.m. ET) · ABC (ESPN scoreboard; NCAA.com cross-check; migration 0119).
+ * Georgia is the listed home team (ESPN). Vegas blank: CFBD lists no line for this card and
+ * ESPN's only book is DraftKings, so no two-book exact match.
+ * Home desk FEATURED_SLATE_WEEK is 14.
+ */
+export const WEEK14_FEATURED = {
+  homeSlug: "georgia",
+  awaySlug: "texas",
 } as const;
 
 
@@ -254,8 +268,8 @@ export function selectFeaturedKick<
 }
 
 /**
- * Board featured for the live featured slate (Week 13).
- * Prefers the Week 13 pin (Auburn @ Alabama) via
+ * Board featured for the live featured slate (Week 14).
+ * Prefers the Week 14 pin (Texas @ Georgia) via
  * `selectWeekScopedFeatured(FEATURED_SLATE_WEEK, …)`. Falls back to the
  * earliest upcoming kick only when the pin is missing or FINAL.
  * Week 2–5 Research pins stay historical helpers. Never a FINAL. Never
@@ -317,6 +331,12 @@ export function isAuburnAtAlabama(
   return g.homeSlug === WEEK13_FEATURED.homeSlug && g.awaySlug === WEEK13_FEATURED.awaySlug;
 }
 
+export function isTexasAtGeorgia(
+  g: Pick<ScheduleGame, "homeSlug" | "awaySlug">,
+): boolean {
+  return g.homeSlug === WEEK14_FEATURED.homeSlug && g.awaySlug === WEEK14_FEATURED.awaySlug;
+}
+
 export function isLsuAtTennessee(
   g: Pick<ScheduleGame, "homeSlug" | "awaySlug">,
 ): boolean {
@@ -329,8 +349,8 @@ export function isLsuAtTennessee(
  * kicks earlier. Week 6 pins Iowa State @ BYU (CLEAR), even though midweek
  * cards kick earlier. Week 7 pins Alabama @ Tennessee. Week 8 pins Ole Miss @ Texas.
  * Week 9 pins Ohio State @ USC. Week 10 pins Oregon @ Ohio State.
- * Week 11 pins Michigan @ Oregon. Week 12 pins LSU @ Tennessee. Week 13 pins Auburn @ Alabama.
- * The homepage desk uses FEATURED_SLATE_WEEK (13) and the same Week 13 pin via
+ * Week 11 pins Michigan @ Oregon. Week 12 pins LSU @ Tennessee. Week 13 pins Auburn @ Alabama. Week 14 pins Texas @ Georgia (SEC Championship).
+ * The homepage desk uses FEATURED_SLATE_WEEK (14) and the same Week 14 pin via
  * `selectBoardFeaturedKick`. Never invents a matchup.
  */
 export function selectWeekScopedFeatured<
@@ -364,6 +384,9 @@ export function selectWeekScopedFeatured<
   }
   if (week === 13) {
     return slate.find((g) => !g.isFcs && g.status !== "final" && isAuburnAtAlabama(g)) ?? null;
+  }
+  if (week === 14) {
+    return slate.find((g) => !g.isFcs && g.status !== "final" && isTexasAtGeorgia(g)) ?? null;
   }
   return null;
 }

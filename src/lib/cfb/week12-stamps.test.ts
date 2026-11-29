@@ -86,8 +86,8 @@ describe("Week 12 FBS–FBS kick / TV (0101)", () => {
   });
 
   it("pins the Week 12 featured LSU @ Tennessee card: Sat 14:30 CT · ABC · Vegas blank", () => {
-    assert.equal(BOARD_WEEK, 13);
-    assert.equal(FEATURED_SLATE_WEEK, 13);
+    assert.equal(BOARD_WEEK, 14);
+    assert.equal(FEATURED_SLATE_WEEK, 14);
     assert.equal(WEEK12_FEATURED.homeSlug, "tennessee");
     assert.equal(WEEK12_FEATURED.awaySlug, "lsu");
     const g = pack.games.find((r) => r.home_slug === "tennessee" && r.away_slug === "lsu");
@@ -333,8 +333,8 @@ describe("Week 13 FBS–FBS kick / TV / Vegas (0111)", () => {
   });
 
   it("pins the Week 13 featured Auburn @ Alabama card: Sat 18:30 CT · ABC · Vegas blank", () => {
-    assert.equal(BOARD_WEEK, 13);
-    assert.equal(FEATURED_SLATE_WEEK, 13);
+    assert.equal(BOARD_WEEK, 14);
+    assert.equal(FEATURED_SLATE_WEEK, 14);
     assert.equal(WEEK13_FEATURED.homeSlug, "alabama");
     assert.equal(WEEK13_FEATURED.awaySlug, "auburn");
     const g = pack13.games.find((r) => r.home_slug === "alabama" && r.away_slug === "auburn");
@@ -372,10 +372,10 @@ describe("Week 12 AP (Nov. 16) + CFP committee (Nov. 17) stamp (0112)", () => {
     assert.doesNotMatch(body, /hx_|make_field|win_title|truncate|games/i);
   });
 
-  it("is the live chrome", () => {
-    assert.equal(AP_STAMP.week, 12);
-    assert.equal(AP_STAMP.asOf, "Nov. 16");
-    assert.equal(CFP_STAMP.release, "2026-11-17");
+  it("was superseded on the chrome by the Week 13 AP + Nov. 24 CFP stamp (0120)", () => {
+    assert.equal(AP_STAMP.week, 13);
+    assert.equal(AP_STAMP.asOf, "Nov. 22");
+    assert.equal(CFP_STAMP.release, "2026-11-24");
   });
 });
 

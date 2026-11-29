@@ -10,10 +10,10 @@ export function parseScheduleView(value: unknown): ScheduleView {
 }
 
 /** Last schedule week the site serves (bowls/CFP live elsewhere). Mirrors HASHMARK_MAX_WEEK in queries.ts. */
-export const SCHEDULE_MAX_WEEK = 13;
+export const SCHEDULE_MAX_WEEK = 15;
 
 /**
- * ?w= parser for /schedule. Integer weeks clamp into 0..max (w=99 → 13, w=-1 → 0);
+ * ?w= parser for /schedule. Integer weeks clamp into 0..max (w=99 → 15, w=-1 → 0);
  * anything else (abc, 1.5, empty) is undefined so the caller falls back to the current week.
  * The router merges raw search params into deps, so the loader must run this too.
  */

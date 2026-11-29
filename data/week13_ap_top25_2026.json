@@ -1,0 +1,252 @@
+{
+  "product": "AP Top 25 stamp pack",
+  "poll": "AP",
+  "season": 2026,
+  "poll_week": 13,
+  "as_of": "2026-11-22",
+  "as_of_label": "Week 13 AP · Nov. 22",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings (AP Top 25 Week 13, 2026-11-22)",
+  "source_secondary": "NCAA.com rankings API cross-check (25/25 ranks, records, points; through games Nov. 21)",
+  "ties": [],
+  "scope": "AP ranks + chrome only",
+  "previous_rank_note": "previous_rank is the Week 12 AP rank from data/week12_ap_top25_2026.json; null = unranked",
+  "dropped": [
+    {
+      "school": "Kentucky",
+      "slug": "kentucky",
+      "previous_rank": 17
+    },
+    {
+      "school": "Memphis",
+      "slug": "memphis",
+      "previous_rank": 24
+    }
+  ],
+  "teams": [
+    {
+      "rank": 1,
+      "school": "Georgia",
+      "slug": "georgia",
+      "record": "10-1",
+      "previous_rank": 1,
+      "first_place_votes": 56,
+      "points": 1711
+    },
+    {
+      "rank": 2,
+      "school": "Utah",
+      "slug": "utah",
+      "record": "11-0",
+      "previous_rank": 2,
+      "first_place_votes": 12,
+      "points": 1662
+    },
+    {
+      "rank": 3,
+      "school": "Notre Dame",
+      "slug": "notre-dame",
+      "record": "10-1",
+      "previous_rank": 3,
+      "first_place_votes": 1,
+      "points": 1591
+    },
+    {
+      "rank": 4,
+      "school": "Miami",
+      "slug": "miami",
+      "record": "10-1",
+      "previous_rank": 5,
+      "first_place_votes": 0,
+      "points": 1491
+    },
+    {
+      "rank": 5,
+      "school": "Texas",
+      "slug": "texas",
+      "record": "9-2",
+      "previous_rank": 8,
+      "first_place_votes": 0,
+      "points": 1392
+    },
+    {
+      "rank": 6,
+      "school": "Alabama",
+      "slug": "alabama",
+      "record": "9-2",
+      "previous_rank": 7,
+      "first_place_votes": 0,
+      "points": 1352
+    },
+    {
+      "rank": 7,
+      "school": "Tennessee",
+      "slug": "tennessee",
+      "record": "9-2",
+      "previous_rank": 9,
+      "first_place_votes": 0,
+      "points": 1317
+    },
+    {
+      "rank": 8,
+      "school": "Wake Forest",
+      "slug": "wake-forest",
+      "record": "10-1",
+      "previous_rank": 10,
+      "first_place_votes": 0,
+      "points": 1264
+    },
+    {
+      "rank": 9,
+      "school": "Texas Tech",
+      "slug": "texas-tech",
+      "record": "10-1",
+      "previous_rank": 11,
+      "first_place_votes": 0,
+      "points": 1166
+    },
+    {
+      "rank": 10,
+      "school": "UCLA",
+      "slug": "ucla",
+      "record": "10-1",
+      "previous_rank": 4,
+      "first_place_votes": 0,
+      "points": 1156
+    },
+    {
+      "rank": 11,
+      "school": "BYU",
+      "slug": "byu",
+      "record": "9-2",
+      "previous_rank": 12,
+      "first_place_votes": 0,
+      "points": 1030
+    },
+    {
+      "rank": 12,
+      "school": "Indiana",
+      "slug": "indiana",
+      "record": "9-2",
+      "previous_rank": 6,
+      "first_place_votes": 0,
+      "points": 958
+    },
+    {
+      "rank": 13,
+      "school": "Iowa",
+      "slug": "iowa",
+      "record": "9-2",
+      "previous_rank": 13,
+      "first_place_votes": 0,
+      "points": 912
+    },
+    {
+      "rank": 14,
+      "school": "Oregon",
+      "slug": "oregon",
+      "record": "8-3",
+      "previous_rank": 14,
+      "first_place_votes": 0,
+      "points": 865
+    },
+    {
+      "rank": 15,
+      "school": "USC",
+      "slug": "usc",
+      "record": "8-3",
+      "previous_rank": 18,
+      "first_place_votes": 0,
+      "points": 699
+    },
+    {
+      "rank": 16,
+      "school": "Arizona",
+      "slug": "arizona",
+      "record": "8-3",
+      "previous_rank": 19,
+      "first_place_votes": 0,
+      "points": 665
+    },
+    {
+      "rank": 17,
+      "school": "Houston",
+      "slug": "houston",
+      "record": "8-3",
+      "previous_rank": 20,
+      "first_place_votes": 0,
+      "points": 570
+    },
+    {
+      "rank": 18,
+      "school": "Louisville",
+      "slug": "louisville",
+      "record": "8-3",
+      "previous_rank": 21,
+      "first_place_votes": 0,
+      "points": 565
+    },
+    {
+      "rank": 19,
+      "school": "Oklahoma",
+      "slug": "oklahoma",
+      "record": "7-4",
+      "previous_rank": null,
+      "first_place_votes": 0,
+      "points": 341
+    },
+    {
+      "rank": 20,
+      "school": "Florida",
+      "slug": "florida",
+      "record": "7-4",
+      "previous_rank": 23,
+      "first_place_votes": 0,
+      "points": 310
+    },
+    {
+      "rank": 21,
+      "school": "Liberty",
+      "slug": "liberty",
+      "record": "10-1",
+      "previous_rank": 22,
+      "first_place_votes": 0,
+      "points": 294
+    },
+    {
+      "rank": 22,
+      "school": "Boise State",
+      "slug": "boise-state",
+      "record": "9-2",
+      "previous_rank": 15,
+      "first_place_votes": 0,
+      "points": 207
+    },
+    {
+      "rank": 23,
+      "school": "Ole Miss",
+      "slug": "ole-miss",
+      "record": "7-4",
+      "previous_rank": 25,
+      "first_place_votes": 0,
+      "points": 200
+    },
+    {
+      "rank": 24,
+      "school": "Missouri",
+      "slug": "missouri",
+      "record": "7-4",
+      "previous_rank": null,
+      "first_place_votes": 0,
+      "points": 125
+    },
+    {
+      "rank": 25,
+      "school": "Ohio State",
+      "slug": "ohio-state",
+      "record": "7-4",
+      "previous_rank": 16,
+      "first_place_votes": 0,
+      "points": 112
+    }
+  ]
+}

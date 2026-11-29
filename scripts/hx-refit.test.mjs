@@ -199,7 +199,8 @@ describe("2026 FBS newcomers (0093): North Dakota State and Sacramento State", (
     const awaitingLock = (g) => g.home === "san-jose-state" && g.away === "north-dakota-state";
     assert.ok(rated.filter((g) => !awaitingLock(g)).every((g) => g.lock_home_hx != null), "post-join FINALs carry their pregame HX lock");
     assert.ok(rated.some((g) => g.home === "hawaii" && g.away === "north-dakota-state"), "NDSU @ Hawaiʻi (0100) is a rated FINAL");
-    assert.equal(rated.length + games.filter((g) => g.status === "scheduled" && !g.hx_unrated).length, 4);
+    // 4 rated FBS games before 0119 + NDSU @ New Mexico (Mountain West Championship, Fri Dec 4; 0119).
+    assert.equal(rated.length + games.filter((g) => g.status === "scheduled" && !g.hx_unrated).length, 5);
     const { FCS_STUB_GAMES } = await import("../src/lib/cfb/fcs-stubs.ts");
     assert.equal(FCS_STUB_GAMES.filter((s) => /^(North Dakota State|Sacramento State)/.test(s.opponentLabel)).length, 0);
     const refitFile = JSON.parse(readFileSync(join(ROOT, REFIT_PATH), "utf8"));

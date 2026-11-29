@@ -930,23 +930,34 @@ describe("prebuilt deploy artifacts", () => {
     assert.match(text, /Soft-cal FLAG/);
     assert.doesNotMatch(text, /The board is posted/);
   });
-  // BEGIN week13-board-test
-  it("includes the Week 13 board, Week 12 tape, 0111 Week 13 kicks, 0109 Sunday sweep, and 0112 Week 12 AP/CFP in committed output", () => {
+  it("includes the Week 13 board migrations (0109 Sunday sweep, 0111 Week 13 kicks, 0112 Week 12 AP/CFP) in committed output", () => {
     const text = corpus();
     assert.match(text, /0109_week12_sun_finals/);
     assert.match(text, /0111_week13_kick_tv/);
     assert.match(text, /0112_week12_ap_cfp_rankings/);
     assert.match(text, /kickoff_at = timestamptz '2026-11-28 18:30:00-06'/);
     assert.match(text, /week12_tape_2026/);
-    assert.match(text, /50\/66/);
-    assert.match(text, /Week 12 tape/);
-    assert.match(text, /Week 13 board/);
-    assert.match(text, /Week 12 AP/);
-    assert.match(text, /W12 stamp/);
     assert.match(text, /Soft-cal FLAG/);
     assert.doesNotMatch(text, /The board is posted/);
   });
-  // END week13-board-test
+  // BEGIN week14-board-test
+  it("includes the Week 14 board, Week 13 tape, 0119 Week 14 title games, 0117 Sunday sweep, 0118 refit, and 0120 Week 13 AP/CFP in committed output", () => {
+    const text = corpus();
+    assert.match(text, /0117_week13_sun_finals/);
+    assert.match(text, /0118_hx_refit_2026_11_29/);
+    assert.match(text, /0119_week14_championship_games/);
+    assert.match(text, /0120_week13_ap_cfp_rankings/);
+    assert.match(text, /timestamptz '2026-12-05 15:00:00-06'/);
+    assert.match(text, /week13_tape_2026/);
+    assert.match(text, /50\/65/);
+    assert.match(text, /Week 13 tape/);
+    assert.match(text, /Week 14 board/);
+    assert.match(text, /Week 13 AP/);
+    assert.match(text, /W13 stamp/);
+    assert.match(text, /Soft-cal FLAG/);
+    assert.doesNotMatch(text, /The board is posted/);
+  });
+  // END week14-board-test
 
   it("includes Week 12 Tuesday FINALs (0104) with exact home/away orientation in committed output", () => {
     const text = corpus();

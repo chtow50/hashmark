@@ -524,8 +524,8 @@ export const listSchedule = createServerFn({ method: "GET" })
   });
 
 
-/** HASHMARK week: Aug 29–30 2026 is Week 0; later dates use games.week (NCAA 1–13). */
-export const HASHMARK_MAX_WEEK = 13;
+/** HASHMARK week: Aug 29–30 2026 is Week 0; later dates use games.week (NCAA 1–13; Week 14 = conference championships, Week 15 = Army–Navy). */
+export const HASHMARK_MAX_WEEK = 15;
 
 export function hashmarkWeekFromRow(kickoffDate: string, ncaaWeek: number): number {
   return kickoffDate <= "2026-08-30" ? 0 : ncaaWeek;

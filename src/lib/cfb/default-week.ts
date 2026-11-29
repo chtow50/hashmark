@@ -2,10 +2,10 @@ import { addDaysYmd } from "./chicago.ts";
 
 /**
  * Regular-season cap. Same bound as `HASHMARK_MAX_WEEK` in queries.ts
- * (weeks 0–13). Kept here so the calendar stays importable in node tests
+ * (weeks 0–15). Kept here so the calendar stays importable in node tests
  * without pulling the server query module.
  */
-export const SCHEDULE_MAX_WEEK = 13;
+export const SCHEDULE_MAX_WEEK = 15;
 
 /**
  * Default schedule week for a Chicago civil date (YYYY-MM-DD).

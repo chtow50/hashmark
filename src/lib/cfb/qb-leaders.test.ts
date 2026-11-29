@@ -117,7 +117,7 @@ describe("QB leaderboard filters and sort direction", () => {
     const secSrc = qualified.filter((q: { slug: string; tepa: number | null }) => confBySlug[q.slug] === "SEC" && q.tepa != null);
     const better = secSrc.filter((q: { tepa: number }) => q.tepa > (reed!.stats.tepa.v as number)).length;
     assert.equal(reed!.rank, better + 1);
-    assert.equal(reed!.stats.tepa.v, 4.3);
+    assert.equal(reed!.stats.tepa.v, 3.6);
     // Near the bottom of the SEC by total EPA, well down the FBS list.
     assert.ok(reed!.rank >= sec.n - 2);
     assert.ok(reed!.fbsRank != null && reed!.fbsRank > reed!.rank);

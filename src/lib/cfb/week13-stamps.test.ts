@@ -1,0 +1,128 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, it } from "node:test";
+import { AP_STAMP, BOARD_WEEK, CFP_STAMP, FEATURED_SLATE_WEEK, WEEK14_FEATURED } from "./featured.ts";
+import { SCHEDULE_MAX_WEEK } from "./schedule-filter.ts";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
+
+describe("Week 13 Saturday-night straggler (0117)", () => {
+  const sql117 = readFileSync(join(root, "migrations/0117_week13_sun_finals.sql"), "utf8");
+
+  it("stamps Hawai'i 16, Sacramento State 13 (ESPN 401864547 STATUS_FINAL) in exact orientation", () => {
+    assert.match(sql117, /Hawai'i 16, Sacramento State 13/);
+    assert.match(sql117, /home_score = 16,\n\s+away_score = 13/);
+    assert.match(sql117, /g\.week = 13/);
+    assert.match(sql117, /h\.slug = 'hawaii' and a\.slug = 'sacramento-state'/);
+    assert.equal((sql117.match(/update games/g) ?? []).length, 1);
+  });
+});
+
+describe("Week 14 conference championships + Week 15 Army–Navy (0119)", () => {
+  const pack = JSON.parse(readFileSync(join(root, "data/week14_fbs_fbs_kick_tv_vegas_2026.json"), "utf8")) as {
+    week: number;
+    n_games: number;
+    n_week14: number;
+    n_week15: number;
+    n_with_vegas: number;
+    n_blank_vegas: number;
+    n_blank_tv: number;
+    n_tbd_kick: number;
+    games: Array<{ espn_event_id: string; week: number; home_slug: string; away_slug: string; kick_ct: string | null; tv: string | null; neutral: boolean }>;
+  };
+  const sql = readFileSync(join(root, "migrations/0119_week14_championship_games.sql"), "utf8");
+  const block = (home: string, away: string) =>
+    sql.split("\n\n").find((b) => b.includes(`h.slug = '${home}' and a.slug = '${away}'`));
+
+  it("inserts 10 Week 14 title games and Army–Navy (Week 15), a CT kick and TV on every card, 0 Vegas, CST offsets", () => {
+    assert.equal(pack.week, 14);
+    assert.equal(pack.n_games, 11);
+    assert.equal(pack.n_week14, 10);
+    assert.equal(pack.n_week15, 1);
+    assert.equal(pack.games.length, 11);
+    assert.equal(pack.n_with_vegas, 0);
+    assert.equal(pack.n_blank_vegas, 11);
+    assert.equal(pack.n_tbd_kick, 0);
+    assert.equal(pack.n_blank_tv, 0);
+    assert.ok(pack.games.every((g) => g.kick_ct && g.tv));
+    assert.equal((sql.match(/insert into games/g) ?? []).length, 11);
+    assert.equal((sql.match(/:00-06'/g) ?? []).length, 11);
+    assert.doesNotMatch(sql, /:00-05'/);
+    assert.equal((sql.match(/null, null, 'scheduled', null, null/g) ?? []).length, 11);
+    assert.doesNotMatch(sql, /hx_rating|win_title|make_field|lock_/);
+    assert.equal((sql.match(/and not exists/g) ?? []).length, 11);
+  });
+
+  it("only real, set matchups: every title game is FBS–FBS and matches ESPN + the conference announcement", () => {
+    const keys = pack.games.map((g) => `${g.away_slug}@${g.home_slug}`).sort();
+    assert.deepEqual(keys, [
+      "indiana@ucla",
+      "jacksonville-state@liberty",
+      "louisiana-tech@georgia-southern",
+      "navy@army",
+      "north-dakota-state@new-mexico",
+      "north-texas@utsa",
+      "san-diego-state@boise-state",
+      "texas-tech@utah",
+      "texas@georgia",
+      "toledo@buffalo",
+      "wake-forest@miami",
+    ]);
+    assert.equal(pack.games.filter((g) => g.week === 15).map((g) => g.home_slug)[0], "army");
+  });
+
+  it("pins the Week 14 featured Texas @ Georgia (SEC Championship): Sat 15:00 CT · ABC · neutral · Vegas blank", () => {
+    assert.equal(BOARD_WEEK, 14);
+    assert.equal(FEATURED_SLATE_WEEK, 14);
+    assert.equal(WEEK14_FEATURED.homeSlug, "georgia");
+    assert.equal(WEEK14_FEATURED.awaySlug, "texas");
+    const g = pack.games.find((r) => r.home_slug === "georgia" && r.away_slug === "texas");
+    assert.equal(g?.kick_ct, "2026-12-05 15:00");
+    assert.equal(g?.tv, "ABC");
+    assert.equal(g?.neutral, true);
+    const b = block("georgia", "texas");
+    assert.ok(b);
+    assert.match(b, /timestamptz '2026-12-05 15:00:00-06'/);
+    assert.match(b, /'ABC'/);
+    assert.match(b, /Mercedes-Benz Stadium/);
+  });
+
+  it("keeps the Mountain West title game on the MW's own announcement: North Dakota State at New Mexico, Fri 20:00 CT FOX", () => {
+    const g = pack.games.find((r) => r.home_slug === "new-mexico" && r.away_slug === "north-dakota-state");
+    assert.equal(g?.kick_ct, "2026-12-04 20:00");
+    assert.equal(g?.tv, "FOX");
+    const b = block("new-mexico", "north-dakota-state");
+    assert.ok(b);
+    assert.match(b, /date '2026-12-04'/);
+  });
+
+  it("schedule serves through Week 15", () => {
+    assert.equal(SCHEDULE_MAX_WEEK, 15);
+    assert.match(readFileSync(join(root, "src/lib/cfb/queries.ts"), "utf8"), /HASHMARK_MAX_WEEK = 15;/);
+  });
+});
+
+describe("Week 13 AP (Nov. 22) + CFP committee (Nov. 24) stamp (0120)", () => {
+  const sql120 = readFileSync(join(root, "migrations/0120_week13_ap_cfp_rankings.sql"), "utf8");
+  const ap = JSON.parse(readFileSync(join(root, "data/week13_ap_top25_2026.json"), "utf8"));
+  const cfp = JSON.parse(readFileSync(join(root, "data/cfp_rankings_2026_11_24.json"), "utf8"));
+
+  it("stamps 25/25 AP and CFP ranks that match the committed packs", () => {
+    assert.equal(ap.teams.length, 25);
+    assert.equal(cfp.teams.length, 25);
+    for (const t of ap.teams) assert.match(sql120, new RegExp(`\\('${t.slug}', ${t.rank}\\)`));
+    for (const t of cfp.teams) assert.match(sql120, new RegExp(`\\('${t.slug}', ${t.rank}\\)`));
+    assert.equal(ap.teams[0].slug, "georgia");
+    assert.equal(cfp.teams[0].slug, "georgia");
+    const body = sql120.split("\n").filter((l) => !l.startsWith("--")).join("\n");
+    assert.doesNotMatch(body, /hx_|make_field|win_title|truncate|games/i);
+  });
+
+  it("is the live chrome", () => {
+    assert.equal(AP_STAMP.week, 13);
+    assert.equal(AP_STAMP.asOf, "Nov. 22");
+    assert.equal(CFP_STAMP.release, "2026-11-24");
+  });
+});

@@ -25,11 +25,16 @@ test("Week 3 ends 2026-09-20 and Week 4 runs through 2026-09-27", () => {
 });
 
 test("later weeks advance by Sunday until the season cap", () => {
-  assert.equal(SCHEDULE_MAX_WEEK, 13);
+  assert.equal(SCHEDULE_MAX_WEEK, 15);
   assert.equal(defaultWeek("2026-10-04"), 5);
   assert.equal(defaultWeek("2026-10-05"), 6);
   assert.equal(defaultWeek("2026-11-29"), 13);
-  assert.equal(defaultWeek("2026-11-30"), 13);
-  assert.equal(defaultWeek("2027-01-01"), 13);
+  // Week 14 = conference championship weekend (Dec 4-5); Week 15 = Army–Navy (Dec 12).
+  assert.equal(defaultWeek("2026-11-30"), 14);
+  assert.equal(defaultWeek("2026-12-05"), 14);
+  assert.equal(defaultWeek("2026-12-06"), 14);
+  assert.equal(defaultWeek("2026-12-07"), 15);
+  assert.equal(defaultWeek("2026-12-12"), 15);
+  assert.equal(defaultWeek("2027-01-01"), 15);
   assert.notEqual(defaultWeek("2026-09-23"), 3);
 });
