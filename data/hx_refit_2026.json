@@ -5,979 +5,979 @@
   "lambda": 2,
   "margin_cap": 28,
   "hfa_elo": 60,
-  "n_finals": 695,
-  "through_week": 12,
-  "last_final_date": "2026-11-21",
+  "n_finals": 760,
+  "through_week": 13,
+  "last_final_date": "2026-11-28",
   "first_live_week": 12,
   "scope": "Stamped FBS–FBS FINALs only; FCS opponents are unrated and excluded.",
-  "migration": "0110_hx_refit_2026_11_22.sql"
+  "migration": "0118_hx_refit_2026_11_29.sql"
  },
  "board": [
   {
    "slug": "georgia",
-   "hx": 7.9777,
+   "hx": 7.7551,
    "rank": 1,
    "pre_hx": 7.888,
    "pre_rank": 1
   },
   {
-   "slug": "alabama",
-   "hx": 6.4857,
-   "rank": 2,
-   "pre_hx": 5.343,
-   "pre_rank": 9
-  },
-  {
    "slug": "texas",
-   "hx": 5.951,
-   "rank": 3,
+   "hx": 6.0283,
+   "rank": 2,
    "pre_hx": 6.382,
    "pre_rank": 5
   },
   {
    "slug": "notre-dame",
-   "hx": 5.8393,
-   "rank": 4,
+   "hx": 5.9808,
+   "rank": 3,
    "pre_hx": 7.086,
    "pre_rank": 3
   },
   {
+   "slug": "alabama",
+   "hx": 5.8579,
+   "rank": 4,
+   "pre_hx": 5.343,
+   "pre_rank": 9
+  },
+  {
    "slug": "tennessee",
-   "hx": 5.6657,
+   "hx": 5.6797,
    "rank": 5,
    "pre_hx": 4.073,
    "pre_rank": 17
   },
   {
-   "slug": "miami",
-   "hx": 5.4161,
-   "rank": 6,
-   "pre_hx": 5.226,
-   "pre_rank": 10
-  },
-  {
    "slug": "utah",
-   "hx": 5.3105,
-   "rank": 7,
+   "hx": 5.3446,
+   "rank": 6,
    "pre_hx": 4.245,
    "pre_rank": 15
   },
   {
+   "slug": "miami",
+   "hx": 5.3374,
+   "rank": 7,
+   "pre_hx": 5.226,
+   "pre_rank": 10
+  },
+  {
    "slug": "lsu",
-   "hx": 5.1359,
+   "hx": 5.2277,
    "rank": 8,
    "pre_hx": 4.022,
    "pre_rank": 20
   },
   {
-   "slug": "oregon",
-   "hx": 5.0064,
-   "rank": 9,
-   "pre_hx": 6.97,
-   "pre_rank": 4
-  },
-  {
    "slug": "ohio-state",
-   "hx": 4.7752,
-   "rank": 10,
+   "hx": 5.0047,
+   "rank": 9,
    "pre_hx": 7.846,
    "pre_rank": 2
   },
   {
    "slug": "ole-miss",
-   "hx": 4.6464,
-   "rank": 11,
+   "hx": 4.7954,
+   "rank": 10,
    "pre_hx": 5.492,
    "pre_rank": 8
   },
   {
+   "slug": "oregon",
+   "hx": 4.5236,
+   "rank": 11,
+   "pre_hx": 6.97,
+   "pre_rank": 4
+  },
+  {
    "slug": "texas-tech",
-   "hx": 4.3136,
+   "hx": 4.4609,
    "rank": 12,
    "pre_hx": 5.917,
    "pre_rank": 7
   },
   {
    "slug": "indiana",
-   "hx": 4.2706,
+   "hx": 4.4295,
    "rank": 13,
    "pre_hx": 4.999,
    "pre_rank": 11
   },
   {
    "slug": "wake-forest",
-   "hx": 4.0628,
+   "hx": 4.3794,
    "rank": 14,
    "pre_hx": -0.261,
    "pre_rank": 71
   },
   {
-   "slug": "louisville",
-   "hx": 3.952,
-   "rank": 15,
-   "pre_hx": 2.979,
-   "pre_rank": 26
-  },
-  {
    "slug": "iowa",
-   "hx": 3.9134,
-   "rank": 16,
+   "hx": 4.3021,
+   "rank": 15,
    "pre_hx": 3.763,
    "pre_rank": 23
   },
   {
-   "slug": "missouri",
-   "hx": 3.7979,
-   "rank": 17,
-   "pre_hx": 4.319,
-   "pre_rank": 14
-  },
-  {
    "slug": "byu",
-   "hx": 3.7857,
-   "rank": 18,
+   "hx": 3.96,
+   "rank": 16,
    "pre_hx": 4.064,
    "pre_rank": 18
   },
   {
-   "slug": "ucla",
-   "hx": 3.7784,
+   "slug": "louisville",
+   "hx": 3.7843,
+   "rank": 17,
+   "pre_hx": 2.979,
+   "pre_rank": 26
+  },
+  {
+   "slug": "missouri",
+   "hx": 3.5894,
+   "rank": 18,
+   "pre_hx": 4.319,
+   "pre_rank": 14
+  },
+  {
+   "slug": "usc",
+   "hx": 3.547,
    "rank": 19,
-   "pre_hx": 1.268,
-   "pre_rank": 48
+   "pre_hx": 3.876,
+   "pre_rank": 22
   },
   {
    "slug": "arizona",
-   "hx": 3.2039,
+   "hx": 3.3769,
    "rank": 20,
    "pre_hx": 2.368,
    "pre_rank": 29
   },
   {
-   "slug": "nebraska",
-   "hx": 3.1824,
+   "slug": "florida",
+   "hx": 3.3382,
    "rank": 21,
-   "pre_hx": 1.989,
-   "pre_rank": 34
+   "pre_hx": 3.506,
+   "pre_rank": 24
   },
   {
    "slug": "oklahoma",
-   "hx": 3.1337,
+   "hx": 3.3043,
    "rank": 22,
    "pre_hx": 4.173,
    "pre_rank": 16
   },
   {
-   "slug": "florida",
-   "hx": 3.0251,
-   "rank": 23,
-   "pre_hx": 3.506,
-   "pre_rank": 24
-  },
-  {
-   "slug": "boise-state",
-   "hx": 2.9539,
-   "rank": 24,
-   "pre_hx": 1.319,
-   "pre_rank": 47
-  },
-  {
-   "slug": "usc",
-   "hx": 2.8661,
-   "rank": 25,
-   "pre_hx": 3.876,
-   "pre_rank": 22
-  },
-  {
-   "slug": "northwestern",
-   "hx": 2.7326,
-   "rank": 26,
-   "pre_hx": 1.758,
-   "pre_rank": 36
-  },
-  {
    "slug": "auburn",
-   "hx": 2.6623,
-   "rank": 27,
+   "hx": 3.2083,
+   "rank": 23,
    "pre_hx": 2.243,
    "pre_rank": 32
   },
   {
-   "slug": "houston",
-   "hx": 2.6621,
-   "rank": 28,
-   "pre_hx": 1.642,
-   "pre_rank": 40
+   "slug": "ucla",
+   "hx": 3.116,
+   "rank": 24,
+   "pre_hx": 1.268,
+   "pre_rank": 48
+  },
+  {
+   "slug": "northwestern",
+   "hx": 2.8914,
+   "rank": 25,
+   "pre_hx": 1.758,
+   "pre_rank": 36
+  },
+  {
+   "slug": "nebraska",
+   "hx": 2.8611,
+   "rank": 26,
+   "pre_hx": 1.989,
+   "pre_rank": 34
+  },
+  {
+   "slug": "boise-state",
+   "hx": 2.8488,
+   "rank": 27,
+   "pre_hx": 1.319,
+   "pre_rank": 47
   },
   {
    "slug": "wisconsin",
-   "hx": 2.4693,
-   "rank": 29,
+   "hx": 2.7224,
+   "rank": 28,
    "pre_hx": 1.05,
    "pre_rank": 51
   },
   {
-   "slug": "texas-am",
-   "hx": 2.4333,
-   "rank": 30,
-   "pre_hx": 6.201,
-   "pre_rank": 6
+   "slug": "houston",
+   "hx": 2.6527,
+   "rank": 29,
+   "pre_hx": 1.642,
+   "pre_rank": 40
   },
   {
    "slug": "baylor",
-   "hx": 2.3973,
-   "rank": 31,
+   "hx": 2.4515,
+   "rank": 30,
    "pre_hx": 0.96,
    "pre_rank": 52
   },
   {
-   "slug": "duke",
-   "hx": 2.3831,
-   "rank": 32,
-   "pre_hx": 1.494,
-   "pre_rank": 43
-  },
-  {
-   "slug": "south-carolina",
-   "hx": 2.3467,
-   "rank": 33,
-   "pre_hx": 2.896,
-   "pre_rank": 27
-  },
-  {
-   "slug": "kentucky",
-   "hx": 2.313,
-   "rank": 34,
-   "pre_hx": 0.248,
-   "pre_rank": 65
-  },
-  {
-   "slug": "oklahoma-state",
-   "hx": 2.2331,
-   "rank": 35,
-   "pre_hx": -1.255,
-   "pre_rank": 90
-  },
-  {
-   "slug": "penn-state",
-   "hx": 2.1196,
-   "rank": 36,
-   "pre_hx": 4.393,
-   "pre_rank": 13
-  },
-  {
    "slug": "washington",
-   "hx": 1.9499,
-   "rank": 37,
+   "hx": 2.443,
+   "rank": 31,
    "pre_hx": 3.352,
    "pre_rank": 25
   },
   {
-   "slug": "smu",
-   "hx": 1.7178,
-   "rank": 38,
-   "pre_hx": 4.035,
-   "pre_rank": 19
+   "slug": "kentucky",
+   "hx": 2.379,
+   "rank": 32,
+   "pre_hx": 0.248,
+   "pre_rank": 65
+  },
+  {
+   "slug": "texas-am",
+   "hx": 2.3033,
+   "rank": 33,
+   "pre_hx": 6.201,
+   "pre_rank": 6
+  },
+  {
+   "slug": "south-carolina",
+   "hx": 2.2251,
+   "rank": 34,
+   "pre_hx": 2.896,
+   "pre_rank": 27
+  },
+  {
+   "slug": "penn-state",
+   "hx": 2.1548,
+   "rank": 35,
+   "pre_hx": 4.393,
+   "pre_rank": 13
+  },
+  {
+   "slug": "duke",
+   "hx": 2.1363,
+   "rank": 36,
+   "pre_hx": 1.494,
+   "pre_rank": 43
+  },
+  {
+   "slug": "oklahoma-state",
+   "hx": 2.0626,
+   "rank": 37,
+   "pre_hx": -1.255,
+   "pre_rank": 90
   },
   {
    "slug": "liberty",
-   "hx": 1.6723,
-   "rank": 39,
+   "hx": 1.8164,
+   "rank": 38,
    "pre_hx": -0.638,
    "pre_rank": 75
   },
   {
-   "slug": "texas-state",
-   "hx": 1.5855,
-   "rank": 40,
-   "pre_hx": 0.734,
-   "pre_rank": 58
-  },
-  {
    "slug": "clemson",
-   "hx": 1.5356,
-   "rank": 41,
+   "hx": 1.6209,
+   "rank": 39,
    "pre_hx": 3.895,
    "pre_rank": 21
   },
   {
-   "slug": "illinois",
-   "hx": 1.4161,
-   "rank": 42,
-   "pre_hx": 1.677,
-   "pre_rank": 38
+   "slug": "smu",
+   "hx": 1.6122,
+   "rank": 40,
+   "pre_hx": 4.035,
+   "pre_rank": 19
   },
   {
-   "slug": "michigan",
-   "hx": 1.3887,
-   "rank": 43,
-   "pre_hx": 4.891,
-   "pre_rank": 12
-  },
-  {
-   "slug": "arkansas",
-   "hx": 1.3727,
-   "rank": 44,
-   "pre_hx": 0.613,
-   "pre_rank": 60
-  },
-  {
-   "slug": "tcu",
-   "hx": 1.3277,
-   "rank": 45,
-   "pre_hx": 2.245,
-   "pre_rank": 31
+   "slug": "texas-state",
+   "hx": 1.6051,
+   "rank": 41,
+   "pre_hx": 0.734,
+   "pre_rank": 58
   },
   {
    "slug": "north-carolina",
-   "hx": 1.2865,
-   "rank": 46,
+   "hx": 1.6033,
+   "rank": 42,
    "pre_hx": -1.095,
    "pre_rank": 85
   },
   {
    "slug": "james-madison",
-   "hx": 1.1468,
-   "rank": 47,
+   "hx": 1.372,
+   "rank": 43,
    "pre_hx": 1.574,
    "pre_rank": 41
   },
   {
-   "slug": "memphis",
-   "hx": 0.8977,
-   "rank": 48,
-   "pre_hx": 1.089,
-   "pre_rank": 50
-  },
-  {
-   "slug": "kansas",
-   "hx": 0.845,
-   "rank": 49,
-   "pre_hx": 0.75,
-   "pre_rank": 57
-  },
-  {
    "slug": "virginia",
-   "hx": 0.8283,
-   "rank": 50,
+   "hx": 1.3112,
+   "rank": 44,
    "pre_hx": 1.431,
    "pre_rank": 45
   },
   {
+   "slug": "arkansas",
+   "hx": 1.2423,
+   "rank": 45,
+   "pre_hx": 0.613,
+   "pre_rank": 60
+  },
+  {
+   "slug": "tcu",
+   "hx": 1.2342,
+   "rank": 46,
+   "pre_hx": 2.245,
+   "pre_rank": 31
+  },
+  {
+   "slug": "illinois",
+   "hx": 1.1993,
+   "rank": 47,
+   "pre_hx": 1.677,
+   "pre_rank": 38
+  },
+  {
+   "slug": "michigan",
+   "hx": 1.1315,
+   "rank": 48,
+   "pre_hx": 4.891,
+   "pre_rank": 12
+  },
+  {
    "slug": "new-mexico",
-   "hx": 0.7794,
-   "rank": 51,
+   "hx": 0.9545,
+   "rank": 49,
    "pre_hx": -2,
    "pre_rank": 98
   },
   {
-   "slug": "florida-state",
-   "hx": 0.7606,
+   "slug": "kansas",
+   "hx": 0.9162,
+   "rank": 50,
+   "pre_hx": 0.75,
+   "pre_rank": 57
+  },
+  {
+   "slug": "iowa-state",
+   "hx": 0.8957,
+   "rank": 51,
+   "pre_hx": 0.836,
+   "pre_rank": 54
+  },
+  {
+   "slug": "georgia-southern",
+   "hx": 0.7174,
    "rank": 52,
-   "pre_hx": 0.33,
-   "pre_rank": 63
+   "pre_hx": -1.891,
+   "pre_rank": 97
   },
   {
    "slug": "mississippi-state",
-   "hx": 0.7597,
+   "hx": 0.6219,
    "rank": 53,
    "pre_hx": 0.118,
    "pre_rank": 69
   },
   {
-   "slug": "iowa-state",
-   "hx": 0.6635,
+   "slug": "oregon-state",
+   "hx": 0.5262,
    "rank": 54,
-   "pre_hx": 0.836,
-   "pre_rank": 54
+   "pre_hx": -1.148,
+   "pre_rank": 88
   },
   {
-   "slug": "louisiana-tech",
-   "hx": 0.646,
+   "slug": "vanderbilt",
+   "hx": 0.512,
    "rank": 55,
-   "pre_hx": -2.101,
-   "pre_rank": 101
+   "pre_hx": 2.472,
+   "pre_rank": 28
   },
   {
-   "slug": "pittsburgh",
-   "hx": 0.6439,
+   "slug": "utsa",
+   "hx": 0.4825,
    "rank": 56,
-   "pre_hx": 0.896,
-   "pre_rank": 53
+   "pre_hx": 1.362,
+   "pre_rank": 46
   },
   {
    "slug": "arizona-state",
-   "hx": 0.6052,
+   "hx": 0.4239,
    "rank": 57,
    "pre_hx": 1.569,
    "pre_rank": 42
   },
   {
-   "slug": "vanderbilt",
-   "hx": 0.5777,
-   "rank": 58,
-   "pre_hx": 2.472,
-   "pre_rank": 28
-  },
-  {
-   "slug": "oregon-state",
-   "hx": 0.5218,
-   "rank": 59,
-   "pre_hx": -1.148,
-   "pre_rank": 88
-  },
-  {
-   "slug": "ucf",
-   "hx": 0.5025,
-   "rank": 60,
-   "pre_hx": -0.719,
-   "pre_rank": 78
-  },
-  {
-   "slug": "utsa",
-   "hx": 0.4548,
-   "rank": 61,
-   "pre_hx": 1.362,
-   "pre_rank": 46
-  },
-  {
    "slug": "fresno-state",
-   "hx": 0.3761,
-   "rank": 62,
+   "hx": 0.423,
+   "rank": 58,
    "pre_hx": 0.25,
    "pre_rank": 64
   },
   {
-   "slug": "virginia-tech",
-   "hx": 0.3448,
+   "slug": "florida-state",
+   "hx": 0.3836,
+   "rank": 59,
+   "pre_hx": 0.33,
+   "pre_rank": 63
+  },
+  {
+   "slug": "memphis",
+   "hx": 0.3306,
+   "rank": 60,
+   "pre_hx": 1.089,
+   "pre_rank": 50
+  },
+  {
+   "slug": "louisiana-tech",
+   "hx": 0.1957,
+   "rank": 61,
+   "pre_hx": -2.101,
+   "pre_rank": 101
+  },
+  {
+   "slug": "ucf",
+   "hx": 0.0788,
+   "rank": 62,
+   "pre_hx": -0.719,
+   "pre_rank": 78
+  },
+  {
+   "slug": "north-texas",
+   "hx": 0.0152,
    "rank": 63,
-   "pre_hx": 1.156,
-   "pre_rank": 49
-  },
-  {
-   "slug": "georgia-southern",
-   "hx": 0.2497,
-   "rank": 64,
-   "pre_hx": -1.891,
-   "pre_rank": 97
-  },
-  {
-   "slug": "minnesota",
-   "hx": 0.0774,
-   "rank": 65,
-   "pre_hx": 1.928,
-   "pre_rank": 35
-  },
-  {
-   "slug": "nc-state",
-   "hx": -0.0618,
-   "rank": 66,
-   "pre_hx": 2.151,
-   "pre_rank": 33
+   "pre_hx": -2.224,
+   "pre_rank": 102
   },
   {
    "slug": "north-dakota-state",
-   "hx": -0.0851,
-   "rank": 67,
+   "hx": -0.0611,
+   "rank": 64,
    "pre_hx": -2.691,
    "pre_rank": null
   },
   {
+   "slug": "pittsburgh",
+   "hx": -0.065,
+   "rank": 65,
+   "pre_hx": 0.896,
+   "pre_rank": 53
+  },
+  {
+   "slug": "minnesota",
+   "hx": -0.0973,
+   "rank": 66,
+   "pre_hx": 1.928,
+   "pre_rank": 35
+  },
+  {
+   "slug": "colorado",
+   "hx": -0.1047,
+   "rank": 67,
+   "pre_hx": -0.432,
+   "pre_rank": 73
+  },
+  {
    "slug": "cincinnati",
-   "hx": -0.1156,
+   "hx": -0.2134,
    "rank": 68,
    "pre_hx": -0.985,
    "pre_rank": 83
   },
   {
-   "slug": "western-michigan",
-   "hx": -0.1205,
+   "slug": "virginia-tech",
+   "hx": -0.2158,
    "rank": 69,
-   "pre_hx": 0.468,
-   "pre_rank": 61
+   "pre_hx": 1.156,
+   "pre_rank": 49
   },
   {
-   "slug": "north-texas",
-   "hx": -0.1251,
+   "slug": "toledo",
+   "hx": -0.2724,
    "rank": 70,
-   "pre_hx": -2.224,
-   "pre_rank": 102
-  },
-  {
-   "slug": "kansas-state",
-   "hx": -0.1261,
-   "rank": 71,
-   "pre_hx": 2.356,
-   "pre_rank": 30
+   "pre_hx": 1.494,
+   "pre_rank": 44
   },
   {
    "slug": "michigan-state",
-   "hx": -0.2881,
-   "rank": 72,
+   "hx": -0.2898,
+   "rank": 71,
    "pre_hx": -1.849,
    "pre_rank": 95
   },
   {
    "slug": "tulsa",
-   "hx": -0.3314,
-   "rank": 73,
+   "hx": -0.309,
+   "rank": 72,
    "pre_hx": -3.174,
    "pre_rank": 111
   },
   {
-   "slug": "toledo",
-   "hx": -0.3757,
-   "rank": 74,
-   "pre_hx": 1.494,
-   "pre_rank": 44
-  },
-  {
-   "slug": "louisiana",
-   "hx": -0.3862,
-   "rank": 75,
-   "pre_hx": -1.084,
-   "pre_rank": 84
-  },
-  {
    "slug": "stanford",
-   "hx": -0.4013,
-   "rank": 76,
+   "hx": -0.34,
+   "rank": 73,
    "pre_hx": -0.759,
    "pre_rank": 79
   },
   {
    "slug": "west-virginia",
-   "hx": -0.4277,
-   "rank": 77,
+   "hx": -0.3556,
+   "rank": 74,
    "pre_hx": -1.21,
    "pre_rank": 89
   },
   {
-   "slug": "purdue",
-   "hx": -0.4547,
+   "slug": "kansas-state",
+   "hx": -0.3596,
+   "rank": 75,
+   "pre_hx": 2.356,
+   "pre_rank": 30
+  },
+  {
+   "slug": "louisiana",
+   "hx": -0.3718,
+   "rank": 76,
+   "pre_hx": -1.084,
+   "pre_rank": 84
+  },
+  {
+   "slug": "nc-state",
+   "hx": -0.3885,
+   "rank": 77,
+   "pre_hx": 2.151,
+   "pre_rank": 33
+  },
+  {
+   "slug": "western-michigan",
+   "hx": -0.4467,
    "rank": 78,
+   "pre_hx": 0.468,
+   "pre_rank": 61
+  },
+  {
+   "slug": "purdue",
+   "hx": -0.4938,
+   "rank": 79,
    "pre_hx": -1.521,
    "pre_rank": 94
   },
   {
-   "slug": "colorado",
-   "hx": -0.4621,
-   "rank": 79,
-   "pre_hx": -0.432,
-   "pre_rank": 73
-  },
-  {
-   "slug": "syracuse",
-   "hx": -0.5467,
-   "rank": 80,
-   "pre_hx": -1.37,
-   "pre_rank": 92
-  },
-  {
    "slug": "utah-state",
-   "hx": -0.5568,
-   "rank": 81,
+   "hx": -0.5277,
+   "rank": 80,
    "pre_hx": -0.683,
    "pre_rank": 77
   },
   {
    "slug": "maryland",
-   "hx": -0.6532,
-   "rank": 82,
+   "hx": -0.5758,
+   "rank": 81,
    "pre_hx": -0.266,
    "pre_rank": 72
   },
   {
-   "slug": "boston-college",
-   "hx": -0.8574,
-   "rank": 83,
-   "pre_hx": -2.346,
-   "pre_rank": 104
-  },
-  {
-   "slug": "san-diego-state",
-   "hx": -0.8593,
-   "rank": 84,
-   "pre_hx": 0.828,
-   "pre_rank": 55
-  },
-  {
-   "slug": "unlv",
-   "hx": -0.9244,
-   "rank": 85,
-   "pre_hx": 1.753,
-   "pre_rank": 37
-  },
-  {
-   "slug": "georgia-tech",
-   "hx": -1.135,
-   "rank": 86,
-   "pre_hx": 1.672,
-   "pre_rank": 39
-  },
-  {
-   "slug": "uconn",
-   "hx": -1.2008,
-   "rank": 87,
-   "pre_hx": -1.867,
-   "pre_rank": 96
-  },
-  {
-   "slug": "usf",
-   "hx": -1.2385,
-   "rank": 88,
-   "pre_hx": 0.187,
-   "pre_rank": 68
+   "slug": "syracuse",
+   "hx": -0.6752,
+   "rank": 82,
+   "pre_hx": -1.37,
+   "pre_rank": 92
   },
   {
    "slug": "florida-atlantic",
-   "hx": -1.3125,
-   "rank": 89,
+   "hx": -0.7329,
+   "rank": 83,
    "pre_hx": -3.103,
    "pre_rank": 110
   },
   {
-   "slug": "buffalo",
-   "hx": -1.3581,
-   "rank": 90,
-   "pre_hx": -3.35,
-   "pre_rank": 113
+   "slug": "unlv",
+   "hx": -0.7336,
+   "rank": 84,
+   "pre_hx": 1.753,
+   "pre_rank": 37
+  },
+  {
+   "slug": "san-diego-state",
+   "hx": -0.8843,
+   "rank": 85,
+   "pre_hx": 0.828,
+   "pre_rank": 55
+  },
+  {
+   "slug": "uconn",
+   "hx": -0.9449,
+   "rank": 86,
+   "pre_hx": -1.867,
+   "pre_rank": 96
+  },
+  {
+   "slug": "georgia-tech",
+   "hx": -1.0092,
+   "rank": 87,
+   "pre_hx": 1.672,
+   "pre_rank": 39
+  },
+  {
+   "slug": "boston-college",
+   "hx": -1.0108,
+   "rank": 88,
+   "pre_hx": -2.346,
+   "pre_rank": 104
   },
   {
    "slug": "jacksonville-state",
-   "hx": -1.4675,
-   "rank": 91,
+   "hx": -1.0666,
+   "rank": 89,
    "pre_hx": -0.911,
    "pre_rank": 81
   },
   {
-   "slug": "air-force",
-   "hx": -1.5473,
-   "rank": 92,
-   "pre_hx": -6.457,
-   "pre_rank": 135
+   "slug": "usf",
+   "hx": -1.1644,
+   "rank": 90,
+   "pre_hx": 0.187,
+   "pre_rank": 68
   },
   {
-   "slug": "east-carolina",
-   "hx": -1.5882,
-   "rank": 93,
-   "pre_hx": -0.441,
-   "pre_rank": 74
-  },
-  {
-   "slug": "delaware",
-   "hx": -1.6048,
-   "rank": 94,
-   "pre_hx": -2.638,
-   "pre_rank": 105
-  },
-  {
-   "slug": "ohio",
-   "hx": -1.7788,
-   "rank": 95,
-   "pre_hx": 0.234,
-   "pre_rank": 66
+   "slug": "buffalo",
+   "hx": -1.3764,
+   "rank": 91,
+   "pre_hx": -3.35,
+   "pre_rank": 113
   },
   {
    "slug": "miami-oh",
-   "hx": -1.7822,
-   "rank": 96,
+   "hx": -1.4963,
+   "rank": 92,
    "pre_hx": -0.98,
    "pre_rank": 82
   },
   {
    "slug": "army",
-   "hx": -1.9516,
-   "rank": 97,
+   "hx": -1.6458,
+   "rank": 93,
    "pre_hx": -4.382,
    "pre_rank": 123
   },
   {
+   "slug": "air-force",
+   "hx": -1.7365,
+   "rank": 94,
+   "pre_hx": -6.457,
+   "pre_rank": 135
+  },
+  {
+   "slug": "ohio",
+   "hx": -1.746,
+   "rank": 95,
+   "pre_hx": 0.234,
+   "pre_rank": 66
+  },
+  {
+   "slug": "delaware",
+   "hx": -1.9466,
+   "rank": 96,
+   "pre_hx": -2.638,
+   "pre_rank": 105
+  },
+  {
    "slug": "washington-state",
-   "hx": -1.983,
-   "rank": 98,
+   "hx": -1.949,
+   "rank": 97,
    "pre_hx": 0.782,
    "pre_rank": 56
   },
   {
    "slug": "south-alabama",
-   "hx": -1.9833,
-   "rank": 99,
+   "hx": -1.9631,
+   "rank": 98,
    "pre_hx": -2.815,
    "pre_rank": 108
   },
   {
-   "slug": "uab",
-   "hx": -2.0006,
-   "rank": 100,
-   "pre_hx": -2.099,
-   "pre_rank": 100
-  },
-  {
    "slug": "rutgers",
-   "hx": -2.0047,
-   "rank": 101,
+   "hx": -1.9837,
+   "rank": 99,
    "pre_hx": -0.041,
    "pre_rank": 70
   },
   {
+   "slug": "california",
+   "hx": -2.0078,
+   "rank": 100,
+   "pre_hx": 0.615,
+   "pre_rank": 59
+  },
+  {
    "slug": "navy",
-   "hx": -2.0239,
-   "rank": 102,
+   "hx": -2.076,
+   "rank": 101,
    "pre_hx": -5.018,
    "pre_rank": 129
   },
   {
+   "slug": "uab",
+   "hx": -2.1741,
+   "rank": 102,
+   "pre_hx": -2.099,
+   "pre_rank": 100
+  },
+  {
    "slug": "tulane",
-   "hx": -2.1281,
+   "hx": -2.2261,
    "rank": 103,
    "pre_hx": -1.144,
    "pre_rank": 87
   },
   {
-   "slug": "georgia-state",
-   "hx": -2.2974,
+   "slug": "east-carolina",
+   "hx": -2.2464,
    "rank": 104,
-   "pre_hx": -4.454,
-   "pre_rank": 124
-  },
-  {
-   "slug": "nevada",
-   "hx": -2.3812,
-   "rank": 105,
-   "pre_hx": -5.408,
-   "pre_rank": 130
+   "pre_hx": -0.441,
+   "pre_rank": 74
   },
   {
    "slug": "central-michigan",
-   "hx": -2.4061,
-   "rank": 106,
+   "hx": -2.2822,
+   "rank": 105,
    "pre_hx": -3.321,
    "pre_rank": 112
   },
   {
-   "slug": "wyoming",
-   "hx": -2.4949,
-   "rank": 107,
-   "pre_hx": -3.759,
-   "pre_rank": 118
-  },
-  {
-   "slug": "california",
-   "hx": -2.566,
-   "rank": 108,
-   "pre_hx": 0.615,
-   "pre_rank": 59
+   "slug": "georgia-state",
+   "hx": -2.2889,
+   "rank": 106,
+   "pre_hx": -4.454,
+   "pre_rank": 124
   },
   {
    "slug": "kennesaw-state",
-   "hx": -2.5737,
-   "rank": 109,
+   "hx": -2.3787,
+   "rank": 107,
    "pre_hx": -3.933,
    "pre_rank": 119
   },
   {
    "slug": "marshall",
-   "hx": -2.671,
-   "rank": 110,
+   "hx": -2.5476,
+   "rank": 108,
    "pre_hx": 0.228,
    "pre_rank": 67
   },
   {
-   "slug": "coastal-carolina",
-   "hx": -2.6947,
-   "rank": 111,
-   "pre_hx": -2.009,
-   "pre_rank": 99
+   "slug": "wyoming",
+   "hx": -2.631,
+   "rank": 109,
+   "pre_hx": -3.759,
+   "pre_rank": 118
   },
   {
-   "slug": "western-kentucky",
-   "hx": -2.7125,
-   "rank": 112,
-   "pre_hx": 0.347,
-   "pre_rank": 62
+   "slug": "nevada",
+   "hx": -2.6805,
+   "rank": 110,
+   "pre_hx": -5.408,
+   "pre_rank": 130
   },
   {
    "slug": "fiu",
-   "hx": -2.754,
-   "rank": 113,
+   "hx": -2.7078,
+   "rank": 111,
    "pre_hx": -3.077,
    "pre_rank": 109
   },
   {
-   "slug": "app-state",
-   "hx": -2.8495,
-   "rank": 114,
-   "pre_hx": -2.237,
-   "pre_rank": 103
-  },
-  {
-   "slug": "middle-tennessee",
-   "hx": -3.0009,
-   "rank": 115,
-   "pre_hx": -4.824,
-   "pre_rank": 126
+   "slug": "coastal-carolina",
+   "hx": -2.8618,
+   "rank": 112,
+   "pre_hx": -2.009,
+   "pre_rank": 99
   },
   {
    "slug": "arkansas-state",
-   "hx": -3.0171,
-   "rank": 116,
+   "hx": -2.8675,
+   "rank": 113,
    "pre_hx": -1.518,
    "pre_rank": 93
   },
   {
-   "slug": "hawaii",
-   "hx": -3.1575,
-   "rank": 117,
-   "pre_hx": -0.898,
-   "pre_rank": 80
+   "slug": "middle-tennessee",
+   "hx": -2.8872,
+   "rank": 114,
+   "pre_hx": -4.824,
+   "pre_rank": 126
+  },
+  {
+   "slug": "western-kentucky",
+   "hx": -2.8965,
+   "rank": 115,
+   "pre_hx": 0.347,
+   "pre_rank": 62
+  },
+  {
+   "slug": "app-state",
+   "hx": -2.9432,
+   "rank": 116,
+   "pre_hx": -2.237,
+   "pre_rank": 103
   },
   {
    "slug": "san-jose-state",
-   "hx": -3.2298,
-   "rank": 118,
+   "hx": -3.2285,
+   "rank": 117,
    "pre_hx": -4.306,
    "pre_rank": 121
   },
   {
-   "slug": "troy",
-   "hx": -3.3167,
-   "rank": 119,
-   "pre_hx": -1.108,
-   "pre_rank": 86
-  },
-  {
    "slug": "colorado-state",
-   "hx": -3.3344,
-   "rank": 120,
+   "hx": -3.3286,
+   "rank": 118,
    "pre_hx": -3.359,
    "pre_rank": 114
   },
   {
-   "slug": "rice",
-   "hx": -3.4108,
+   "slug": "hawaii",
+   "hx": -3.3965,
+   "rank": 119,
+   "pre_hx": -0.898,
+   "pre_rank": 80
+  },
+  {
+   "slug": "troy",
+   "hx": -3.4765,
+   "rank": 120,
+   "pre_hx": -1.108,
+   "pre_rank": 86
+  },
+  {
+   "slug": "southern-miss",
+   "hx": -3.6248,
    "rank": 121,
-   "pre_hx": -3.668,
-   "pre_rank": 117
+   "pre_hx": -0.648,
+   "pre_rank": 76
   },
   {
    "slug": "missouri-state",
-   "hx": -3.464,
+   "hx": -3.6304,
    "rank": 122,
    "pre_hx": -2.744,
    "pre_rank": 106
   },
   {
-   "slug": "bowling-green",
-   "hx": -3.5275,
-   "rank": 123,
-   "pre_hx": -4.357,
-   "pre_rank": 122
-  },
-  {
-   "slug": "old-dominion",
-   "hx": -3.5559,
-   "rank": 124,
-   "pre_hx": -1.31,
-   "pre_rank": 91
-  },
-  {
-   "slug": "eastern-michigan",
-   "hx": -3.9595,
-   "rank": 125,
-   "pre_hx": -2.747,
-   "pre_rank": 107
-  },
-  {
-   "slug": "southern-miss",
-   "hx": -4.1178,
-   "rank": 126,
-   "pre_hx": -0.648,
-   "pre_rank": 76
-  },
-  {
    "slug": "temple",
-   "hx": -4.2065,
-   "rank": 127,
+   "hx": -3.701,
+   "rank": 123,
    "pre_hx": -3.367,
    "pre_rank": 115
   },
   {
-   "slug": "ball-state",
-   "hx": -4.5153,
+   "slug": "rice",
+   "hx": -3.7244,
+   "rank": 124,
+   "pre_hx": -3.668,
+   "pre_rank": 117
+  },
+  {
+   "slug": "bowling-green",
+   "hx": -3.7326,
+   "rank": 125,
+   "pre_hx": -4.357,
+   "pre_rank": 122
+  },
+  {
+   "slug": "eastern-michigan",
+   "hx": -3.9285,
+   "rank": 126,
+   "pre_hx": -2.747,
+   "pre_rank": 107
+  },
+  {
+   "slug": "old-dominion",
+   "hx": -4.0868,
+   "rank": 127,
+   "pre_hx": -1.31,
+   "pre_rank": 91
+  },
+  {
+   "slug": "massachusetts",
+   "hx": -4.4742,
    "rank": 128,
+   "pre_hx": -8.99,
+   "pre_rank": 136
+  },
+  {
+   "slug": "ball-state",
+   "hx": -4.5114,
+   "rank": 129,
    "pre_hx": -5.422,
    "pre_rank": 131
   },
   {
    "slug": "new-mexico-state",
-   "hx": -4.6591,
-   "rank": 129,
+   "hx": -4.7957,
+   "rank": 130,
    "pre_hx": -4.776,
    "pre_rank": 125
   },
   {
-   "slug": "massachusetts",
-   "hx": -4.8327,
-   "rank": 130,
-   "pre_hx": -8.99,
-   "pre_rank": 136
-  },
-  {
    "slug": "charlotte",
-   "hx": -4.943,
+   "hx": -4.918,
    "rank": 131,
    "pre_hx": -5.772,
    "pre_rank": 133
   },
   {
-   "slug": "ul-monroe",
-   "hx": -5.0597,
-   "rank": 132,
-   "pre_hx": -4.951,
-   "pre_rank": 128
-  },
-  {
    "slug": "kent-state",
-   "hx": -5.1507,
-   "rank": 133,
+   "hx": -5.0706,
+   "rank": 132,
    "pre_hx": -5.891,
    "pre_rank": 134
   },
   {
+   "slug": "ul-monroe",
+   "hx": -5.1703,
+   "rank": 133,
+   "pre_hx": -4.951,
+   "pre_rank": 128
+  },
+  {
    "slug": "northern-illinois",
-   "hx": -5.4948,
+   "hx": -5.4723,
    "rank": 134,
    "pre_hx": -4.854,
    "pre_rank": 127
   },
   {
    "slug": "sam-houston",
-   "hx": -5.5989,
+   "hx": -5.5434,
    "rank": 135,
    "pre_hx": -4.285,
    "pre_rank": 120
   },
   {
    "slug": "akron",
-   "hx": -5.7647,
+   "hx": -5.6359,
    "rank": 136,
    "pre_hx": -3.541,
    "pre_rank": 116
   },
   {
-   "slug": "utep",
-   "hx": -6.1946,
-   "rank": 137,
-   "pre_hx": -5.512,
-   "pre_rank": 132
-  },
-  {
    "slug": "sacramento-state",
-   "hx": -6.3436,
-   "rank": 138,
+   "hx": -6.0655,
+   "rank": 137,
    "pre_hx": -2.691,
    "pre_rank": null
+  },
+  {
+   "slug": "utep",
+   "hx": -6.2857,
+   "rank": 138,
+   "pre_hx": -5.512,
+   "pre_rank": 132
   }
  ],
  "history": {
@@ -994,7 +994,8 @@
    10,
    11,
    12,
-   13
+   13,
+   14
   ],
   "note": "HX entering each week (refit on FINALs from earlier weeks; Week 1 = preseason).",
   "hx": {
@@ -1011,7 +1012,8 @@
     -2.448,
     -2.153,
     -1.694,
-    -1.547
+    -1.547,
+    -1.737
    ],
    "akron": [
     -3.541,
@@ -1026,7 +1028,8 @@
     -5.773,
     -5.742,
     -5.938,
-    -5.765
+    -5.765,
+    -5.636
    ],
    "alabama": [
     5.343,
@@ -1041,7 +1044,8 @@
     6.171,
     6.791,
     6.564,
-    6.486
+    6.486,
+    5.858
    ],
    "app-state": [
     -2.237,
@@ -1056,7 +1060,8 @@
     -2.281,
     -2.817,
     -2.718,
-    -2.849
+    -2.849,
+    -2.943
    ],
    "arizona": [
     2.368,
@@ -1071,7 +1076,8 @@
     3.362,
     3.116,
     3.208,
-    3.204
+    3.204,
+    3.377
    ],
    "arizona-state": [
     1.569,
@@ -1086,7 +1092,8 @@
     0.091,
     0.019,
     0.648,
-    0.605
+    0.605,
+    0.424
    ],
    "arkansas": [
     0.613,
@@ -1101,7 +1108,8 @@
     0.24,
     0.571,
     1.475,
-    1.373
+    1.373,
+    1.242
    ],
    "arkansas-state": [
     -1.518,
@@ -1116,7 +1124,8 @@
     -2.219,
     -2.669,
     -2.778,
-    -3.017
+    -3.017,
+    -2.867
    ],
    "army": [
     -4.382,
@@ -1131,7 +1140,8 @@
     -1.579,
     -1.764,
     -1.733,
-    -1.952
+    -1.952,
+    -1.646
    ],
    "auburn": [
     2.243,
@@ -1146,7 +1156,8 @@
     2.153,
     1.911,
     2.645,
-    2.662
+    2.662,
+    3.208
    ],
    "ball-state": [
     -5.422,
@@ -1161,7 +1172,8 @@
     -4.022,
     -4.134,
     -4.594,
-    -4.515
+    -4.515,
+    -4.511
    ],
    "baylor": [
     0.96,
@@ -1176,7 +1188,8 @@
     2.618,
     2.699,
     2.622,
-    2.397
+    2.397,
+    2.451
    ],
    "boise-state": [
     1.319,
@@ -1191,7 +1204,8 @@
     3.513,
     3.728,
     3.508,
-    2.954
+    2.954,
+    2.849
    ],
    "boston-college": [
     -2.346,
@@ -1206,7 +1220,8 @@
     -0.943,
     -1.023,
     -1.086,
-    -0.857
+    -0.857,
+    -1.011
    ],
    "bowling-green": [
     -4.357,
@@ -1221,7 +1236,8 @@
     -3.296,
     -3.323,
     -3.302,
-    -3.527
+    -3.527,
+    -3.733
    ],
    "buffalo": [
     -3.35,
@@ -1236,7 +1252,8 @@
     -2.29,
     -2.126,
     -1.59,
-    -1.358
+    -1.358,
+    -1.376
    ],
    "byu": [
     4.064,
@@ -1251,7 +1268,8 @@
     3.467,
     3.516,
     3.9,
-    3.786
+    3.786,
+    3.96
    ],
    "california": [
     0.615,
@@ -1266,7 +1284,8 @@
     -1.857,
     -1.908,
     -2.38,
-    -2.566
+    -2.566,
+    -2.008
    ],
    "central-michigan": [
     -3.321,
@@ -1281,7 +1300,8 @@
     -2.801,
     -2.077,
     -2.061,
-    -2.406
+    -2.406,
+    -2.282
    ],
    "charlotte": [
     -5.772,
@@ -1296,7 +1316,8 @@
     -4.69,
     -4.95,
     -4.731,
-    -4.943
+    -4.943,
+    -4.918
    ],
    "cincinnati": [
     -0.985,
@@ -1311,7 +1332,8 @@
     0.211,
     0.242,
     -0.23,
-    -0.116
+    -0.116,
+    -0.213
    ],
    "clemson": [
     3.895,
@@ -1326,7 +1348,8 @@
     2.05,
     2.087,
     1.202,
-    1.536
+    1.536,
+    1.621
    ],
    "coastal-carolina": [
     -2.009,
@@ -1341,7 +1364,8 @@
     -2.02,
     -2.646,
     -2.718,
-    -2.695
+    -2.695,
+    -2.862
    ],
    "colorado": [
     -0.432,
@@ -1356,7 +1380,8 @@
     -0.823,
     -1.056,
     -0.393,
-    -0.462
+    -0.462,
+    -0.105
    ],
    "colorado-state": [
     -3.359,
@@ -1371,7 +1396,8 @@
     -3.015,
     -3.175,
     -3.558,
-    -3.334
+    -3.334,
+    -3.329
    ],
    "delaware": [
     -2.638,
@@ -1386,7 +1412,8 @@
     -1.875,
     -2.004,
     -1.826,
-    -1.605
+    -1.605,
+    -1.947
    ],
    "duke": [
     1.494,
@@ -1401,7 +1428,8 @@
     1.922,
     2.472,
     2.81,
-    2.383
+    2.383,
+    2.136
    ],
    "east-carolina": [
     -0.441,
@@ -1416,7 +1444,8 @@
     -1.614,
     -1.47,
     -1.652,
-    -1.588
+    -1.588,
+    -2.246
    ],
    "eastern-michigan": [
     -2.747,
@@ -1431,7 +1460,8 @@
     -3.55,
     -4.059,
     -4.196,
-    -3.959
+    -3.959,
+    -3.928
    ],
    "fiu": [
     -3.077,
@@ -1446,7 +1476,8 @@
     -2.492,
     -2.457,
     -2.582,
-    -2.754
+    -2.754,
+    -2.708
    ],
    "florida": [
     3.506,
@@ -1461,7 +1492,8 @@
     3.37,
     2.771,
     3.043,
-    3.025
+    3.025,
+    3.338
    ],
    "florida-atlantic": [
     -3.103,
@@ -1476,7 +1508,8 @@
     -2.439,
     -1.533,
     -1.804,
-    -1.312
+    -1.312,
+    -0.733
    ],
    "florida-state": [
     0.33,
@@ -1491,7 +1524,8 @@
     0.978,
     1.277,
     1.391,
-    0.761
+    0.761,
+    0.384
    ],
    "fresno-state": [
     0.25,
@@ -1506,7 +1540,8 @@
     0.747,
     0.492,
     0.576,
-    0.376
+    0.376,
+    0.423
    ],
    "georgia": [
     7.888,
@@ -1521,7 +1556,8 @@
     6.521,
     7.255,
     7.684,
-    7.978
+    7.978,
+    7.755
    ],
    "georgia-southern": [
     -1.891,
@@ -1536,7 +1572,8 @@
     -0.761,
     -0.311,
     -0.244,
-    0.25
+    0.25,
+    0.717
    ],
    "georgia-state": [
     -4.454,
@@ -1551,7 +1588,8 @@
     -2.54,
     -1.94,
     -2.481,
-    -2.297
+    -2.297,
+    -2.289
    ],
    "georgia-tech": [
     1.672,
@@ -1566,7 +1604,8 @@
     -1.7,
     -1.953,
     -1.064,
-    -1.135
+    -1.135,
+    -1.009
    ],
    "hawaii": [
     -0.898,
@@ -1581,7 +1620,8 @@
     -3.194,
     -3.137,
     -3.088,
-    -3.157
+    -3.157,
+    -3.397
    ],
    "houston": [
     1.642,
@@ -1596,7 +1636,8 @@
     3.413,
     3.153,
     2.601,
-    2.662
+    2.662,
+    2.653
    ],
    "illinois": [
     1.677,
@@ -1611,7 +1652,8 @@
     1.092,
     1.618,
     1.835,
-    1.416
+    1.416,
+    1.199
    ],
    "indiana": [
     4.999,
@@ -1626,7 +1668,8 @@
     4.52,
     4.337,
     4.434,
-    4.271
+    4.271,
+    4.43
    ],
    "iowa": [
     3.763,
@@ -1641,7 +1684,8 @@
     3.13,
     3.53,
     3.586,
-    3.913
+    3.913,
+    4.302
    ],
    "iowa-state": [
     0.836,
@@ -1656,7 +1700,8 @@
     0.689,
     0.799,
     1.219,
-    0.664
+    0.664,
+    0.896
    ],
    "jacksonville-state": [
     -0.911,
@@ -1671,7 +1716,8 @@
     -1.298,
     -0.954,
     -1.297,
-    -1.468
+    -1.468,
+    -1.067
    ],
    "james-madison": [
     1.574,
@@ -1686,7 +1732,8 @@
     1.643,
     1.899,
     1.075,
-    1.147
+    1.147,
+    1.372
    ],
    "kansas": [
     0.75,
@@ -1701,7 +1748,8 @@
     0.25,
     0.033,
     0.703,
-    0.845
+    0.845,
+    0.916
    ],
    "kansas-state": [
     2.356,
@@ -1716,7 +1764,8 @@
     0.629,
     -0.192,
     -0.116,
-    -0.126
+    -0.126,
+    -0.36
    ],
    "kennesaw-state": [
     -3.933,
@@ -1731,7 +1780,8 @@
     -3.329,
     -3.119,
     -2.807,
-    -2.574
+    -2.574,
+    -2.379
    ],
    "kent-state": [
     -5.891,
@@ -1746,7 +1796,8 @@
     -4.61,
     -4.644,
     -4.766,
-    -5.151
+    -5.151,
+    -5.071
    ],
    "kentucky": [
     0.248,
@@ -1761,7 +1812,8 @@
     3.202,
     2.851,
     2.482,
-    2.313
+    2.313,
+    2.379
    ],
    "liberty": [
     -0.638,
@@ -1776,7 +1828,8 @@
     2.155,
     2.02,
     1.48,
-    1.672
+    1.672,
+    1.816
    ],
    "louisiana": [
     -1.084,
@@ -1791,7 +1844,8 @@
     -0.281,
     -0.638,
     -0.414,
-    -0.386
+    -0.386,
+    -0.372
    ],
    "louisiana-tech": [
     -2.101,
@@ -1806,7 +1860,8 @@
     -0.141,
     0.382,
     0.463,
-    0.646
+    0.646,
+    0.196
    ],
    "louisville": [
     2.979,
@@ -1821,7 +1876,8 @@
     3.259,
     3.506,
     3.689,
-    3.952
+    3.952,
+    3.784
    ],
    "lsu": [
     4.022,
@@ -1836,7 +1892,8 @@
     6.34,
     5.637,
     5.346,
-    5.136
+    5.136,
+    5.228
    ],
    "marshall": [
     0.228,
@@ -1851,7 +1908,8 @@
     -1.991,
     -2.389,
     -2.666,
-    -2.671
+    -2.671,
+    -2.548
    ],
    "maryland": [
     -0.266,
@@ -1866,7 +1924,8 @@
     -1.327,
     -0.984,
     -0.717,
-    -0.653
+    -0.653,
+    -0.576
    ],
    "massachusetts": [
     -8.99,
@@ -1881,7 +1940,8 @@
     -4.545,
     -4.659,
     -4.707,
-    -4.833
+    -4.833,
+    -4.474
    ],
    "memphis": [
     1.089,
@@ -1896,7 +1956,8 @@
     1.181,
     1.008,
     1.347,
-    0.898
+    0.898,
+    0.331
    ],
    "miami": [
     5.226,
@@ -1911,7 +1972,8 @@
     5.851,
     5.867,
     5.857,
-    5.416
+    5.416,
+    5.337
    ],
    "miami-oh": [
     -0.98,
@@ -1926,7 +1988,8 @@
     -2.236,
     -2.402,
     -1.946,
-    -1.782
+    -1.782,
+    -1.496
    ],
    "michigan": [
     4.891,
@@ -1941,7 +2004,8 @@
     1.853,
     1.377,
     1.191,
-    1.389
+    1.389,
+    1.131
    ],
    "michigan-state": [
     -1.849,
@@ -1956,7 +2020,8 @@
     -0.409,
     0.056,
     -0.076,
-    -0.288
+    -0.288,
+    -0.29
    ],
    "middle-tennessee": [
     -4.824,
@@ -1971,7 +2036,8 @@
     -3.686,
     -3.499,
     -2.985,
-    -3.001
+    -3.001,
+    -2.887
    ],
    "minnesota": [
     1.928,
@@ -1986,7 +2052,8 @@
     0.62,
     0.323,
     -0.126,
-    0.077
+    0.077,
+    -0.097
    ],
    "mississippi-state": [
     0.118,
@@ -2001,7 +2068,8 @@
     1.707,
     1.458,
     0.694,
-    0.76
+    0.76,
+    0.622
    ],
    "missouri": [
     4.319,
@@ -2016,7 +2084,8 @@
     4.473,
     3.836,
     3.666,
-    3.798
+    3.798,
+    3.589
    ],
    "missouri-state": [
     -2.744,
@@ -2031,7 +2100,8 @@
     -3.512,
     -3.457,
     -3.549,
-    -3.464
+    -3.464,
+    -3.63
    ],
    "navy": [
     -5.018,
@@ -2046,7 +2116,8 @@
     -2.681,
     -2.453,
     -2.397,
-    -2.024
+    -2.024,
+    -2.076
    ],
    "nc-state": [
     2.151,
@@ -2061,7 +2132,8 @@
     -0.23,
     -0.808,
     -0.746,
-    -0.062
+    -0.062,
+    -0.389
    ],
    "nebraska": [
     1.989,
@@ -2076,7 +2148,8 @@
     3.025,
     2.757,
     3.065,
-    3.182
+    3.182,
+    2.861
    ],
    "nevada": [
     -5.408,
@@ -2091,7 +2164,8 @@
     -2.388,
     -2.802,
     -2.414,
-    -2.381
+    -2.381,
+    -2.68
    ],
    "new-mexico": [
     -2,
@@ -2106,7 +2180,8 @@
     0.58,
     1.264,
     0.854,
-    0.779
+    0.779,
+    0.955
    ],
    "new-mexico-state": [
     -4.776,
@@ -2121,7 +2196,8 @@
     -4.463,
     -4.299,
     -4.42,
-    -4.659
+    -4.659,
+    -4.796
    ],
    "north-carolina": [
     -1.095,
@@ -2136,7 +2212,8 @@
     1.368,
     1.76,
     1.783,
-    1.287
+    1.287,
+    1.603
    ],
    "north-texas": [
     -2.224,
@@ -2151,7 +2228,8 @@
     -0.157,
     0.317,
     -0.021,
-    -0.125
+    -0.125,
+    0.015
    ],
    "northern-illinois": [
     -4.854,
@@ -2166,7 +2244,8 @@
     -5.844,
     -5.646,
     -5.96,
-    -5.495
+    -5.495,
+    -5.472
    ],
    "northwestern": [
     1.758,
@@ -2181,7 +2260,8 @@
     3.362,
     2.901,
     2.956,
-    2.733
+    2.733,
+    2.891
    ],
    "notre-dame": [
     7.086,
@@ -2196,7 +2276,8 @@
     5.574,
     5.771,
     5.793,
-    5.839
+    5.839,
+    5.981
    ],
    "ohio": [
     0.234,
@@ -2211,7 +2292,8 @@
     -1.097,
     -1.14,
     -1.607,
-    -1.779
+    -1.779,
+    -1.746
    ],
    "ohio-state": [
     7.846,
@@ -2226,7 +2308,8 @@
     5.352,
     4.939,
     4.929,
-    4.775
+    4.775,
+    5.005
    ],
    "oklahoma": [
     4.173,
@@ -2241,7 +2324,8 @@
     2.029,
     2.693,
     2.787,
-    3.134
+    3.134,
+    3.304
    ],
    "oklahoma-state": [
     -1.255,
@@ -2256,7 +2340,8 @@
     1.901,
     2.722,
     2.123,
-    2.233
+    2.233,
+    2.063
    ],
    "old-dominion": [
     -1.31,
@@ -2271,7 +2356,8 @@
     -4.185,
     -3.527,
     -3.753,
-    -3.556
+    -3.556,
+    -4.087
    ],
    "ole-miss": [
     5.492,
@@ -2286,7 +2372,8 @@
     5.439,
     4.679,
     4.561,
-    4.646
+    4.646,
+    4.795
    ],
    "oregon": [
     6.97,
@@ -2301,7 +2388,8 @@
     3.993,
     4.686,
     4.817,
-    5.006
+    5.006,
+    4.524
    ],
    "oregon-state": [
     -1.148,
@@ -2316,7 +2404,8 @@
     1.009,
     0.222,
     0.499,
-    0.522
+    0.522,
+    0.526
    ],
    "penn-state": [
     4.393,
@@ -2331,7 +2420,8 @@
     2.309,
     2.291,
     2.555,
-    2.12
+    2.12,
+    2.155
    ],
    "pittsburgh": [
     0.896,
@@ -2346,7 +2436,8 @@
     1.228,
     1.222,
     0.96,
-    0.644
+    0.644,
+    -0.065
    ],
    "purdue": [
     -1.521,
@@ -2361,7 +2452,8 @@
     0.438,
     0.055,
     0.046,
-    -0.455
+    -0.455,
+    -0.494
    ],
    "rice": [
     -3.668,
@@ -2376,7 +2468,8 @@
     -3.368,
     -3.529,
     -3.594,
-    -3.411
+    -3.411,
+    -3.724
    ],
    "rutgers": [
     -0.041,
@@ -2391,7 +2484,8 @@
     -2.115,
     -2.257,
     -2.57,
-    -2.005
+    -2.005,
+    -1.984
    ],
    "sam-houston": [
     -4.285,
@@ -2406,7 +2500,8 @@
     -4.993,
     -5.257,
     -5.646,
-    -5.599
+    -5.599,
+    -5.543
    ],
    "san-diego-state": [
     0.828,
@@ -2421,7 +2516,8 @@
     -1.72,
     -1.791,
     -1.377,
-    -0.859
+    -0.859,
+    -0.884
    ],
    "san-jose-state": [
     -4.306,
@@ -2436,7 +2532,8 @@
     -2.955,
     -2.975,
     -3.305,
-    -3.23
+    -3.23,
+    -3.228
    ],
    "smu": [
     4.035,
@@ -2451,7 +2548,8 @@
     1.967,
     2.432,
     1.727,
-    1.718
+    1.718,
+    1.612
    ],
    "south-alabama": [
     -2.815,
@@ -2466,7 +2564,8 @@
     -2.171,
     -2.093,
     -2.005,
-    -1.983
+    -1.983,
+    -1.963
    ],
    "south-carolina": [
     2.896,
@@ -2481,7 +2580,8 @@
     3.305,
     3.499,
     2.655,
-    2.347
+    2.347,
+    2.225
    ],
    "southern-miss": [
     -0.648,
@@ -2496,7 +2596,8 @@
     -3.362,
     -3.919,
     -4.055,
-    -4.118
+    -4.118,
+    -3.625
    ],
    "stanford": [
     -0.759,
@@ -2511,7 +2612,8 @@
     -1.719,
     -1.702,
     -0.781,
-    -0.401
+    -0.401,
+    -0.34
    ],
    "syracuse": [
     -1.37,
@@ -2526,7 +2628,8 @@
     -0.474,
     -0.407,
     -0.332,
-    -0.547
+    -0.547,
+    -0.675
    ],
    "tcu": [
     2.245,
@@ -2541,7 +2644,8 @@
     1.301,
     1.608,
     1.623,
-    1.328
+    1.328,
+    1.234
    ],
    "temple": [
     -3.367,
@@ -2556,7 +2660,8 @@
     -3.306,
     -3.463,
     -3.958,
-    -4.206
+    -4.206,
+    -3.701
    ],
    "tennessee": [
     4.073,
@@ -2571,7 +2676,8 @@
     4.496,
     5.066,
     5.499,
-    5.666
+    5.666,
+    5.68
    ],
    "texas": [
     6.382,
@@ -2586,7 +2692,8 @@
     5.435,
     5.667,
     5.752,
-    5.951
+    5.951,
+    6.028
    ],
    "texas-am": [
     6.201,
@@ -2601,7 +2708,8 @@
     3.388,
     3.179,
     2.848,
-    2.433
+    2.433,
+    2.303
    ],
    "texas-state": [
     0.734,
@@ -2616,7 +2724,8 @@
     0.86,
     1.479,
     1.329,
-    1.585
+    1.585,
+    1.605
    ],
    "texas-tech": [
     5.917,
@@ -2631,7 +2740,8 @@
     4.051,
     3.524,
     4.076,
-    4.314
+    4.314,
+    4.461
    ],
    "toledo": [
     1.494,
@@ -2646,7 +2756,8 @@
     -0.183,
     -0.583,
     -0.483,
-    -0.376
+    -0.376,
+    -0.272
    ],
    "troy": [
     -1.108,
@@ -2661,7 +2772,8 @@
     -1.928,
     -2.55,
     -2.936,
-    -3.317
+    -3.317,
+    -3.476
    ],
    "tulane": [
     -1.144,
@@ -2676,7 +2788,8 @@
     -1.539,
     -2.446,
     -2.241,
-    -2.128
+    -2.128,
+    -2.226
    ],
    "tulsa": [
     -3.174,
@@ -2691,7 +2804,8 @@
     -1.691,
     -0.798,
     -0.562,
-    -0.331
+    -0.331,
+    -0.309
    ],
    "uab": [
     -2.099,
@@ -2706,7 +2820,8 @@
     -2.649,
     -2.591,
     -1.955,
-    -2.001
+    -2.001,
+    -2.174
    ],
    "ucf": [
     -0.719,
@@ -2721,7 +2836,8 @@
     0.205,
     0.491,
     -0.035,
-    0.503
+    0.503,
+    0.079
    ],
    "ucla": [
     1.268,
@@ -2736,7 +2852,8 @@
     3.772,
     3.998,
     3.925,
-    3.778
+    3.778,
+    3.116
    ],
    "uconn": [
     -1.867,
@@ -2751,7 +2868,8 @@
     -1.574,
     -1.868,
     -1.055,
-    -1.201
+    -1.201,
+    -0.945
    ],
    "ul-monroe": [
     -4.951,
@@ -2766,7 +2884,8 @@
     -5.525,
     -5.047,
     -5.333,
-    -5.06
+    -5.06,
+    -5.17
    ],
    "unlv": [
     1.753,
@@ -2781,7 +2900,8 @@
     -0.831,
     -1.177,
     -0.832,
-    -0.924
+    -0.924,
+    -0.734
    ],
    "usc": [
     3.876,
@@ -2796,7 +2916,8 @@
     3.059,
     3,
     2.856,
-    2.866
+    2.866,
+    3.547
    ],
    "usf": [
     0.187,
@@ -2811,7 +2932,8 @@
     -0.167,
     -0.413,
     -0.652,
-    -1.238
+    -1.238,
+    -1.164
    ],
    "utah": [
     4.245,
@@ -2826,7 +2948,8 @@
     4.997,
     4.984,
     5.092,
-    5.311
+    5.311,
+    5.345
    ],
    "utah-state": [
     -0.683,
@@ -2841,7 +2964,8 @@
     -0.198,
     -0.053,
     -0.548,
-    -0.557
+    -0.557,
+    -0.528
    ],
    "utep": [
     -5.512,
@@ -2856,7 +2980,8 @@
     -5.985,
     -5.931,
     -6.053,
-    -6.195
+    -6.195,
+    -6.286
    ],
    "utsa": [
     1.362,
@@ -2871,7 +2996,8 @@
     1.024,
     0.103,
     0.411,
-    0.455
+    0.455,
+    0.483
    ],
    "vanderbilt": [
     2.472,
@@ -2886,7 +3012,8 @@
     -0.035,
     0.193,
     0.368,
-    0.578
+    0.578,
+    0.512
    ],
    "virginia": [
     1.431,
@@ -2901,7 +3028,8 @@
     0.003,
     0.102,
     0.462,
-    0.828
+    0.828,
+    1.311
    ],
    "virginia-tech": [
     1.156,
@@ -2916,7 +3044,8 @@
     1.124,
     0.801,
     -0.041,
-    0.345
+    0.345,
+    -0.216
    ],
    "wake-forest": [
     -0.261,
@@ -2931,7 +3060,8 @@
     3.184,
     3.124,
     3.84,
-    4.063
+    4.063,
+    4.379
    ],
    "washington": [
     3.352,
@@ -2946,7 +3076,8 @@
     1.904,
     1.665,
     1.812,
-    1.95
+    1.95,
+    2.443
    ],
    "washington-state": [
     0.782,
@@ -2961,7 +3092,8 @@
     -2.026,
     -2.232,
     -1.75,
-    -1.983
+    -1.983,
+    -1.949
    ],
    "west-virginia": [
     -1.21,
@@ -2976,7 +3108,8 @@
     -0.323,
     0.055,
     -0.529,
-    -0.428
+    -0.428,
+    -0.356
    ],
    "western-kentucky": [
     0.347,
@@ -2991,7 +3124,8 @@
     -2.723,
     -2.978,
     -2.551,
-    -2.712
+    -2.712,
+    -2.896
    ],
    "western-michigan": [
     0.468,
@@ -3006,7 +3140,8 @@
     -0.061,
     -0.061,
     0.179,
-    -0.12
+    -0.12,
+    -0.447
    ],
    "wisconsin": [
     1.05,
@@ -3021,7 +3156,8 @@
     2.124,
     2.23,
     1.927,
-    2.469
+    2.469,
+    2.722
    ],
    "wyoming": [
     -3.759,
@@ -3036,7 +3172,8 @@
     -3.206,
     -2.574,
     -2.471,
-    -2.495
+    -2.495,
+    -2.631
    ],
    "north-dakota-state": [
     -2.691,
@@ -3051,7 +3188,8 @@
     0.181,
     0.33,
     0.375,
-    -0.085
+    -0.085,
+    -0.061
    ],
    "sacramento-state": [
     -2.691,
@@ -3066,7 +3204,8 @@
     -6.321,
     -6.078,
     -6.219,
-    -6.344
+    -6.344,
+    -6.065
    ]
   }
  },
@@ -3165,6 +3304,14 @@
    "su": 50,
    "mae": 11.561,
    "brier": 0.181,
+   "live": true
+  },
+  {
+   "week": 13,
+   "n": 65,
+   "su": 50,
+   "mae": 11.303,
+   "brier": 0.183,
    "live": true
   }
  ]

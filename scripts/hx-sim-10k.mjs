@@ -74,6 +74,9 @@ export async function loadInputs() {
   const seen = new Set();
   const listed = Object.fromEntries(teams.map((t) => [t.slug, 0]));
   for (const g of games) {
+    // Week 14 rows are the real conference title games (display only). The sim models the CCGs itself
+    // (synthetic top-2 per conference below), so counting the real rows too would double them.
+    if (g.week === 14) continue;
     seen.add(`${g.week}|${g.home}|${g.away}`);
     listed[g.home]++; listed[g.away]++;
     if (g.status === "final" && g.home_score != null && g.away_score != null) {
