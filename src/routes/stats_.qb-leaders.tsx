@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { PageHead, Panel } from "@/components/shell";
 import { TeamMark } from "@/components/marks";
+import { PositionSwitch } from "@/components/player-leaders-board";
 import {
   DEFAULT_LEADER_DIR,
   DEFAULT_LEADER_SCOPE,
@@ -94,6 +95,7 @@ function QbLeadersPage() {
         title="QB stat leaderboard"
         lede={`${poolPhrase}, sorted by ${SORT_LABEL[sort]}, ${dir === "best" ? "best first" : "worst first"}. Every other number shows its FBS rank among the ${fbsN} qualified QBs. Real season stats only: no player score, no second rating, and no Heisman prediction.`}
       />
+      <PositionSwitch active="qb" />
 
       <Panel className="mb-4">
         <h2 className="font-display text-lg">How to read it</h2>
@@ -119,9 +121,13 @@ function QbLeadersPage() {
           </li>
           <li>
             <span className="text-fg">QBs only.</span> Rusher and receiver EPA cover different play sets (carries,
-            targets), so they don&apos;t line up with a QB&apos;s total. Those boards live on{" "}
-            <Link to="/stats" search={{ tab: "rush" }} className="text-accent underline-offset-2 hover:underline">
-              /stats
+            targets), so they don&apos;t line up with a QB&apos;s total. They have their own boards:{" "}
+            <Link to="/stats/rushing-leaders" className="text-accent underline-offset-2 hover:underline">
+              rushers
+            </Link>{" "}
+            and{" "}
+            <Link to="/stats/receiving-leaders" className="text-accent underline-offset-2 hover:underline">
+              receivers
             </Link>
             .
           </li>
