@@ -31,6 +31,8 @@ import { Route as EdgeSplatRouteImport } from './routes/edge.$'
 import { Route as GamesIndexRouteImport } from './routes/games.index'
 import { Route as GamesKeyRouteImport } from './routes/games.$key'
 import { Route as StatsQbLeadersRouteImport } from './routes/stats_.qb-leaders'
+import { Route as StatsReceivingLeadersRouteImport } from './routes/stats_.receiving-leaders'
+import { Route as StatsRushingLeadersRouteImport } from './routes/stats_.rushing-leaders'
 import { Route as StoriesSlugRouteImport } from './routes/stories_.$slug'
 import { Route as TeamsSlugRouteImport } from './routes/teams.$slug'
 
@@ -144,6 +146,16 @@ const StatsQbLeadersRoute = StatsQbLeadersRouteImport.update({
   path: '/stats/qb-leaders',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StatsReceivingLeadersRoute = StatsReceivingLeadersRouteImport.update({
+  id: '/stats_/receiving-leaders',
+  path: '/stats/receiving-leaders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatsRushingLeadersRoute = StatsRushingLeadersRouteImport.update({
+  id: '/stats_/rushing-leaders',
+  path: '/stats/rushing-leaders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StoriesSlugRoute = StoriesSlugRouteImport.update({
   id: '/stories_/$slug',
   path: '/stories/$slug',
@@ -177,6 +189,8 @@ export interface FileRoutesByFullPath {
   '/edge/$': typeof EdgeSplatRoute
   '/games/$key': typeof GamesKeyRoute
   '/stats/qb-leaders': typeof StatsQbLeadersRoute
+  '/stats/receiving-leaders': typeof StatsReceivingLeadersRoute
+  '/stats/rushing-leaders': typeof StatsRushingLeadersRoute
   '/stories/$slug': typeof StoriesSlugRoute
   '/teams/$slug': typeof TeamsSlugRoute
   '/games/': typeof GamesIndexRoute
@@ -203,6 +217,8 @@ export interface FileRoutesByTo {
   '/edge/$': typeof EdgeSplatRoute
   '/games/$key': typeof GamesKeyRoute
   '/stats/qb-leaders': typeof StatsQbLeadersRoute
+  '/stats/receiving-leaders': typeof StatsReceivingLeadersRoute
+  '/stats/rushing-leaders': typeof StatsRushingLeadersRoute
   '/stories/$slug': typeof StoriesSlugRoute
   '/teams/$slug': typeof TeamsSlugRoute
   '/games': typeof GamesIndexRoute
@@ -230,6 +246,8 @@ export interface FileRoutesById {
   '/edge/$': typeof EdgeSplatRoute
   '/games/$key': typeof GamesKeyRoute
   '/stats_/qb-leaders': typeof StatsQbLeadersRoute
+  '/stats_/receiving-leaders': typeof StatsReceivingLeadersRoute
+  '/stats_/rushing-leaders': typeof StatsRushingLeadersRoute
   '/stories_/$slug': typeof StoriesSlugRoute
   '/teams/$slug': typeof TeamsSlugRoute
   '/games/': typeof GamesIndexRoute
@@ -258,6 +276,8 @@ export interface FileRouteTypes {
     | '/edge/$'
     | '/games/$key'
     | '/stats/qb-leaders'
+    | '/stats/receiving-leaders'
+    | '/stats/rushing-leaders'
     | '/stories/$slug'
     | '/teams/$slug'
     | '/games/'
@@ -284,6 +304,8 @@ export interface FileRouteTypes {
     | '/edge/$'
     | '/games/$key'
     | '/stats/qb-leaders'
+    | '/stats/receiving-leaders'
+    | '/stats/rushing-leaders'
     | '/stories/$slug'
     | '/teams/$slug'
     | '/games'
@@ -310,6 +332,8 @@ export interface FileRouteTypes {
     | '/edge/$'
     | '/games/$key'
     | '/stats_/qb-leaders'
+    | '/stats_/receiving-leaders'
+    | '/stats_/rushing-leaders'
     | '/stories_/$slug'
     | '/teams/$slug'
     | '/games/'
@@ -336,6 +360,8 @@ export interface RootRouteChildren {
   TalentRoute: typeof TalentRoute
   GamesKeyRoute: typeof GamesKeyRoute
   StatsQbLeadersRoute: typeof StatsQbLeadersRoute
+  StatsReceivingLeadersRoute: typeof StatsReceivingLeadersRoute
+  StatsRushingLeadersRoute: typeof StatsRushingLeadersRoute
   StoriesSlugRoute: typeof StoriesSlugRoute
   TeamsSlugRoute: typeof TeamsSlugRoute
   GamesIndexRoute: typeof GamesIndexRoute
@@ -497,6 +523,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StatsQbLeadersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stats_/receiving-leaders': {
+      id: '/stats_/receiving-leaders'
+      path: '/stats/receiving-leaders'
+      fullPath: '/stats/receiving-leaders'
+      preLoaderRoute: typeof StatsReceivingLeadersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stats_/rushing-leaders': {
+      id: '/stats_/rushing-leaders'
+      path: '/stats/rushing-leaders'
+      fullPath: '/stats/rushing-leaders'
+      preLoaderRoute: typeof StatsRushingLeadersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stories_/$slug': {
       id: '/stories_/$slug'
       path: '/stories/$slug'
@@ -545,6 +585,8 @@ const rootRouteChildren: RootRouteChildren = {
   TalentRoute: TalentRoute,
   GamesKeyRoute: GamesKeyRoute,
   StatsQbLeadersRoute: StatsQbLeadersRoute,
+  StatsReceivingLeadersRoute: StatsReceivingLeadersRoute,
+  StatsRushingLeadersRoute: StatsRushingLeadersRoute,
   StoriesSlugRoute: StoriesSlugRoute,
   TeamsSlugRoute: TeamsSlugRoute,
   GamesIndexRoute: GamesIndexRoute,

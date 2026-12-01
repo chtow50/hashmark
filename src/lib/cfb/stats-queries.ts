@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getSql } from "@/lib/db";
 import { STAT_TABS } from "./stats";
 import { buildLeaders, DEFAULT_LEADER_SORT, LEADER_SORTS } from "./qb-leaders";
+import { POS_BOARDS, posBase } from "./player-leaders";
 
 /** One /stats tab: rows joined to team name, conference, and color. Data file stays server-side. */
 export const getStatsTab = createServerFn({ method: "GET" })
@@ -63,6 +64,26 @@ export const getQbLeaders = createServerFn({ method: "GET" })
     });
     const meta = statsMeta();
     return { asOf: meta.as_of, advancedThrough: meta.advanced_through, n: board.n, rows: data.limit ? board.rows.slice(0, data.limit) : board.rows };
+  });
+
+/**
+ * Rusher / receiver stat leaderboards: every qualified FBS player for the board (same qualifier as /stats),
+ * raw season values plus team record and HX rank as context. Group, scope, sort, and ranks are computed
+ * client-side by viewPos (pure), so filters do not refetch.
+ */
+export const getPosLeaders = createServerFn({ method: "GET" })
+  .validator(z.object({ pos: z.enum(POS_BOARDS) }))
+  .handler(async ({ data }) => {
+    const { listTeams } = await import("./queries");
+    const teams = await listTeams();
+    const { statRows, statsMeta } = await import("./stats.server");
+    const rows = posBase(
+      data.pos,
+      statRows(data.pos, teams),
+      teams.map((t) => ({ slug: t.slug, w: t.seasonWins, l: t.seasonLosses, hxRank: t.hxRank ?? null })),
+    );
+    const meta = statsMeta();
+    return { asOf: meta.as_of, rows };
   });
 
 /** /coordinators: every FBS unit's 2026 production with its listed coordinator, plus 2024–26 coordinator records. */

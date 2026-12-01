@@ -212,6 +212,17 @@ function StatsPage() {
           · every qualified QB by total EPA, with FBS ranks on each stat.
         </p>
       ) : null}
+      {tab === "rush" || tab === "rec" ? (
+        <p className="mb-3 text-sm text-muted">
+          <Link
+            to={tab === "rush" ? "/stats/rushing-leaders" : "/stats/receiving-leaders"}
+            className="font-medium text-accent underline-offset-2 hover:underline"
+          >
+            {tab === "rush" ? "Rushing stat leaderboard" : "Receiving stat leaderboard"}
+          </Link>{" "}
+          · every qualified {tab === "rush" ? "rusher" : "receiver"} by position group, with FBS ranks on each stat.
+        </p>
+      ) : null}
       {tab === "teams" ? (
         <p className="mb-3 text-sm text-muted">
           <Link to="/coordinators" className="font-medium text-accent underline-offset-2 hover:underline">
