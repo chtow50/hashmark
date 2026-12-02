@@ -19,6 +19,7 @@ import { Route as EdgeRouteImport } from './routes/edge'
 import { Route as LogosRouteImport } from './routes/logos'
 import { Route as MatchupRouteImport } from './routes/matchup'
 import { Route as ModelRouteImport } from './routes/model'
+import { Route as PickemRouteImport } from './routes/pickem'
 import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as RecruitingRouteImport } from './routes/recruiting'
 import { Route as ScheduleRouteImport } from './routes/schedule'
@@ -84,6 +85,11 @@ const MatchupRoute = MatchupRouteImport.update({
 const ModelRoute = ModelRouteImport.update({
   id: '/model',
   path: '/model',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PickemRoute = PickemRouteImport.update({
+  id: '/pickem',
+  path: '/pickem',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RankingsRoute = RankingsRouteImport.update({
@@ -178,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/logos': typeof LogosRoute
   '/matchup': typeof MatchupRoute
   '/model': typeof ModelRoute
+  '/pickem': typeof PickemRoute
   '/rankings': typeof RankingsRoute
   '/recruiting': typeof RecruitingRoute
   '/schedule': typeof ScheduleRoute
@@ -206,6 +213,7 @@ export interface FileRoutesByTo {
   '/logos': typeof LogosRoute
   '/matchup': typeof MatchupRoute
   '/model': typeof ModelRoute
+  '/pickem': typeof PickemRoute
   '/rankings': typeof RankingsRoute
   '/recruiting': typeof RecruitingRoute
   '/schedule': typeof ScheduleRoute
@@ -235,6 +243,7 @@ export interface FileRoutesById {
   '/logos': typeof LogosRoute
   '/matchup': typeof MatchupRoute
   '/model': typeof ModelRoute
+  '/pickem': typeof PickemRoute
   '/rankings': typeof RankingsRoute
   '/recruiting': typeof RecruitingRoute
   '/schedule': typeof ScheduleRoute
@@ -265,6 +274,7 @@ export interface FileRouteTypes {
     | '/logos'
     | '/matchup'
     | '/model'
+    | '/pickem'
     | '/rankings'
     | '/recruiting'
     | '/schedule'
@@ -293,6 +303,7 @@ export interface FileRouteTypes {
     | '/logos'
     | '/matchup'
     | '/model'
+    | '/pickem'
     | '/rankings'
     | '/recruiting'
     | '/schedule'
@@ -321,6 +332,7 @@ export interface FileRouteTypes {
     | '/logos'
     | '/matchup'
     | '/model'
+    | '/pickem'
     | '/rankings'
     | '/recruiting'
     | '/schedule'
@@ -350,6 +362,7 @@ export interface RootRouteChildren {
   LogosRoute: typeof LogosRoute
   MatchupRoute: typeof MatchupRoute
   ModelRoute: typeof ModelRoute
+  PickemRoute: typeof PickemRoute
   RankingsRoute: typeof RankingsRoute
   RecruitingRoute: typeof RecruitingRoute
   ScheduleRoute: typeof ScheduleRoute
@@ -437,6 +450,13 @@ declare module '@tanstack/react-router' {
       path: '/model'
       fullPath: '/model'
       preLoaderRoute: typeof ModelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pickem': {
+      id: '/pickem'
+      path: '/pickem'
+      fullPath: '/pickem'
+      preLoaderRoute: typeof PickemRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rankings': {
@@ -575,6 +595,7 @@ const rootRouteChildren: RootRouteChildren = {
   LogosRoute: LogosRoute,
   MatchupRoute: MatchupRoute,
   ModelRoute: ModelRoute,
+  PickemRoute: PickemRoute,
   RankingsRoute: RankingsRoute,
   RecruitingRoute: RecruitingRoute,
   ScheduleRoute: ScheduleRoute,
