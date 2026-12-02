@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, Search, X } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { ChevronDown, Menu, Search, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { PinnedChip } from "@/components/pin";
 import { TeamFinder } from "@/components/team-finder";
 import { Button } from "@/components/ui/button";
@@ -8,18 +8,96 @@ import { CONFS, type ConfFilter } from "@/lib/cfb/conferences";
 import { MODEL } from "@/lib/cfb/model";
 import { cn } from "@/lib/utils";
 
-const NAV = [
+/** Five front-door links; everything else lives under More (and in the footer). */
+const PRIMARY_NAV = [
   { to: "/", label: "Board" },
   { to: "/schedule", label: "Schedule" },
   { to: "/rankings", label: "Rankings" },
   { to: "/stats", label: "Stats" },
-  { to: "/conferences", label: "Races" },
-  { to: "/matchup", label: "Matchup" },
   { to: "/pickem", label: "Pick'em" },
+] as const;
+
+const MORE_NAV = [
+  { to: "/conferences", label: "Conference races" },
+  { to: "/matchup", label: "Matchup" },
+  { to: "/coordinators", label: "Best coordinators" },
   { to: "/recruiting", label: "Recruiting" },
   { to: "/talent", label: "Talent" },
+  { to: "/accuracy", label: "Accuracy" },
   { to: "/model", label: "The Model" },
 ] as const;
+
+const NAV = [...PRIMARY_NAV, ...MORE_NAV] as const;
+
+function isActive(pathname: string, to: string) {
+  return to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
+}
+
+/**
+ * "More" menu without a menu library: the Vercel prebuilt function ships no node_modules,
+ * so any dependency the bundler leaves external (the Radix menu pulled in tslib) 500s every route.
+ */
+function MoreMenu({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const childActive = MORE_NAV.some((item) => isActive(pathname, item.to));
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="more-nav"
+        onClick={() => setOpen((v) => !v)}
+        className={cn(
+          "relative flex h-11 items-center gap-1 whitespace-nowrap px-2.5 text-sm tracking-wide transition-colors duration-150",
+          open || childActive ? "text-fg" : "text-muted hover:text-fg",
+        )}
+      >
+        More
+        <ChevronDown className={cn("size-3.5 transition-transform duration-150", open && "rotate-180")} aria-hidden />
+        {childActive ? <span className="absolute inset-x-2.5 -bottom-px h-px bg-accent" /> : null}
+      </button>
+      {open ? (
+        <div id="more-nav" className="absolute right-0 top-full z-50 mt-1.5 min-w-52 rounded-xl bg-surface p-1.5 shadow-[var(--shadow-border-hover)]">
+          {MORE_NAV.map((item) => {
+            const active = isActive(pathname, item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex h-11 items-center rounded-lg px-3 text-sm transition-colors duration-150 hover:bg-raised focus-visible:bg-raised",
+                  active ? "text-fg" : "text-muted hover:text-fg",
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 export function HashLogo({ className }: { className?: string }) {
   return (
@@ -52,12 +130,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 border-b border-line bg-bg/92 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:h-16 sm:px-6">
           <HashLogo />
-          <nav className="hidden items-center gap-1 lg:flex">
-            {NAV.map((item) => {
-              const active =
-                item.to === "/"
-                  ? pathname === "/"
-                  : pathname === item.to || pathname.startsWith(`${item.to}/`);
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+            {PRIMARY_NAV.map((item) => {
+              const active = isActive(pathname, item.to);
               return (
                 <Link
                   key={item.to}
@@ -75,6 +150,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </Link>
               );
             })}
+            <MoreMenu pathname={pathname} />
           </nav>
           <div className="flex items-center gap-1 sm:gap-2">
             <span className="hidden whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.16em] text-faint xl:inline">

@@ -105,6 +105,16 @@ var Check = createLucideIcon("check", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ChevronDown = createLucideIcon("chevron-down", [["path", {
+	d: "m6 9 6 6 6-6",
+	key: "qrunsl"
+}]]);
+/**
+* @license lucide-react v0.510.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var ChevronLeft = createLucideIcon("chevron-left", [["path", {
 	d: "m15 18-6-6 6-6",
 	key: "1wnfg3"
@@ -260,4 +270,4 @@ var X = createLucideIcon("x", [["path", {
 	key: "d8bk6v"
 }]]);
 //#endregion
-export { Plus as a, Download as c, Check as d, ArrowRight as f, Search as i, ChevronRight as l, TriangleAlert as n, Menu as o, Star as r, ImageDown as s, X as t, ChevronLeft as u };
+export { Plus as a, Download as c, ChevronDown as d, Check as f, Search as i, ChevronRight as l, TriangleAlert as n, Menu as o, ArrowRight as p, Star as r, ImageDown as s, X as t, ChevronLeft as u };

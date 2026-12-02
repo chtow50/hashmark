@@ -22,6 +22,7 @@ import { PinnedTeamCard } from "@/components/pinned-team-card";
 import { QbLeadersCard } from "@/components/qb-leaders-card";
 import { getQbLeaders } from "@/lib/cfb/stats-queries";
 import { listGames, listScheduleWeek, listTeams } from "@/lib/cfb/queries";
+import { PICKEM_WEEKS } from "@/lib/cfb/pickem";
 import { formatSeasonRecord } from "@/lib/cfb/season-record";
 import { MODEL, predictMatchup } from "@/lib/cfb/model";
 import { make12FreeFromSim } from "@/lib/cfb/season-sim";
@@ -89,8 +90,10 @@ function Home() {
       <PageHead
         kicker={`Week ${BOARD_WEEK} · HX ${MODEL.version}`}
         title={`Week ${BOARD_WEEK} board`}
-        lede={`HASHMARK runs a single rating — HX. It starts from recruiting talent, last year’s SP+/Elo/SRS, four-year win trend, returning production, and portal net, then is refit every week from this season’s results. Full 138 FBS. ${AP_STAMP.lede}`}
+        lede="One rating, HX, for all 138 FBS teams. It starts from talent and last year, then gets refit every week from real results."
       />
+
+      {featured && featurePred ? <FeaturedKick featured={featured} pred={featurePred} /> : null}
 
       <PinnedTeamCard teams={teams} slate={slate} week={FEATURED_SLATE_WEEK} />
 
@@ -117,11 +120,11 @@ function Home() {
             </div>
             <div className="grid grid-cols-3 gap-3 sm:gap-6">
               <Stat label="HX" value={fmtNum(one.hxRating, 2)} />
-              <Stat label="AP" value={apLabel(one.apRank)} hint={AP_STAMP.columnHint} />
+              <Stat label="AP" value={apLabel(one.apRank)} hint={`Week ${AP_STAMP.week} poll`} />
               <Stat
                 label="Make 12"
                 value={oneMake?.makeField != null ? fmtPct(oneMake.makeField, 1) : fmtPct(one.playoffOdds, 0)}
-                hint={oneMake?.makeFieldSource === "amd-draws" ? `make-field · ${SIM_10K_HX_STAMP} 10k` : undefined}
+                hint={oneMake?.makeFieldSource === "amd-draws" ? `Playoff odds · ${SIM_10K_HX_STAMP} 10k sims` : undefined}
               />
             </div>
           </div>
@@ -153,10 +156,6 @@ function Home() {
         </Panel>
 
         <div className="space-y-6">
-          {featured && featurePred ? (
-            <FeaturedKick featured={featured} pred={featurePred} />
-          ) : null}
-
           <DisagreementCard rows={disagreements} />
 
           <RisersFallersCard teams={teams} />
@@ -258,63 +257,75 @@ function FeaturedKick({ featured, pred }: { featured: ScheduleGame; pred: Predic
   const bookLine = book ? favoriteLine(featured.homeShort, featured.awayShort, book.spread) : null;
   const notableGap = book ? isNotableSpreadGap(pred.spread, book.spread) : false;
   const kick = featured.kickoffAt
-    ? formatKickCt(featured.kickoffAt)
+    ? `${formatKickDayTitle(featured.kickoffAt, featured.kickoffDate)} · ${formatKickCt(featured.kickoffAt)}`
     : formatKickDayTitle(null, featured.kickoffDate);
 
   return (
-    <Panel>
+    <Panel className="enter">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
-        Week {week} · {featured.location}
+        Game of the week · Week {week} · {featured.location}
       </p>
-      <h2 className="mt-2 font-display text-2xl tracking-wide">
-        {featured.neutral
-          ? `${featured.awayShort} vs ${featured.homeShort}`
-          : `${featured.awayShort} at ${featured.homeShort}`}
-      </h2>
-      <p className="mt-1 text-sm text-muted">
-        {kick}
-        {featured.tv ? ` · ${featured.tv}` : ""}
-        {featured.neutral ? " · Neutral" : ""}
-      </p>
-      {notableGap && bookLine ? (
-        <p className="mt-3 inline-flex h-6 items-center rounded-full bg-raised px-2 text-[11px] uppercase tracking-[0.12em] text-warn">
-          Spread gap
-        </p>
-      ) : null}
-      <div className="mt-5">
-        <WinBar
-          homePct={pred.homeWinPct}
-          homeName={featured.homeShort}
-          awayName={featured.awayShort}
-        />
+      <div className="mt-4 grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+        <div>
+          <h2 className="flex flex-wrap items-center gap-x-3 gap-y-2 font-display text-4xl tracking-wide sm:text-5xl">
+            <span className="inline-flex items-center gap-2.5">
+              <TeamMark slug={featured.awaySlug} color={featured.awayColor} swatchClassName="h-9 w-1.5 rounded-sm" logoSize={22} />
+              {featured.awayShort}
+            </span>
+            <span className="text-2xl text-faint">{featured.neutral ? "vs" : "at"}</span>
+            <span className="inline-flex items-center gap-2.5">
+              <TeamMark slug={featured.homeSlug} color={featured.homeColor} swatchClassName="h-9 w-1.5 rounded-sm" logoSize={22} />
+              {featured.homeShort}
+            </span>
+          </h2>
+          <p className="mt-2 text-sm text-muted">
+            {kick}
+            {featured.tv ? ` · ${featured.tv}` : ""}
+            {featured.neutral ? " · Neutral site" : ""}
+          </p>
+          <div className="mt-5 max-w-xl">
+            <WinBar homePct={pred.homeWinPct} homeName={featured.homeShort} awayName={featured.awayShort} />
+          </div>
+        </div>
+        <div>
+          <div className="grid grid-cols-2 gap-3">
+            <LineStat label="HASHMARK" value={hxLine} sub={`${fmtPct(hxWin * 100, 1)} to win`} />
+            <LineStat
+              label={book?.label ?? "Vegas"}
+              value={book && bookLine ? bookLine : null}
+              sub={book && book.total !== "—" ? `O/U ${book.total}` : book ? "Total not posted" : null}
+            />
+          </div>
+          {notableGap && bookLine ? (
+            <p className="mt-3 text-sm text-warn">
+              HASHMARK {hxLine} vs book {bookLine} · same favorite
+            </p>
+          ) : null}
+          {book?.note ? <p className="mt-2 text-xs leading-relaxed text-muted">{book.note}</p> : null}
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+            {(PICKEM_WEEKS as readonly number[]).includes(week) ? (
+              <Button asChild className="sm:flex-1">
+                <Link to="/pickem">
+                  Make your pick
+                  <ArrowRight className="size-4" />
+                </Link>
+              </Button>
+            ) : null}
+            <Button asChild variant="outline" className="sm:flex-1">
+              <Link
+                to="/matchup"
+                search={{
+                  home: featured.homeSlug,
+                  away: featured.awaySlug,
+                  ...(featured.neutral ? { neutral: true } : {}),
+                }}
+              >
+                Open matchup
+              </Link>
+            </Button>
+          </div>
+        </div>
       </div>
-      <div className="mt-5 grid grid-cols-2 gap-3">
-        <LineStat label="HASHMARK" value={hxLine} sub={`${fmtPct(hxWin * 100, 1)} to win`} />
-        <LineStat
-          label={book?.label ?? "Vegas"}
-          value={book && bookLine ? bookLine : null}
-          sub={book && book.total !== "—" ? `O/U ${book.total}` : book ? "Total not posted" : null}
-        />
-      </div>
-      {notableGap && bookLine ? (
-        <p className="mt-4 text-sm text-warn">
-          HASHMARK {hxLine} vs book {bookLine} · same favorite
-        </p>
-      ) : null}
-      {book?.note ? <p className="mt-2 text-xs leading-relaxed text-muted">{book.note}</p> : null}
-      <Button asChild variant="outline" className="mt-5 w-full">
-        <Link
-          to="/matchup"
-          search={{
-            home: featured.homeSlug,
-            away: featured.awaySlug,
-            ...(featured.neutral ? { neutral: true } : {}),
-          }}
-        >
-          Open matchup
-          <ArrowRight className="size-4" />
-        </Link>
-      </Button>
     </Panel>
   );
 }
@@ -335,7 +346,7 @@ function CfpBlock({ teams }: { teams: TeamSummary[] }) {
       </div>
       <p className="mb-4 text-sm text-muted">
         {CFP_STAMP.label} (committee top 25; ESPN, NCAA.com cross-check). The committee&rsquo;s order, shown beside HX rank and
-        HASHMARK make-field odds. Not a projected bracket.
+        HASHMARK&rsquo;s chance to make the 12-team field (Make 12). Not a projected bracket.
       </p>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[420px] text-sm tabular">
