@@ -31,6 +31,7 @@ import { Route as TalentRouteImport } from './routes/talent'
 import { Route as EdgeSplatRouteImport } from './routes/edge.$'
 import { Route as GamesIndexRouteImport } from './routes/games.index'
 import { Route as GamesKeyRouteImport } from './routes/games.$key'
+import { Route as StatsFiveFactorsRouteImport } from './routes/stats_.five-factors'
 import { Route as StatsQbLeadersRouteImport } from './routes/stats_.qb-leaders'
 import { Route as StatsReceivingLeadersRouteImport } from './routes/stats_.receiving-leaders'
 import { Route as StatsRushingLeadersRouteImport } from './routes/stats_.rushing-leaders'
@@ -147,6 +148,11 @@ const GamesKeyRoute = GamesKeyRouteImport.update({
   path: '/games/$key',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StatsFiveFactorsRoute = StatsFiveFactorsRouteImport.update({
+  id: '/stats_/five-factors',
+  path: '/stats/five-factors',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StatsQbLeadersRoute = StatsQbLeadersRouteImport.update({
   id: '/stats_/qb-leaders',
   path: '/stats/qb-leaders',
@@ -195,6 +201,7 @@ export interface FileRoutesByFullPath {
   '/talent': typeof TalentRoute
   '/edge/$': typeof EdgeSplatRoute
   '/games/$key': typeof GamesKeyRoute
+  '/stats/five-factors': typeof StatsFiveFactorsRoute
   '/stats/qb-leaders': typeof StatsQbLeadersRoute
   '/stats/receiving-leaders': typeof StatsReceivingLeadersRoute
   '/stats/rushing-leaders': typeof StatsRushingLeadersRoute
@@ -224,6 +231,7 @@ export interface FileRoutesByTo {
   '/talent': typeof TalentRoute
   '/edge/$': typeof EdgeSplatRoute
   '/games/$key': typeof GamesKeyRoute
+  '/stats/five-factors': typeof StatsFiveFactorsRoute
   '/stats/qb-leaders': typeof StatsQbLeadersRoute
   '/stats/receiving-leaders': typeof StatsReceivingLeadersRoute
   '/stats/rushing-leaders': typeof StatsRushingLeadersRoute
@@ -254,6 +262,7 @@ export interface FileRoutesById {
   '/talent': typeof TalentRoute
   '/edge/$': typeof EdgeSplatRoute
   '/games/$key': typeof GamesKeyRoute
+  '/stats_/five-factors': typeof StatsFiveFactorsRoute
   '/stats_/qb-leaders': typeof StatsQbLeadersRoute
   '/stats_/receiving-leaders': typeof StatsReceivingLeadersRoute
   '/stats_/rushing-leaders': typeof StatsRushingLeadersRoute
@@ -285,6 +294,7 @@ export interface FileRouteTypes {
     | '/talent'
     | '/edge/$'
     | '/games/$key'
+    | '/stats/five-factors'
     | '/stats/qb-leaders'
     | '/stats/receiving-leaders'
     | '/stats/rushing-leaders'
@@ -314,6 +324,7 @@ export interface FileRouteTypes {
     | '/talent'
     | '/edge/$'
     | '/games/$key'
+    | '/stats/five-factors'
     | '/stats/qb-leaders'
     | '/stats/receiving-leaders'
     | '/stats/rushing-leaders'
@@ -343,6 +354,7 @@ export interface FileRouteTypes {
     | '/talent'
     | '/edge/$'
     | '/games/$key'
+    | '/stats_/five-factors'
     | '/stats_/qb-leaders'
     | '/stats_/receiving-leaders'
     | '/stats_/rushing-leaders'
@@ -372,6 +384,7 @@ export interface RootRouteChildren {
   StrengthRoute: typeof StrengthRoute
   TalentRoute: typeof TalentRoute
   GamesKeyRoute: typeof GamesKeyRoute
+  StatsFiveFactorsRoute: typeof StatsFiveFactorsRoute
   StatsQbLeadersRoute: typeof StatsQbLeadersRoute
   StatsReceivingLeadersRoute: typeof StatsReceivingLeadersRoute
   StatsRushingLeadersRoute: typeof StatsRushingLeadersRoute
@@ -536,6 +549,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesKeyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stats_/five-factors': {
+      id: '/stats_/five-factors'
+      path: '/stats/five-factors'
+      fullPath: '/stats/five-factors'
+      preLoaderRoute: typeof StatsFiveFactorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stats_/qb-leaders': {
       id: '/stats_/qb-leaders'
       path: '/stats/qb-leaders'
@@ -605,6 +625,7 @@ const rootRouteChildren: RootRouteChildren = {
   StrengthRoute: StrengthRoute,
   TalentRoute: TalentRoute,
   GamesKeyRoute: GamesKeyRoute,
+  StatsFiveFactorsRoute: StatsFiveFactorsRoute,
   StatsQbLeadersRoute: StatsQbLeadersRoute,
   StatsReceivingLeadersRoute: StatsReceivingLeadersRoute,
   StatsRushingLeadersRoute: StatsRushingLeadersRoute,

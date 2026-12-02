@@ -221,6 +221,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link to="/stats/qb-leaders" className="hover:text-fg">QB stat leaders</Link>
             <Link to="/stats/rushing-leaders" className="hover:text-fg">Rushing leaders</Link>
             <Link to="/stats/receiving-leaders" className="hover:text-fg">Receiving leaders</Link>
+            <Link to="/stats/five-factors" className="hover:text-fg">Five Factors</Link>
             <Link to="/coordinators" className="hover:text-fg">Best coordinators</Link>
             <Link to="/coaches" className="hover:text-fg">Head coach before and after</Link>
             <Link to="/conferences" className="hover:text-fg">Conference races</Link>
