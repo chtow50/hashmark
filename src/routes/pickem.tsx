@@ -3,10 +3,12 @@ import { Check, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { DeskChip, TeamMark } from "@/components/marks";
 import { PageHead, Panel } from "@/components/shell";
+import { ShareImageButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { formatKickCt, formatKickDayTitle } from "@/lib/cfb/chicago";
 import { favoriteLine } from "@/lib/cfb/featured";
 import {
+  cardStats,
   isLocked,
   parsePicks,
   PICKEM_STORAGE_KEY,
@@ -34,6 +36,7 @@ export const Route = createFileRoute("/pickem")({
     seo({
       path: "/pickem",
       title: "Beat the Model · College football pick'em vs HX · HASHMARK",
+      image: "/og/pickem.jpg",
       description:
         "Pick every championship game and Army–Navy, then see which side HX took and how you grade against it on the tape. Picks stay on your device.",
     }),
@@ -136,6 +139,35 @@ function PickemPage() {
           <Button variant="outline" size="sm" onClick={copy} disabled={picked === 0}>
             {copied ? "Copied" : "Copy my picks"}
           </Button>
+          {picked > 0 ? (
+            <ShareImageButton
+              label="Share my card"
+              card={() => {
+                const c = cardStats(all, picks ?? {});
+                const g = c.score;
+                const stats =
+                  g.graded > 0
+                    ? [
+                        { label: "You", value: `${g.youWins}–${g.graded - g.youWins}` },
+                        { label: "HX", value: `${g.hxWins}–${g.graded - g.hxWins}` },
+                        { label: "Against HX", value: g.disagreements ? `${g.youWinsOnDisagreements}–${g.disagreements - g.youWinsOnDisagreements}` : "—" },
+                        { label: "Picks", value: `${c.picks}/${c.slate}` },
+                      ]
+                    : [
+                        { label: "Picks locked", value: `${c.picks}/${c.slate}` },
+                        { label: "Against HX", value: String(c.againstHx) },
+                      ];
+                return {
+                  kicker: "Beat the Model",
+                  title: "My picks vs HX",
+                  subtitle: g.graded > 0 ? `Graded on ${g.graded} FINAL game${g.graded === 1 ? "" : "s"}` : "Championship weekend and Army–Navy",
+                  stats,
+                  footer: "Pick'em · HX is the only rating · hashmarkcfb.com/pickem",
+                  filename: "hashmark-pickem",
+                };
+              }}
+            />
+          ) : null}
           <span className="text-xs text-faint">No account, no leaderboard yet. Nothing leaves your browser.</span>
         </div>
       </Panel>

@@ -9,7 +9,7 @@
  *  - teams: logo, name, mascot, conference (no HX number, so the Sunday refit cannot stale it)
  *  - games: FINAL score + the frozen pregame HX line (lock_home_hx/lock_away_hx via gradeGame)
  *    + stamped Vegas line. Only FINALs are carded.
- *  - /accuracy, /matchup and /coordinators: static explainer cards (`coordinators` arg = only that card).
+ *  - /accuracy, /matchup, /coordinators and /pickem: static explainer cards (`coordinators` / `pickem` arg = only that card).
  * Data: committed migrations replayed into in-memory PGLite (same as scripts/generate-game-keys.mjs).
  */
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
@@ -135,6 +135,9 @@ if (want("static")) {
 }
 if (want("coordinators")) {
   await shot(staticCard("Best coordinators", "Every FBS offense and defense ranked by production, with the coordinator each school lists. 2026 season and a 2024–26 average. Track record, not a coach rating.", "Production board · 2026 + 2024–26"), join(OUT, "coordinators.jpg"));
+}
+if (want("pickem")) {
+  await shot(staticCard("Beat the Model", "Pick every championship game and Army–Navy, then see which side HX took and how you grade against it once the games go FINAL.", "Pick'em vs HX"), join(OUT, "pickem.jpg"));
 }
 const cards = { teams: [], games: [] };
 for (const t of teams) {

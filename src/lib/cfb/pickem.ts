@@ -126,3 +126,18 @@ export function shareText(games: PickemGame[], picks: PickMap): string {
     });
   return lines.length ? `My HASHMARK pick'em:\n${lines.join("\n")}\nBeat the model: https://hashmarkcfb.com/pickem` : "";
 }
+
+export type CardStats = { picks: number; slate: number; againstHx: number; score: Score };
+
+/** Numbers for the share image: only what the page already shows. */
+export function cardStats(games: PickemGame[], picks: PickMap): CardStats {
+  let picked = 0;
+  let againstHx = 0;
+  for (const g of games) {
+    const p = picks[g.key];
+    if (!p) continue;
+    picked += 1;
+    if (p.side !== g.hxSide) againstHx += 1;
+  }
+  return { picks: picked, slate: games.length, againstHx, score: scorePicks(games, picks) };
+}
