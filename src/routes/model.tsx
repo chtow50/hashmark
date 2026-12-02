@@ -167,7 +167,7 @@ const GLOSSARY = [
   },
   {
     term: "Make 12",
-    def: "Chance a team makes the 12-team College Football Playoff field, from 10,000 season simulations seeded by HX. Not a national-title odds number.",
+    def: "Chance a team makes the 12-team College Football Playoff field, from 10,000 season simulations seeded by HX. Remaining games, including the real conference title games, are drawn from HX win probability. The field is picked from the latest CFP committee ranking, moved only by head-to-head results played after it, with the 2026 automatic bids (ACC, Big Ten, Big 12 and SEC champions, the top-ranked Group of Six team, Notre Dame if top 12). Not a national-title odds number.",
   },
   {
     term: "Closer / SU",

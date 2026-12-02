@@ -7,29 +7,30 @@ import type { ScheduleGame } from "./types";
 export const BOARD_WEEK = 14;
 
 /**
- * Last stamped AP ballot on the live board: Week 13 AP (Nov. 22), ESPN rankings API with an
- * NCAA.com cross-check (25/25 ranks, records, points; no ties; through games Nov. 21).
- * Source: data/week13_ap_top25_2026.json (migration 0120).
+ * Last stamped AP ballot on the live board: Week 14 AP (Nov. 29), ESPN rankings API with an
+ * NCAA.com cross-check (25/25 ranks, records, points; no ties; through games Nov. 28).
+ * Source: data/week14_ap_top25_2026.json (migration 0124).
  */
 export const AP_STAMP = {
-  week: 13,
-  asOf: "Nov. 22",
-  label: "Week 13 AP",
-  columnHint: "W13 stamp",
-  vsHx: "the last stamped AP poll (Week 13, Nov. 22)",
-  lede: "AP is the last stamped poll (Week 13, Nov. 22). CFP is the committee ranking of Nov. 24.",
+  week: 14,
+  asOf: "Nov. 29",
+  label: "Week 14 AP",
+  columnHint: "W14 stamp",
+  vsHx: "the last stamped AP poll (Week 14, Nov. 29)",
+  lede: "AP is the last stamped poll (Week 14, Nov. 29). CFP is the committee ranking of Dec. 1.",
 } as const;
 
 /**
  * Last stamped CFP committee ranking (top 25), ESPN rankings API with an NCAA.com
- * (25/25 ranks and records). Source: data/cfp_rankings_2026_11_24.json (0120).
- * The committee's number, not HASHMARK's — HX stays the only rating.
+ * (25/25 ranks and records). Source: data/cfp_rankings_2026_12_01.json (0124).
+ * The committee's number, not HASHMARK's — HX stays the only rating. The 10k sim's
+ * committee proxy starts from this same file (scripts/hx-sim-10k.mjs loadCfpRanking).
  */
 export const CFP_STAMP = {
-  release: "2026-11-24",
-  asOf: "Nov. 24",
-  label: "CFP rankings · Nov. 24",
-  columnHint: "Committee · Nov. 24",
+  release: "2026-12-01",
+  asOf: "Dec. 1",
+  label: "CFP rankings · Dec. 1",
+  columnHint: "Committee · Dec. 1",
 } as const;
 
 /**

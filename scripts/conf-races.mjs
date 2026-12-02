@@ -46,8 +46,11 @@ export async function main() {
       as_of_tz: "America/Chicago",
       source: SIM_OUT_JSON,
       title_game_rule:
-        "Top two by simulated conference win % (then conference wins, then HX, then a coin flip) meet at a neutral site. This is a simplified tiebreak, not each league's full rulebook.",
-      pac12_rule: "Pac-12 has two members in 2026 and no title game: champion by overall record, then head-to-head, then HX.",
+        "Every league uses its real, announced title game once the matchup is set (home field where the league plays on campus, neutral otherwise). Before that, the top two by simulated conference win % (then conference wins, then HX, then a coin flip) meet at a neutral site, a simplified tiebreak rather than each league's full rulebook.",
+      ccg_matchups: Object.keys(inputs.ccgs).length
+        ? `Set title games: ${Object.entries(inputs.ccgs).sort(([a], [b]) => a.localeCompare(b)).map(([c, g]) => `${c} ${inputs.teams.find((t) => t.slug === g.away)?.name} vs ${inputs.teams.find((t) => t.slug === g.home)?.name}`).join(" · ")}.`
+        : "No title-game matchups are set yet.",
+      conference_games: "Conference records count only games the league counts (the Week 13 Pac-12 crossover rematches and North Dakota State at San José State are nonconference).",
       independents: "Independents have no conference race.",
       note: "Conference title odds are the same numbers as the 10k sim file. National title odds are not shown here.",
     },

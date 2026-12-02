@@ -8,7 +8,7 @@ import races from "../../../data/conf_races_2026.json" with { type: "json" };
 export type ConfRaceRow = {
   slug: string;
   conference: string;
-  /** % of sims reaching the title game; null where the league plays none (Pac-12, Independents). */
+  /** % of sims reaching the title game; null where the league plays none (Independents). */
   make_ccg: number | null;
   /** % of sims winning the conference; null for Independents. */
   conf_title: number | null;
@@ -26,7 +26,8 @@ export type ConfRacesMeta = {
   as_of: string;
   source: string;
   title_game_rule: string;
-  pac12_rule: string;
+  ccg_matchups: string;
+  conference_games: string;
   note: string;
 };
 

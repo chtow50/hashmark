@@ -31,7 +31,7 @@ function ConferencesPage() {
   const meta = confRacesMeta();
   const bySlug = new Map(teams.map((t) => [t.slug, t]));
   const rows = confRace(conf);
-  const hasCcg = conf !== "Pac-12";
+  const hasCcg = rows.some((r) => r.make_ccg != null);
   const leader = rows[0];
   const leaderTeam = leader ? bySlug.get(leader.slug) : undefined;
   const alive = rows.filter((r) => (r.conf_title ?? 0) > 0).length;
@@ -150,7 +150,8 @@ function ConferencesPage() {
             {meta.n_sims.toLocaleString("en-US")} seasons, fixed seed {meta.seed}, on the {meta.hx_stamp} board. Each remaining game is a coin weighted by HX win probability (Elo = 1500 + 55 × HX, 60 points home field). Played games are locked.
           </li>
           <li>{meta.title_game_rule}</li>
-          <li>{meta.pac12_rule}</li>
+          <li>{meta.ccg_matchups}</li>
+          <li>{meta.conference_games}</li>
           <li>Title-game odds add to 200% in each league (two teams per game); league-title odds add to 100%. &ldquo;&lt;0.1%&rdquo; means alive but rare; 0% means it never happened in the draws.</li>
           <li>
             Same draws as Make 12 on the{" "}
