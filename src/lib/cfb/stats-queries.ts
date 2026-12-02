@@ -122,3 +122,11 @@ export const getCoaches = createServerFn({ method: "GET" }).handler(async () => 
   const info = Object.fromEntries(teams.map((t) => [t.slug, { name: t.name, color: t.colorPrimary, conference: t.conference, hxRank: t.hxRank ?? null }]));
   return { file, teams: info };
 });
+
+/** Five Factors board: every FBS team's raw efficiency, explosiveness, field position, finishing and turnover numbers. Views are computed client-side. */
+export const getFiveFactors = createServerFn({ method: "GET" }).handler(async () => {
+  const { listTeams } = await import("./queries");
+  const teams = await listTeams();
+  const { fiveFactorsBoard } = await import("./five-factors.server");
+  return fiveFactorsBoard(teams);
+});

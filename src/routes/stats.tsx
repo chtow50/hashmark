@@ -204,6 +204,14 @@ function StatsPage() {
         </div>
       </div>
 
+      {tab === "teams" ? (
+        <p className="mb-3 text-sm text-muted">
+          <Link to="/stats/five-factors" className="font-medium text-accent underline-offset-2 hover:underline">
+            Five Factors
+          </Link>{" "}
+          · efficiency, explosiveness, field position, finishing drives and turnovers for every team, offense and defense.
+        </p>
+      ) : null}
       {tab === "qb" ? (
         <p className="mb-3 text-sm text-muted">
           <Link to="/stats/qb-leaders" className="font-medium text-accent underline-offset-2 hover:underline">

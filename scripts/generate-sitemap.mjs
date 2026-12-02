@@ -32,6 +32,8 @@ export const STATIC_PATHS = [
   "/stats/qb-leaders",
   "/stats/rushing-leaders",
   "/stats/receiving-leaders",
+  "/stats/five-factors",
+  "/stats/five-factors?side=def",
   "/coordinators",
   "/coordinators?unit=def",
   "/coordinators?view=3y",
