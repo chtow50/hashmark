@@ -1,5 +1,5 @@
 import { w as require_jsx_runtime, x as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { vt as cn } from "./router-CwZGiktN.mjs";
+import { vt as cn } from "./router-Bw_F0ODC.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/talent-nav-1fmzWXDD.js
 var import_jsx_runtime = require_jsx_runtime();
 var ITEMS = [

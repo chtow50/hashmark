@@ -134,7 +134,7 @@ describe("conference races data", () => {
     for (const [c, s] of sums) {
       if (c === "Independent") continue;
       assert.ok(Math.abs(s.title - 100) < 0.05, `${c} title ${s.title}`);
-      if (c !== "Pac-12") assert.ok(Math.abs(s.ccg - 200) < 0.05, `${c} ccg ${s.ccg}`);
+      assert.ok(Math.abs(s.ccg - 200) < 0.05, `${c} ccg ${s.ccg}`);
     }
   });
 });

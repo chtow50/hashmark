@@ -3,11 +3,12 @@
   "n_sims": 10000,
   "seed": 20261112,
   "hx_stamp": "HX 2026.8",
-  "as_of": "2026-11-29",
+  "as_of": "2026-12-01",
   "as_of_tz": "America/Chicago",
   "source": "data/sim_10k_2026_hx2026_8.json",
-  "title_game_rule": "Top two by simulated conference win % (then conference wins, then HX, then a coin flip) meet at a neutral site. This is a simplified tiebreak, not each league's full rulebook.",
-  "pac12_rule": "Pac-12 has two members in 2026 and no title game: champion by overall record, then head-to-head, then HX.",
+  "title_game_rule": "Every league uses its real, announced title game once the matchup is set (home field where the league plays on campus, neutral otherwise). Before that, the top two by simulated conference win % (then conference wins, then HX, then a coin flip) meet at a neutral site, a simplified tiebreak rather than each league's full rulebook.",
+  "ccg_matchups": "Set title games: ACC Wake Forest vs Miami · American North Texas vs UTSA · Big 12 Texas Tech vs Utah · Big Ten Indiana vs UCLA · CUSA Jacksonville State vs Liberty · MAC Toledo vs Buffalo · Mountain West North Dakota State vs New Mexico · Pac-12 San Diego State vs Boise State · SEC Texas vs Georgia · Sun Belt Louisiana Tech vs Georgia Southern.",
+  "conference_games": "Conference records count only games the league counts (the Week 13 Pac-12 crossover rematches and North Dakota State at San José State are nonconference).",
   "independents": "Independents have no conference race.",
   "note": "Conference title odds are the same numbers as the 10k sim file. National title odds are not shown here."
  },
@@ -17,9 +18,9 @@
    "conference": "Mountain West",
    "make_ccg": 0,
    "conf_title": 0,
-   "conf_w_now": 3,
+   "conf_w_now": 5,
    "conf_l_now": 3,
-   "proj_conf_w": 3,
+   "proj_conf_w": 5,
    "proj_conf_l": 3,
    "proj_wins": 9
   },
@@ -95,9 +96,9 @@
    "make_ccg": 0,
    "conf_title": 0,
    "conf_w_now": 3,
-   "conf_l_now": 4,
+   "conf_l_now": 5,
    "proj_conf_w": 3,
-   "proj_conf_l": 4,
+   "proj_conf_l": 5,
    "proj_wins": 5
   },
   {
@@ -109,7 +110,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 5,
    "proj_conf_l": 3,
-   "proj_wins": 6.535
+   "proj_wins": 6.529
   },
   {
    "slug": "auburn",
@@ -146,14 +147,14 @@
   },
   {
    "slug": "boise-state",
-   "conference": "Mountain West",
+   "conference": "Pac-12",
    "make_ccg": 100,
-   "conf_title": 64.22,
-   "conf_w_now": 3,
+   "conf_title": 83.06,
+   "conf_w_now": 6,
    "conf_l_now": 1,
-   "proj_conf_w": 3,
+   "proj_conf_w": 6,
    "proj_conf_l": 1,
-   "proj_wins": 9.642
+   "proj_wins": 10.831
   },
   {
    "slug": "boston-college",
@@ -181,12 +182,12 @@
    "slug": "buffalo",
    "conference": "MAC",
    "make_ccg": 100,
-   "conf_title": 40.51,
+   "conf_title": 40.1,
    "conf_w_now": 7,
    "conf_l_now": 1,
    "proj_conf_w": 7,
    "proj_conf_l": 1,
-   "proj_wins": 9.405
+   "proj_wins": 9.401
   },
   {
    "slug": "byu",
@@ -278,13 +279,13 @@
   },
   {
    "slug": "colorado-state",
-   "conference": "Mountain West",
+   "conference": "Pac-12",
    "make_ccg": 0,
    "conf_title": 0,
-   "conf_w_now": 2,
-   "conf_l_now": 3,
-   "proj_conf_w": 2,
-   "proj_conf_l": 3,
+   "conf_w_now": 1,
+   "conf_l_now": 6,
+   "proj_conf_w": 1,
+   "proj_conf_l": 6,
    "proj_wins": 3
   },
   {
@@ -377,36 +378,36 @@
   },
   {
    "slug": "fresno-state",
-   "conference": "Mountain West",
+   "conference": "Pac-12",
    "make_ccg": 0,
    "conf_title": 0,
-   "conf_w_now": 2,
-   "conf_l_now": 3,
-   "proj_conf_w": 2,
-   "proj_conf_l": 3,
+   "conf_w_now": 3,
+   "conf_l_now": 4,
+   "proj_conf_w": 3,
+   "proj_conf_l": 4,
    "proj_wins": 6
   },
   {
    "slug": "georgia",
    "conference": "SEC",
    "make_ccg": 100,
-   "conf_title": 63.12,
+   "conf_title": 63.16,
    "conf_w_now": 8,
    "conf_l_now": 1,
    "proj_conf_w": 8,
    "proj_conf_l": 1,
-   "proj_wins": 11.631
+   "proj_wins": 11.632
   },
   {
    "slug": "georgia-southern",
    "conference": "Sun Belt",
    "make_ccg": 100,
-   "conf_title": 58.41,
-   "conf_w_now": 6,
+   "conf_title": 63.33,
+   "conf_w_now": 7,
    "conf_l_now": 1,
-   "proj_conf_w": 6,
+   "proj_conf_w": 7,
    "proj_conf_l": 1,
-   "proj_wins": 8.584
+   "proj_wins": 8.633
   },
   {
    "slug": "georgia-state",
@@ -435,9 +436,9 @@
    "conference": "Mountain West",
    "make_ccg": 0,
    "conf_title": 0,
-   "conf_w_now": 0,
+   "conf_w_now": 2,
    "conf_l_now": 6,
-   "proj_conf_w": 0,
+   "proj_conf_w": 2,
    "proj_conf_l": 6,
    "proj_wins": 4
   },
@@ -467,23 +468,23 @@
    "slug": "indiana",
    "conference": "Big Ten",
    "make_ccg": 100,
-   "conf_title": 51.1,
+   "conf_title": 60.75,
    "conf_w_now": 7,
    "conf_l_now": 2,
    "proj_conf_w": 7,
    "proj_conf_l": 2,
-   "proj_wins": 10.511
+   "proj_wins": 10.608
   },
   {
    "slug": "iowa",
    "conference": "Big Ten",
-   "make_ccg": 100,
-   "conf_title": 48.9,
+   "make_ccg": 0,
+   "conf_title": 0,
    "conf_w_now": 7,
    "conf_l_now": 2,
    "proj_conf_w": 7,
    "proj_conf_l": 2,
-   "proj_wins": 10.489
+   "proj_wins": 10
   },
   {
    "slug": "iowa-state",
@@ -500,12 +501,12 @@
    "slug": "jacksonville-state",
    "conference": "CUSA",
    "make_ccg": 100,
-   "conf_title": 28.32,
+   "conf_title": 21.56,
    "conf_w_now": 7,
    "conf_l_now": 1,
    "proj_conf_w": 7,
    "proj_conf_l": 1,
-   "proj_wins": 9.283
+   "proj_wins": 9.216
   },
   {
    "slug": "james-madison",
@@ -577,34 +578,34 @@
    "slug": "liberty",
    "conference": "CUSA",
    "make_ccg": 100,
-   "conf_title": 71.68,
+   "conf_title": 78.44,
    "conf_w_now": 8,
    "conf_l_now": 0,
    "proj_conf_w": 8,
    "proj_conf_l": 0,
-   "proj_wins": 11.717
+   "proj_wins": 11.784
   },
   {
    "slug": "louisiana",
    "conference": "Sun Belt",
-   "make_ccg": 100,
-   "conf_title": 41.59,
+   "make_ccg": 0,
+   "conf_title": 0,
    "conf_w_now": 6,
-   "conf_l_now": 1,
+   "conf_l_now": 2,
    "proj_conf_w": 6,
-   "proj_conf_l": 1,
-   "proj_wins": 9.416
+   "proj_conf_l": 2,
+   "proj_wins": 9
   },
   {
    "slug": "louisiana-tech",
-   "conference": "CUSA",
-   "make_ccg": 0,
-   "conf_title": 0,
-   "conf_w_now": 0,
-   "conf_l_now": 0,
-   "proj_conf_w": 0,
-   "proj_conf_l": 0,
-   "proj_wins": 9
+   "conference": "Sun Belt",
+   "make_ccg": 100,
+   "conf_title": 36.67,
+   "conf_w_now": 7,
+   "conf_l_now": 1,
+   "proj_conf_w": 7,
+   "proj_conf_l": 1,
+   "proj_wins": 9.367
   },
   {
    "slug": "louisville",
@@ -676,12 +677,12 @@
    "slug": "miami",
    "conference": "ACC",
    "make_ccg": 100,
-   "conf_title": 57.45,
+   "conf_title": 57.34,
    "conf_w_now": 9,
    "conf_l_now": 0,
    "proj_conf_w": 9,
    "proj_conf_l": 0,
-   "proj_wins": 11.575
+   "proj_wins": 11.573
   },
   {
    "slug": "miami-oh",
@@ -780,7 +781,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 4,
    "proj_conf_l": 4,
-   "proj_wins": 5.465
+   "proj_wins": 5.471
   },
   {
    "slug": "nc-state",
@@ -809,9 +810,9 @@
    "conference": "Mountain West",
    "make_ccg": 0,
    "conf_title": 0,
-   "conf_w_now": 2,
+   "conf_w_now": 4,
    "conf_l_now": 4,
-   "proj_conf_w": 2,
+   "proj_conf_w": 4,
    "proj_conf_l": 4,
    "proj_wins": 5
   },
@@ -819,12 +820,12 @@
    "slug": "new-mexico",
    "conference": "Mountain West",
    "make_ccg": 100,
-   "conf_title": 35.78,
-   "conf_w_now": 6,
+   "conf_title": 66.13,
+   "conf_w_now": 7,
    "conf_l_now": 1,
-   "proj_conf_w": 6,
+   "proj_conf_w": 7,
    "proj_conf_l": 1,
-   "proj_wins": 10.358
+   "proj_wins": 10.661
   },
   {
    "slug": "new-mexico-state",
@@ -851,34 +852,34 @@
   {
    "slug": "north-dakota-state",
    "conference": "Mountain West",
-   "make_ccg": 0,
-   "conf_title": 0,
-   "conf_w_now": 5,
+   "make_ccg": 100,
+   "conf_title": 33.87,
+   "conf_w_now": 6,
    "conf_l_now": 2,
-   "proj_conf_w": 5,
+   "proj_conf_w": 6,
    "proj_conf_l": 2,
-   "proj_wins": 10
+   "proj_wins": 10.339
   },
   {
    "slug": "north-texas",
    "conference": "American",
    "make_ccg": 100,
-   "conf_title": 46.32,
+   "conf_title": 38.19,
    "conf_w_now": 6,
    "conf_l_now": 2,
    "proj_conf_w": 6,
    "proj_conf_l": 2,
-   "proj_wins": 8.463
+   "proj_wins": 8.382
   },
   {
    "slug": "northern-illinois",
-   "conference": "MAC",
+   "conference": "Mountain West",
    "make_ccg": 0,
    "conf_title": 0,
-   "conf_w_now": 0,
-   "conf_l_now": 0,
-   "proj_conf_w": 0,
-   "proj_conf_l": 0,
+   "conf_w_now": 1,
+   "conf_l_now": 7,
+   "proj_conf_w": 1,
+   "proj_conf_l": 7,
    "proj_wins": 1
   },
   {
@@ -953,9 +954,9 @@
    "make_ccg": 0,
    "conf_title": 0,
    "conf_w_now": 2,
-   "conf_l_now": 5,
+   "conf_l_now": 6,
    "proj_conf_w": 2,
-   "proj_conf_l": 5,
+   "proj_conf_l": 6,
    "proj_wins": 3
   },
   {
@@ -983,13 +984,13 @@
   {
    "slug": "oregon-state",
    "conference": "Pac-12",
-   "make_ccg": null,
-   "conf_title": 100,
-   "conf_w_now": 1,
-   "conf_l_now": 0,
-   "proj_conf_w": 1,
-   "proj_conf_l": 0,
-   "proj_wins": 6
+   "make_ccg": 0,
+   "conf_title": 0,
+   "conf_w_now": 4,
+   "conf_l_now": 3,
+   "proj_conf_w": 4,
+   "proj_conf_l": 3,
+   "proj_wins": 7
   },
   {
    "slug": "penn-state",
@@ -1070,24 +1071,24 @@
   },
   {
    "slug": "san-diego-state",
-   "conference": "Mountain West",
-   "make_ccg": 0,
-   "conf_title": 0,
-   "conf_w_now": 3,
-   "conf_l_now": 1,
-   "proj_conf_w": 3,
-   "proj_conf_l": 1,
-   "proj_wins": 6
+   "conference": "Pac-12",
+   "make_ccg": 100,
+   "conf_title": 16.94,
+   "conf_w_now": 5,
+   "conf_l_now": 2,
+   "proj_conf_w": 5,
+   "proj_conf_l": 2,
+   "proj_wins": 6.169
   },
   {
    "slug": "san-jose-state",
    "conference": "Mountain West",
    "make_ccg": 0,
    "conf_title": 0,
-   "conf_w_now": 1,
-   "conf_l_now": 7,
-   "proj_conf_w": 1,
-   "proj_conf_l": 7,
+   "conf_w_now": 3,
+   "conf_l_now": 5,
+   "proj_conf_w": 3,
+   "proj_conf_l": 5,
    "proj_wins": 5
   },
   {
@@ -1107,9 +1108,9 @@
    "make_ccg": 0,
    "conf_title": 0,
    "conf_w_now": 5,
-   "conf_l_now": 2,
+   "conf_l_now": 3,
    "proj_conf_w": 5,
-   "proj_conf_l": 2,
+   "proj_conf_l": 3,
    "proj_wins": 7
   },
   {
@@ -1129,9 +1130,9 @@
    "make_ccg": 0,
    "conf_title": 0,
    "conf_w_now": 3,
-   "conf_l_now": 4,
+   "conf_l_now": 5,
    "proj_conf_w": 3,
-   "proj_conf_l": 4,
+   "proj_conf_l": 5,
    "proj_wins": 4
   },
   {
@@ -1193,12 +1194,12 @@
    "slug": "texas",
    "conference": "SEC",
    "make_ccg": 100,
-   "conf_title": 36.88,
+   "conf_title": 36.84,
    "conf_w_now": 7,
    "conf_l_now": 2,
    "proj_conf_w": 7,
    "proj_conf_l": 2,
-   "proj_wins": 10.369
+   "proj_wins": 10.368
   },
   {
    "slug": "texas-am",
@@ -1213,36 +1214,36 @@
   },
   {
    "slug": "texas-state",
-   "conference": "Sun Belt",
+   "conference": "Pac-12",
    "make_ccg": 0,
    "conf_title": 0,
-   "conf_w_now": 0,
-   "conf_l_now": 0,
-   "proj_conf_w": 0,
-   "proj_conf_l": 0,
+   "conf_w_now": 5,
+   "conf_l_now": 2,
+   "proj_conf_w": 5,
+   "proj_conf_l": 2,
    "proj_wins": 7
   },
   {
    "slug": "texas-tech",
    "conference": "Big 12",
    "make_ccg": 100,
-   "conf_title": 43.99,
+   "conf_title": 42.7,
    "conf_w_now": 8,
    "conf_l_now": 1,
    "proj_conf_w": 8,
    "proj_conf_l": 1,
-   "proj_wins": 11.44
+   "proj_wins": 11.427
   },
   {
    "slug": "toledo",
    "conference": "MAC",
    "make_ccg": 100,
-   "conf_title": 59.49,
+   "conf_title": 59.9,
    "conf_w_now": 7,
    "conf_l_now": 1,
    "proj_conf_w": 7,
    "proj_conf_l": 1,
-   "proj_wins": 10.595
+   "proj_wins": 10.599
   },
   {
    "slug": "troy",
@@ -1250,9 +1251,9 @@
    "make_ccg": 0,
    "conf_title": 0,
    "conf_w_now": 2,
-   "conf_l_now": 5,
+   "conf_l_now": 6,
    "proj_conf_w": 2,
-   "proj_conf_l": 5,
+   "proj_conf_l": 6,
    "proj_wins": 4
   },
   {
@@ -1302,13 +1303,13 @@
   {
    "slug": "ucla",
    "conference": "Big Ten",
-   "make_ccg": 0,
-   "conf_title": 0,
+   "make_ccg": 100,
+   "conf_title": 39.25,
    "conf_w_now": 7,
    "conf_l_now": 2,
    "proj_conf_w": 7,
    "proj_conf_l": 2,
-   "proj_wins": 10
+   "proj_wins": 10.393
   },
   {
    "slug": "uconn",
@@ -1327,9 +1328,9 @@
    "make_ccg": 0,
    "conf_title": 0,
    "conf_w_now": 2,
-   "conf_l_now": 5,
+   "conf_l_now": 6,
    "proj_conf_w": 2,
-   "proj_conf_l": 5,
+   "proj_conf_l": 6,
    "proj_wins": 2
   },
   {
@@ -1337,9 +1338,9 @@
    "conference": "Mountain West",
    "make_ccg": 0,
    "conf_title": 0,
-   "conf_w_now": 5,
+   "conf_w_now": 6,
    "conf_l_now": 2,
-   "proj_conf_w": 5,
+   "proj_conf_w": 6,
    "proj_conf_l": 2,
    "proj_wins": 8
   },
@@ -1369,45 +1370,45 @@
    "slug": "utah",
    "conference": "Big 12",
    "make_ccg": 100,
-   "conf_title": 56.01,
+   "conf_title": 57.3,
    "conf_w_now": 9,
    "conf_l_now": 0,
    "proj_conf_w": 9,
    "proj_conf_l": 0,
-   "proj_wins": 12.56
+   "proj_wins": 12.573
   },
   {
    "slug": "utah-state",
-   "conference": "Mountain West",
+   "conference": "Pac-12",
    "make_ccg": 0,
    "conf_title": 0,
-   "conf_w_now": 2,
-   "conf_l_now": 2,
-   "proj_conf_w": 2,
-   "proj_conf_l": 2,
-   "proj_wins": 4
+   "conf_w_now": 3,
+   "conf_l_now": 4,
+   "proj_conf_w": 3,
+   "proj_conf_l": 4,
+   "proj_wins": 5
   },
   {
    "slug": "utep",
-   "conference": "CUSA",
+   "conference": "Mountain West",
    "make_ccg": 0,
    "conf_title": 0,
    "conf_w_now": 0,
-   "conf_l_now": 0,
+   "conf_l_now": 8,
    "proj_conf_w": 0,
-   "proj_conf_l": 0,
+   "proj_conf_l": 8,
    "proj_wins": 1
   },
   {
    "slug": "utsa",
    "conference": "American",
    "make_ccg": 100,
-   "conf_title": 53.68,
+   "conf_title": 61.81,
    "conf_w_now": 7,
    "conf_l_now": 1,
    "proj_conf_w": 7,
    "proj_conf_l": 1,
-   "proj_wins": 10.537
+   "proj_wins": 10.618
   },
   {
    "slug": "vanderbilt",
@@ -1446,12 +1447,12 @@
    "slug": "wake-forest",
    "conference": "ACC",
    "make_ccg": 100,
-   "conf_title": 42.55,
+   "conf_title": 42.66,
    "conf_w_now": 8,
    "conf_l_now": 1,
    "proj_conf_w": 8,
    "proj_conf_l": 1,
-   "proj_wins": 11.426
+   "proj_wins": 11.427
   },
   {
    "slug": "washington",
@@ -1467,13 +1468,13 @@
   {
    "slug": "washington-state",
    "conference": "Pac-12",
-   "make_ccg": null,
+   "make_ccg": 0,
    "conf_title": 0,
-   "conf_w_now": 0,
-   "conf_l_now": 1,
-   "proj_conf_w": 0,
-   "proj_conf_l": 1,
-   "proj_wins": 2
+   "conf_w_now": 1,
+   "conf_l_now": 6,
+   "proj_conf_w": 1,
+   "proj_conf_l": 6,
+   "proj_wins": 3
   },
   {
    "slug": "west-virginia",
@@ -1524,10 +1525,10 @@
    "conference": "Mountain West",
    "make_ccg": 0,
    "conf_title": 0,
-   "conf_w_now": 4,
-   "conf_l_now": 3,
-   "proj_conf_w": 4,
-   "proj_conf_l": 3,
+   "conf_w_now": 6,
+   "conf_l_now": 2,
+   "proj_conf_w": 6,
+   "proj_conf_l": 2,
    "proj_wins": 7
   }
  ]

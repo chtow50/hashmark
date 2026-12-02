@@ -204,16 +204,16 @@ test("board chrome is Week 14; featured slate is the Week 14 pin", () => {
   assert.equal(MODEL.weekLabel, "Week 14 board");
 });
 
-test("AP chrome is the last stamped Week 13 poll (Nov. 22); CFP is the Nov. 24 committee ranking", () => {
-  assert.equal(AP_STAMP.week, 13);
-  assert.equal(AP_STAMP.asOf, "Nov. 22");
-  assert.equal(AP_STAMP.label, "Week 13 AP");
-  assert.equal(AP_STAMP.columnHint, "W13 stamp");
+test("AP chrome is the last stamped Week 14 poll (Nov. 29); CFP is the Dec. 1 committee ranking", () => {
+  assert.equal(AP_STAMP.week, 14);
+  assert.equal(AP_STAMP.asOf, "Nov. 29");
+  assert.equal(AP_STAMP.label, "Week 14 AP");
+  assert.equal(AP_STAMP.columnHint, "W14 stamp");
   assert.equal(BOARD_WEEK, 14);
-  assert.match(AP_STAMP.vsHx, /Week 13, Nov\. 22/);
+  assert.match(AP_STAMP.vsHx, /Week 14, Nov\. 29/);
   assert.doesNotMatch(AP_STAMP.lede, /HX is Week/);
-  assert.match(AP_STAMP.lede, /last stamped poll \(Week 13, Nov\. 22\)/);
-  assert.match(AP_STAMP.lede, /CFP is the committee ranking of Nov\. 24/);
+  assert.match(AP_STAMP.lede, /last stamped poll \(Week 14, Nov\. 29\)/);
+  assert.match(AP_STAMP.lede, /CFP is the committee ranking of Dec\. 1/);
   assert.doesNotMatch(AP_STAMP.lede, /Oct\. 25/);
   assert.doesNotMatch(AP_STAMP.lede, /Oct\. 18/);
   assert.doesNotMatch(AP_STAMP.lede, /Oct\. 11/);

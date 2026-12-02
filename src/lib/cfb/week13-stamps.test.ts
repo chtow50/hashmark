@@ -120,9 +120,32 @@ describe("Week 13 AP (Nov. 22) + CFP committee (Nov. 24) stamp (0120)", () => {
     assert.doesNotMatch(body, /hx_|make_field|win_title|truncate|games/i);
   });
 
+  it("was superseded on the chrome by the Week 14 AP + Dec. 1 CFP stamp (0124)", () => {
+    assert.equal(AP_STAMP.week, 14);
+    assert.equal(AP_STAMP.asOf, "Nov. 29");
+    assert.equal(CFP_STAMP.release, "2026-12-01");
+  });
+});
+
+describe("Week 14 AP (Nov. 29) + CFP committee (Dec. 1) stamp (0124)", () => {
+  const sql124 = readFileSync(join(root, "migrations/0124_week14_ap_cfp_rankings.sql"), "utf8");
+  const ap = JSON.parse(readFileSync(join(root, "data/week14_ap_top25_2026.json"), "utf8"));
+  const cfp = JSON.parse(readFileSync(join(root, "data/cfp_rankings_2026_12_01.json"), "utf8"));
+
+  it("stamps 25/25 AP and CFP ranks that match the committed packs", () => {
+    assert.equal(ap.teams.length, 25);
+    assert.equal(cfp.teams.length, 25);
+    for (const t of ap.teams) assert.match(sql124, new RegExp(`\\('${t.slug}', ${t.rank}\\)`));
+    for (const t of cfp.teams) assert.match(sql124, new RegExp(`\\('${t.slug}', ${t.rank}\\)`));
+    assert.equal(cfp.teams[0].slug, "georgia");
+    assert.equal(cfp.teams[12].slug, "alabama");
+    const body = sql124.split("\n").filter((l) => !l.startsWith("--")).join("\n");
+    assert.doesNotMatch(body, /hx_|make_field|win_title|truncate|games/i);
+  });
+
   it("is the live chrome", () => {
-    assert.equal(AP_STAMP.week, 13);
-    assert.equal(AP_STAMP.asOf, "Nov. 22");
-    assert.equal(CFP_STAMP.release, "2026-11-24");
+    assert.equal(AP_STAMP.week, 14);
+    assert.equal(AP_STAMP.asOf, "Nov. 29");
+    assert.equal(CFP_STAMP.release, "2026-12-01");
   });
 });

@@ -1,0 +1,162 @@
+{
+  "product": "CFP committee rankings stamp",
+  "poll": "CFP",
+  "season": 2026,
+  "release": "2026-12-01",
+  "as_of_label": "CFP rankings · Dec. 1",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings (Playoff Committee Rankings, 2026-12-01)",
+  "source_secondary": "NCAA.com rankings API cross-check (25/25 ranks and records; through games Nov. 28)",
+  "scope": "Committee top 25 only. Not a HASHMARK number; HX is the only rating.",
+  "teams": [
+    {
+      "rank": 1,
+      "school": "Georgia",
+      "slug": "georgia",
+      "record": "11-1"
+    },
+    {
+      "rank": 2,
+      "school": "Utah",
+      "slug": "utah",
+      "record": "12-0"
+    },
+    {
+      "rank": 3,
+      "school": "Texas",
+      "slug": "texas",
+      "record": "10-2"
+    },
+    {
+      "rank": 4,
+      "school": "Notre Dame",
+      "slug": "notre-dame",
+      "record": "11-1"
+    },
+    {
+      "rank": 5,
+      "school": "Tennessee",
+      "slug": "tennessee",
+      "record": "10-2"
+    },
+    {
+      "rank": 6,
+      "school": "Miami",
+      "slug": "miami",
+      "record": "11-1"
+    },
+    {
+      "rank": 7,
+      "school": "Wake Forest",
+      "slug": "wake-forest",
+      "record": "11-1"
+    },
+    {
+      "rank": 8,
+      "school": "BYU",
+      "slug": "byu",
+      "record": "10-2"
+    },
+    {
+      "rank": 9,
+      "school": "Texas Tech",
+      "slug": "texas-tech",
+      "record": "11-1"
+    },
+    {
+      "rank": 10,
+      "school": "Iowa",
+      "slug": "iowa",
+      "record": "10-2"
+    },
+    {
+      "rank": 11,
+      "school": "Indiana",
+      "slug": "indiana",
+      "record": "10-2"
+    },
+    {
+      "rank": 12,
+      "school": "USC",
+      "slug": "usc",
+      "record": "9-3"
+    },
+    {
+      "rank": 13,
+      "school": "Alabama",
+      "slug": "alabama",
+      "record": "9-3"
+    },
+    {
+      "rank": 14,
+      "school": "UCLA",
+      "slug": "ucla",
+      "record": "10-2"
+    },
+    {
+      "rank": 15,
+      "school": "Oklahoma",
+      "slug": "oklahoma",
+      "record": "8-4"
+    },
+    {
+      "rank": 16,
+      "school": "Arizona",
+      "slug": "arizona",
+      "record": "9-3"
+    },
+    {
+      "rank": 17,
+      "school": "Oregon",
+      "slug": "oregon",
+      "record": "8-4"
+    },
+    {
+      "rank": 18,
+      "school": "Houston",
+      "slug": "houston",
+      "record": "9-3"
+    },
+    {
+      "rank": 19,
+      "school": "Florida",
+      "slug": "florida",
+      "record": "8-4"
+    },
+    {
+      "rank": 20,
+      "school": "Ohio State",
+      "slug": "ohio-state",
+      "record": "8-4"
+    },
+    {
+      "rank": 21,
+      "school": "Ole Miss",
+      "slug": "ole-miss",
+      "record": "8-4"
+    },
+    {
+      "rank": 22,
+      "school": "Washington",
+      "slug": "washington",
+      "record": "8-4"
+    },
+    {
+      "rank": 23,
+      "school": "Auburn",
+      "slug": "auburn",
+      "record": "8-4"
+    },
+    {
+      "rank": 24,
+      "school": "Kentucky",
+      "slug": "kentucky",
+      "record": "8-4"
+    },
+    {
+      "rank": 25,
+      "school": "Wisconsin",
+      "slug": "wisconsin",
+      "record": "8-4"
+    }
+  ]
+}
