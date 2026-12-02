@@ -1,7 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { PinnedChip } from "@/components/pin";
 import { TeamFinder } from "@/components/team-finder";
 import { Button } from "@/components/ui/button";
@@ -34,45 +33,69 @@ function isActive(pathname: string, to: string) {
   return to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
 }
 
+/**
+ * "More" menu without a menu library: the Vercel prebuilt function ships no node_modules,
+ * so any dependency the bundler leaves external (the Radix menu pulled in tslib) 500s every route.
+ */
 function MoreMenu({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
   const childActive = MORE_NAV.some((item) => isActive(pathname, item.to));
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
-    <DropdownMenu.Root modal={false}>
-      <DropdownMenu.Trigger
+    <div ref={rootRef} className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="more-nav"
+        onClick={() => setOpen((v) => !v)}
         className={cn(
           "relative flex h-11 items-center gap-1 whitespace-nowrap px-2.5 text-sm tracking-wide transition-colors duration-150",
-          "data-[state=open]:text-fg",
-          childActive ? "text-fg" : "text-muted hover:text-fg",
+          open || childActive ? "text-fg" : "text-muted hover:text-fg",
         )}
       >
         More
-        <ChevronDown className="size-3.5" aria-hidden />
+        <ChevronDown className={cn("size-3.5 transition-transform duration-150", open && "rotate-180")} aria-hidden />
         {childActive ? <span className="absolute inset-x-2.5 -bottom-px h-px bg-accent" /> : null}
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Content
-          align="end"
-          sideOffset={6}
-          className="z-50 min-w-52 rounded-xl bg-surface p-1.5 shadow-[var(--shadow-border-hover)]"
-        >
-          {MORE_NAV.map((item) => (
-            <DropdownMenu.Item key={item.to} asChild>
+      </button>
+      {open ? (
+        <div id="more-nav" className="absolute right-0 top-full z-50 mt-1.5 min-w-52 rounded-xl bg-surface p-1.5 shadow-[var(--shadow-border-hover)]">
+          {MORE_NAV.map((item) => {
+            const active = isActive(pathname, item.to);
+            return (
               <Link
+                key={item.to}
                 to={item.to}
-                aria-current={isActive(pathname, item.to) ? "page" : undefined}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-11 items-center rounded-lg px-3 text-sm outline-none transition-colors duration-150",
-                  "data-[highlighted]:bg-raised",
-                  isActive(pathname, item.to) ? "text-fg" : "text-muted data-[highlighted]:text-fg",
+                  "flex h-11 items-center rounded-lg px-3 text-sm transition-colors duration-150 hover:bg-raised focus-visible:bg-raised",
+                  active ? "text-fg" : "text-muted hover:text-fg",
                 )}
               >
                 {item.label}
               </Link>
-            </DropdownMenu.Item>
-          ))}
-        </DropdownMenu.Content>
-      </DropdownMenu.Portal>
-    </DropdownMenu.Root>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
   );
 }
 
