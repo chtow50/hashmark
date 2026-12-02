@@ -15,6 +15,7 @@ const NAV = [
   { to: "/stats", label: "Stats" },
   { to: "/conferences", label: "Races" },
   { to: "/matchup", label: "Matchup" },
+  { to: "/pickem", label: "Pick'em" },
   { to: "/recruiting", label: "Recruiting" },
   { to: "/talent", label: "Talent" },
   { to: "/model", label: "The Model" },
@@ -63,20 +64,20 @@ export function AppShell({ children }: { children: ReactNode }) {
                   to={item.to}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative flex h-11 items-center px-3 text-sm tracking-wide transition-colors duration-150",
+                    "relative flex h-11 items-center whitespace-nowrap px-2.5 text-sm tracking-wide transition-colors duration-150",
                     active ? "text-fg" : "text-muted hover:text-fg",
                   )}
                 >
                   {item.label}
                   {active ? (
-                    <span className="absolute inset-x-3 -bottom-px h-px bg-accent" />
+                    <span className="absolute inset-x-2.5 -bottom-px h-px bg-accent" />
                   ) : null}
                 </Link>
               );
             })}
           </nav>
           <div className="flex items-center gap-1 sm:gap-2">
-            <span className="hidden font-mono text-[11px] uppercase tracking-[0.16em] text-faint xl:inline">
+            <span className="hidden whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.16em] text-faint xl:inline">
               {MODEL.weekLabel}
             </span>
             <PinnedChip />

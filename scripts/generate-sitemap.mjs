@@ -24,6 +24,7 @@ export const STATIC_PATHS = [
   "/stories",
   "/rankings",
   "/matchup",
+  "/pickem",
   "/recruiting",
   "/talent",
   "/stats",
