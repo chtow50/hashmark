@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { isLocked, parsePicks, scorePicks, shareText, toPickemGames, type PickemGame, type PickMap } from "./pickem.ts";
+import { cardStats, isLocked, parsePicks, scorePicks, shareText, toPickemGames, type PickemGame, type PickMap } from "./pickem.ts";
 import type { ScheduleGame } from "./types.ts";
 
 const base = {
@@ -59,5 +59,17 @@ describe("pickem", () => {
     const games = toPickemGames([mk({})]);
     assert.equal(shareText(games, {}), "");
     assert.match(shareText(games, { [games[0]!.key]: { side: "away", at: "x" } }), /Texas over Georgia \(against HX\)/);
+  });
+
+  it("counts picks against HX for the share image, FINAL or not", () => {
+    const games = toPickemGames([mk({ id: 1 }), mk({ id: 2, awaySlug: "a" }), mk({ id: 3, awaySlug: "b" })]);
+    const c = cardStats(games, {
+      [games[0]!.key]: { side: "away", at: "x" },
+      [games[1]!.key]: { side: "home", at: "x" },
+    });
+    assert.equal(c.picks, 2);
+    assert.equal(c.slate, 3);
+    assert.equal(c.againstHx, 1);
+    assert.equal(c.score.graded, 0);
   });
 });
