@@ -73,7 +73,7 @@ export function GameLogToggle({
       onClick={onToggle}
       aria-expanded={open}
       aria-controls={controls}
-      className="inline-flex min-h-10 items-center gap-2 rounded-lg px-1.5 text-fg/80 hover:bg-raised hover:text-fg"
+      className="inline-flex min-h-10 items-center gap-2 rounded-lg px-1.5 text-fg/80 hover:bg-raised hover:text-fg lg:gap-1 lg:px-1"
     >
       <Sparkline values={values} pos={pos} name={name} />
       {check === "off" ? (
@@ -82,8 +82,8 @@ export function GameLogToggle({
         </span>
       ) : null}
       <span className="whitespace-nowrap text-[11px] text-muted">
-        {open ? "Hide" : "Log"}
-        <span aria-hidden> {open ? "▴" : "▾"}</span>
+        <span className="lg:sr-only">{open ? "Hide " : "Log "}</span>
+        <span aria-hidden>{open ? "▴" : "▾"}</span>
       </span>
     </button>
   );
