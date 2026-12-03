@@ -82,8 +82,23 @@ export const getPosLeaders = createServerFn({ method: "GET" })
       statRows(data.pos, teams),
       teams.map((t) => ({ slug: t.slug, w: t.seasonWins, l: t.seasonLosses, hxRank: t.hxRank ?? null })),
     );
+    const { sparks } = await import("./player-games.server");
+    const sp = sparks(data.pos);
     const meta = statsMeta();
-    return { asOf: meta.as_of, rows };
+    return { asOf: meta.as_of, rows: rows.map((r) => ({ ...r, spark: sp.get(r.key)?.spark ?? null, sparkCheck: sp.get(r.key)?.check })) };
+  });
+
+/** Game-by-game box lines for one player on the rusher / receiver boards (key = `name|slug`), or null. */
+export const getPlayerGameLog = createServerFn({ method: "GET" })
+  .validator(z.object({ pos: z.enum(POS_BOARDS), key: z.string().min(3).max(200) }))
+  .handler(async ({ data }) => {
+    const sql = await getSql();
+    const teams = await sql.query<{ slug: string; name: string; shortName: string | null }>(
+      `select slug, name, short_name as "shortName" from teams`,
+    );
+    const short = new Map(teams.map((t) => [t.slug, t.shortName ?? t.name]));
+    const { playerGameLog } = await import("./player-games.server");
+    return playerGameLog(data.pos, data.key, (slug, name) => (slug ? (short.get(slug) ?? name) : name));
   });
 
 /** /coordinators: every FBS unit's 2026 production with its listed coordinator, plus 2024–26 coordinator records. */
