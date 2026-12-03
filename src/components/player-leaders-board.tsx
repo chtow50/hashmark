@@ -333,7 +333,7 @@ export function PosLeadersBoard({
                   <td className="whitespace-nowrap px-3 py-2 text-xs text-muted">
                     <TeamContext r={r} />
                   </td>
-                  <td className="px-1 py-1">
+                  <td className="px-0.5 py-1">
                     <GameLogToggle values={r.spark} check={r.sparkCheck} pos={pos} name={r.name} open={openLogs.has(r.key)} onToggle={() => toggleLog(r.key)} controls={logId(r.key, "d")} />
                   </td>
                   {cols.map((k) => (
