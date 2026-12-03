@@ -4,7 +4,7 @@
  * Real season stats only, each column with its FBS rank inside the chosen position group.
  */
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { PageHead, Panel } from "@/components/shell";
 import { TeamMark } from "@/components/marks";
 import { DEFAULT_LEADER_DIR, DEFAULT_LEADER_SCOPE, isConfScope, LEADER_CONFS, LEADER_POOLS, SCOPE_LABEL, parseLeaderScope, type LeaderDir, type LeaderScope } from "@/lib/cfb/qb-leaders";
@@ -26,6 +26,7 @@ import {
   type PosSearch,
 } from "@/lib/cfb/player-leaders";
 import { fmtStat, QUALIFY, SOURCE_LABEL } from "@/lib/cfb/stats";
+import { GameLogPanel, GameLogToggle } from "@/components/player-game-log";
 import { cn } from "@/lib/utils";
 
 const PAGE = 25;
@@ -112,6 +113,15 @@ export function PosLeadersBoard({
   const { n, groupN, rows } = view;
   const blank = useMemo(() => blankEpa(pos, base, group), [pos, base, group]);
   const [showAll, setShowAll] = useState(false);
+  const [openLogs, setOpenLogs] = useState<Set<string>>(() => new Set());
+  const toggleLog = (key: string) =>
+    setOpenLogs((s) => {
+      const next = new Set(s);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  const logId = (key: string, at: "m" | "d") => `log-${at}-${key.replace(/[^a-zA-Z0-9]+/g, "-")}`;
   useEffect(() => {
     setShowAll(false);
   }, [group, scope, sort, dir]);
@@ -160,6 +170,12 @@ export function PosLeadersBoard({
               : CFBD play-by-play covered less than 70% of their box volume, or the name could not be matched. They sort last on EPA columns.
             </li>
           ) : null}
+          <li>
+            <span className="text-fg">Yds by game</span> has one bar per team game, oldest to newest, on a 0–200 yard scale. Green bars are 200+
+            yard games, red ticks are zero or negative, and dots are games with no {pos === "rush" ? "carry" : "catch"} in the box. Tap it for the
+            game-by-game log. Game lines come from CollegeFootballData box scores; the log shows the official season line next to them whenever
+            the two differ, and ≠ marks the few players whose game boxes are more than a stat correction off.
+          </li>
           <li>Team record and HX rank are current and shown as context only. HX is the only rating on HASHMARK.</li>
         </ul>
       </Panel>
@@ -239,7 +255,17 @@ export function PosLeadersBoard({
       <Panel className="p-0 sm:p-0">
         <ol className="divide-y divide-border lg:hidden">
           {shown.map((r) => (
-            <PosCard key={r.key} pos={pos} r={r} sort={sort} showFbs={scope !== "fbs"} volUnit={volUnit} />
+            <PosCard
+              key={r.key}
+              pos={pos}
+              r={r}
+              sort={sort}
+              showFbs={scope !== "fbs"}
+              volUnit={volUnit}
+              logOpen={openLogs.has(r.key)}
+              onToggleLog={() => toggleLog(r.key)}
+              logId={logId(r.key, "m")}
+            />
           ))}
           {rows.length === 0 ? <li className="px-4 py-10 text-center text-muted">No qualified {g.plural} in {scopeName}.</li> : null}
         </ol>
@@ -250,6 +276,9 @@ export function PosLeadersBoard({
                 <th className="w-14 px-3 py-2 text-right font-medium">#</th>
                 <th className="px-3 py-2 font-medium">Player</th>
                 <th className="px-3 py-2 font-medium">Team now</th>
+                <th className="px-2 py-2 font-medium" title="Yards in each team game, 0–200 scale">
+                  Yds by game
+                </th>
                 {cols.map((k, i) => {
                   const m = posMetric(pos, k);
                   const active = sort === k;
@@ -293,7 +322,8 @@ export function PosLeadersBoard({
             </thead>
             <tbody>
               {shown.map((r) => (
-                <tr key={r.key} className="border-b border-border/60 last:border-0 hover:bg-raised/60">
+                <Fragment key={r.key}>
+                <tr className="border-b border-border/60 last:border-0 hover:bg-raised/60">
                   <td className="px-3 py-2 text-right tabular text-faint">
                     <RankCell r={r} sort={sort} showFbs={scope !== "fbs"} />
                   </td>
@@ -302,6 +332,9 @@ export function PosLeadersBoard({
                   </td>
                   <td className="whitespace-nowrap px-3 py-2 text-xs text-muted">
                     <TeamContext r={r} />
+                  </td>
+                  <td className="px-1 py-1">
+                    <GameLogToggle values={r.spark} check={r.sparkCheck} pos={pos} name={r.name} open={openLogs.has(r.key)} onToggle={() => toggleLog(r.key)} controls={logId(r.key, "d")} />
                   </td>
                   {cols.map((k) => (
                     <td key={k} className={cn("whitespace-nowrap px-2 py-2 text-right tabular", k === sort ? "font-semibold text-fg" : "text-fg/90")}>
@@ -312,10 +345,21 @@ export function PosLeadersBoard({
                     </td>
                   ))}
                 </tr>
+                {openLogs.has(r.key) && r.spark ? (
+                  <tr className="border-b border-border/60">
+                    <td />
+                    <td colSpan={cols.length + 3} className="px-3 pb-3 pt-1">
+                      <div className="max-w-2xl">
+                        <GameLogPanel pos={pos} playerKey={r.key} id={logId(r.key, "d")} />
+                      </div>
+                    </td>
+                  </tr>
+                ) : null}
+                </Fragment>
               ))}
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={cols.length + 3} className="px-4 py-10 text-center text-muted">
+                  <td colSpan={cols.length + 4} className="px-4 py-10 text-center text-muted">
                     No qualified {g.plural} in {scopeName}.
                   </td>
                 </tr>
@@ -404,7 +448,25 @@ function TeamContext({ r }: { r: PosRow }) {
   );
 }
 
-function PosCard({ pos, r, sort, showFbs, volUnit }: { pos: PosBoard; r: PosRow; sort: PosCol; showFbs: boolean; volUnit: string }) {
+function PosCard({
+  pos,
+  r,
+  sort,
+  showFbs,
+  volUnit,
+  logOpen,
+  onToggleLog,
+  logId,
+}: {
+  pos: PosBoard;
+  r: PosRow;
+  sort: PosCol;
+  showFbs: boolean;
+  volUnit: string;
+  logOpen: boolean;
+  onToggleLog: () => void;
+  logId: string;
+}) {
   const sm = posMetric(pos, sort);
   const rest = (POS_COLS[pos] as readonly PosCol[]).filter((k) => k !== sort);
   return (
@@ -437,6 +499,15 @@ function PosCard({ pos, r, sort, showFbs, volUnit }: { pos: PosBoard; r: PosRow;
           </div>
         ))}
       </dl>
+      <div className="mt-1 flex items-center gap-2 pl-16 text-xs text-muted">
+        <span className="shrink-0">Yds by game</span>
+        <GameLogToggle values={r.spark} check={r.sparkCheck} pos={pos} name={r.name} open={logOpen} onToggle={onToggleLog} controls={logId} />
+      </div>
+      {logOpen && r.spark ? (
+        <div className="-mx-2 mt-2 sm:mx-0">
+          <GameLogPanel pos={pos} playerKey={r.key} id={logId} />
+        </div>
+      ) : null}
     </li>
   );
 }

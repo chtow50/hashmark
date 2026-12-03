@@ -75,6 +75,10 @@ export type PosBase = {
   record: string | null;
   hxRank: number | null;
   v: Record<string, number | null>;
+  /** Yards in each team game (kickoff order) from the game boxes; null = no line that game. Absent = no game log. */
+  spark?: (number | null)[] | null;
+  /** How those game boxes reconcile with the official season line (boxCheck in player-games.ts). */
+  sparkCheck?: "exact" | "near" | "off";
 };
 export type PosRow = PosBase & {
   /** Rank by the sort stat in the current view (ties share). Always best-to-worst. */

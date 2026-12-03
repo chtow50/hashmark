@@ -104,7 +104,7 @@ var HEADERS = { TSS_SHELL: "X-TSS_SHELL" };
 * the dev styles URL for route-scoped CSS collection.
 */
 async function getStartManifest(matchedRoutes) {
-	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-DzOWkqxg.mjs");
+	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-rry0ukLZ.mjs");
 	const startManifest = tsrStartManifest();
 	let routes = startManifest.routes;
 	routes[rootRouteId];
@@ -126,19 +126,19 @@ async function getStartManifest(matchedRoutes) {
 var manifest = {
 	"0fcf75150a0915af7905f243f7678498d03b11384ffac4f4f719d5df78fa756e": {
 		functionName: "getTeamCoordinators_createServerFn_handler",
-		importer: () => import("./stats-queries-BvDe9G0E.mjs")
+		importer: () => import("./stats-queries-D1xx0t4C.mjs")
 	},
 	"15966f3ae068c05fe480bee351a575db8156272dddcf0f8d17efa1eb37487af2": {
 		functionName: "getMatchupEdges_createServerFn_handler",
-		importer: () => import("./stats-queries-BvDe9G0E.mjs")
+		importer: () => import("./stats-queries-D1xx0t4C.mjs")
 	},
 	"1a70431e2dc272ca35156651201ec3f70739a748ebc41d1c5868f8ce3c46c5a8": {
 		functionName: "getCoaches_createServerFn_handler",
-		importer: () => import("./stats-queries-BvDe9G0E.mjs")
+		importer: () => import("./stats-queries-D1xx0t4C.mjs")
 	},
 	"1bcb5614a4b0c0e964e8cd896b3f3adeb70bf0346ddda783d7bc1ff58e3f503e": {
 		functionName: "getStatsTab_createServerFn_handler",
-		importer: () => import("./stats-queries-BvDe9G0E.mjs")
+		importer: () => import("./stats-queries-D1xx0t4C.mjs")
 	},
 	"212fff7d2072b94c01d35d756a6846efbcca652fa93e6206b5e625d8fd64ecc1": {
 		functionName: "listTeams_createServerFn_handler",
@@ -146,7 +146,7 @@ var manifest = {
 	},
 	"220b891fa1b2c877e58974174eb860fa929c44aad8b70cb2cca723e72ab63e4c": {
 		functionName: "getPosLeaders_createServerFn_handler",
-		importer: () => import("./stats-queries-BvDe9G0E.mjs")
+		importer: () => import("./stats-queries-D1xx0t4C.mjs")
 	},
 	"245d4daa33d1f4543fb00eb58f19731eeb1b55fa11f6b5859d8efe1c0915d423": {
 		functionName: "listGames_createServerFn_handler",
@@ -158,11 +158,11 @@ var manifest = {
 	},
 	"7cba28caef6366f2b3b9e0aa127de363c311313e22ff03bd2002ee536b45f7a5": {
 		functionName: "getFiveFactors_createServerFn_handler",
-		importer: () => import("./stats-queries-BvDe9G0E.mjs")
+		importer: () => import("./stats-queries-D1xx0t4C.mjs")
 	},
 	"7feab1b7a8f5e53284a47e583da371c3b7e969ae603d2138ff423f45a363aa52": {
 		functionName: "getCoordinators_createServerFn_handler",
-		importer: () => import("./stats-queries-BvDe9G0E.mjs")
+		importer: () => import("./stats-queries-D1xx0t4C.mjs")
 	},
 	"8fc30d569d06734d70bec6e4323a3edfbaefd8eb191dde667d76927e807531ee": {
 		functionName: "getSorBoard_createServerFn_handler",
@@ -196,13 +196,17 @@ var manifest = {
 		functionName: "listRecruiting_createServerFn_handler",
 		importer: () => import("./queries-C4Y1aaJM.mjs")
 	},
+	"f02fcd197bdd92dee70be7603963f1e133990bb6ad49dc47ee80efea7152b19f": {
+		functionName: "getPlayerGameLog_createServerFn_handler",
+		importer: () => import("./stats-queries-D1xx0t4C.mjs")
+	},
 	"f10099cdbad71a91021c2c6930a843871be7cb7eba78087d6bf15e538a9f257b": {
 		functionName: "getAccuracy_createServerFn_handler",
 		importer: () => import("./accuracy-queries-B_M5ePQP.mjs")
 	},
 	"f39ad56d3d347de0a6b25c8e8ad2766460a4dc12615fb1f0df56124407037068": {
 		functionName: "getTeamAdvanced_createServerFn_handler",
-		importer: () => import("./stats-queries-BvDe9G0E.mjs")
+		importer: () => import("./stats-queries-D1xx0t4C.mjs")
 	},
 	"f55452d4f3f77cab0f95a24b56e8bed8434a482e94fed743291a342313100904": {
 		functionName: "getHxHistory_createServerFn_handler",
@@ -210,11 +214,11 @@ var manifest = {
 	},
 	"f650f8727ec4c385aa32dd5d363114aa5ed2dd96dbe9e99041a4fe01dc40aa63": {
 		functionName: "getQbDesk_createServerFn_handler",
-		importer: () => import("./stats-queries-BvDe9G0E.mjs")
+		importer: () => import("./stats-queries-D1xx0t4C.mjs")
 	},
 	"fa38ba192c4a8331fcc33cbcb432a5ed273c560940b3568ba3260dc9f3db3d75": {
 		functionName: "getQbLeaders_createServerFn_handler",
-		importer: () => import("./stats-queries-BvDe9G0E.mjs")
+		importer: () => import("./stats-queries-D1xx0t4C.mjs")
 	}
 };
 async function getServerFnById(id, access) {
@@ -1619,7 +1623,7 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./router-BebaTRPz.mjs").then((n) => n.t),
+		import("./router-C8BtE-If.mjs").then((n) => n.t),
 		import("./start-5Z2QO8AU.mjs"),
 		import("./empty-plugin-adapters-D9UWiqvJ.mjs")
 	]);
