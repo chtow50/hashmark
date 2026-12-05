@@ -196,7 +196,10 @@ describe("2026 FBS newcomers (0093): North Dakota State and Sacramento State", (
     // Post-join FINALs are graded like any FBS–FBS game: pregame HX lock frozen by the refit.
     const rated = finals.filter((g) => !g.hx_unrated);
     // NDSU @ SJSU (0115, Nov 27) is stamped before the Sunday refit freezes its lock; the next refit migration locks it.
-    const awaitingLock = (g) => g.home === "san-jose-state" && g.away === "north-dakota-state";
+    const awaitingLock = (g) =>
+      (g.home === "san-jose-state" && g.away === "north-dakota-state") ||
+      // NDSU @ New Mexico (Mountain West Championship, Fri Dec 4) is stamped FINAL by 0125 before the Sunday refit freezes its lock.
+      (g.home === "new-mexico" && g.away === "north-dakota-state");
     assert.ok(rated.filter((g) => !awaitingLock(g)).every((g) => g.lock_home_hx != null), "post-join FINALs carry their pregame HX lock");
     assert.ok(rated.some((g) => g.home === "hawaii" && g.away === "north-dakota-state"), "NDSU @ Hawaiʻi (0100) is a rated FINAL");
     // 4 rated FBS games before 0119 + NDSU @ New Mexico (Mountain West Championship, Fri Dec 4; 0119).

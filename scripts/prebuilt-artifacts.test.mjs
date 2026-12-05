@@ -1034,4 +1034,9 @@ describe("prebuilt deploy artifacts", () => {
     assert.match(text, /Ohio State Buckeyes — Ohio State Buckeyes 45, Michigan Wolverines 0|Michigan Wolverines @ Ohio State Buckeyes — Ohio State Buckeyes 45, Michigan Wolverines 0/);
     assert.match(text, /and h\.slug = 'ohio-state' and a\.slug = 'michigan';/);
   });
+  it("includes Week 14 Friday FINALs (0125) with exact home/away orientation in committed output", () => {
+    const text = corpus();
+    assert.match(text, /0125_week14_fri_finals/);
+    assert.match(text, /and h\.slug = 'utah' and a\.slug = 'texas-tech';/);
+  });
 });

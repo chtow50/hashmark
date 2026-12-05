@@ -149,3 +149,21 @@ describe("Week 14 AP (Nov. 29) + CFP committee (Dec. 1) stamp (0124)", () => {
     assert.equal(CFP_STAMP.release, "2026-12-01");
   });
 });
+
+describe("Week 14 Friday FINALs (0125)", () => {
+  const sql25 = readFileSync(join(root, "migrations/0125_week14_fri_finals.sql"), "utf8");
+  const games: [string, string, number, number, string][] = [["liberty","jacksonville-state",17,20,"Jacksonville State Gamecocks @ Liberty Flames — Jacksonville State Gamecocks 20, Liberty Flames 17"],["georgia-southern","louisiana-tech",41,17,"Louisiana Tech Bulldogs @ Georgia Southern Eagles — Georgia Southern Eagles 41, Louisiana Tech Bulldogs 17"],["utah","texas-tech",34,33,"Texas Tech Red Raiders @ Utah Utes — Utah Utes 34, Texas Tech Red Raiders 33"],["boise-state","san-diego-state",28,17,"San Diego State Aztecs @ Boise State Broncos — Boise State Broncos 28, San Diego State Aztecs 17"],["new-mexico","north-dakota-state",30,27,"North Dakota State Bison @ New Mexico Lobos — New Mexico Lobos 30, North Dakota State Bison 27"]];
+
+  it("stamps scores+status only, with the exact home/away orientation", () => {
+    assert.equal((sql25.match(/update games/g) ?? []).length, 5);
+    assert.equal((sql25.match(/g\.week = 14/g) ?? []).length, 5);
+    for (const [h, a, hs, as, label] of games) {
+      assert.ok(sql25.includes(`home_score = ${hs},\n    away_score = ${as}\n`));
+      assert.ok(sql25.includes(`and h.slug = '${h}' and a.slug = '${a}';`));
+      assert.ok(label.length > 0);
+    }
+    assert.doesNotMatch(sql25, /kickoff_at|vegas_spread|vegas_total|\btv\s*=|hx_rating|win_title|make_field/);
+    const header = sql25.split(/update games/i)[0] ?? "";
+    assert.doesNotMatch(header, /\b401\d{6,}\b/);
+  });
+});

@@ -105,8 +105,8 @@ describe("records: structural W–L (games FINALs + FCS stubs)", () => {
       );
       assert.equal(rows.length, 138);
       const site = new Map(rows.map((r) => [r.slug, formatSeasonRecord(r.w, r.l)]));
-      // ESPN overall records for the newcomers (NDSU 10–2 after the Nov 27 win at San José State, 0115; Sacramento State 2–10 after the Nov 28 loss at Hawaiʻi, 0117).
-      assert.equal(site.get("north-dakota-state"), "10–2");
+      // ESPN overall records for the newcomers (NDSU 10–2 after the Nov 27 win at San José State, 0115; Sacramento State 2–10 after the Nov 28 loss at Hawaiʻi, 0117; NDSU 10–3 after the Dec 4 Mountain West title-game loss at New Mexico, 0125).
+      assert.equal(site.get("north-dakota-state"), "10–3");
       assert.equal(site.get("sacramento-state"), "2–10");
       const tallyGames = games.map((g) => ({
         status: g.status,
