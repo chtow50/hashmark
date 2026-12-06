@@ -85,7 +85,7 @@ test("home / rankings / disagreement chrome is on the last stamped Week 14 AP (N
   const rankings = readFileSync(join(root, "src/routes/rankings.tsx"), "utf8");
   const card = readFileSync(join(root, "src/components/truth-pack.tsx"), "utf8");
 
-  assert.match(featured, /BOARD_WEEK = 14/);
+  assert.match(featured, /BOARD_WEEK = 15/);
   assert.match(featured, /week: 14/);
   assert.match(featured, /asOf: "Nov\. 29"/);
   assert.match(featured, /label: "Week 14 AP"/);

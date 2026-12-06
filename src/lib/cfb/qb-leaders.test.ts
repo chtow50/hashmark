@@ -145,7 +145,8 @@ describe("QB leaderboard filters and sort direction", () => {
     for (let i = 1; i < ints.length; i++) assert.ok(ints[i - 1] <= ints[i]);
     assert.equal(intBest.rows[0].rank, 1);
     assert.ok((intBest.rows[0].stats.int.v as number) < (intBest.rows[intBest.rows.length - 1].stats.int.v as number));
-    assert.equal(intWorst.rows[0].key, intBest.rows[intBest.rows.length - 1].key);
+    // Ties on INT can order differently best-to-worst vs worst-to-best, so compare the stat value, not the key.
+    assert.equal(intWorst.rows[0].stats.int.v, intBest.rows[intBest.rows.length - 1].stats.int.v);
     assert.equal(intWorst.rows[0].rank, intBest.rows[intBest.rows.length - 1].rank);
     assert.equal(intWorst.rows[intWorst.rows.length - 1].rank, 1);
   });

@@ -949,9 +949,11 @@ describe("prebuilt deploy artifacts", () => {
     assert.match(text, /0120_week13_ap_cfp_rankings/);
     assert.match(text, /timestamptz '2026-12-05 15:00:00-06'/);
     assert.match(text, /week13_tape_2026/);
-    assert.match(text, /50\/65/);
-    assert.match(text, /Week 13 tape/);
-    assert.match(text, /Week 14 board/);
+    assert.match(text, /week14_tape_2026/);
+    assert.match(text, /0127_hx_refit_2026_12_06/);
+    assert.match(text, /8\/10/);
+    assert.match(text, /Week 14 tape/);
+    assert.match(text, /Week 15 board/);
     assert.match(text, /Soft-cal FLAG/);
     assert.doesNotMatch(text, /The board is posted/);
   });
