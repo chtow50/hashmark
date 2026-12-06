@@ -167,3 +167,20 @@ describe("Week 14 Friday FINALs (0125)", () => {
     assert.doesNotMatch(header, /\b401\d{6,}\b/);
   });
 });
+
+describe("Week 14 Saturday FINALs (0126)", () => {
+  const sql26 = readFileSync(join(root, "migrations/0126_week14_sat_finals.sql"), "utf8");
+  const games: [string, string, number, number][] = [["miami","wake-forest",31,34],["buffalo","toledo",16,17],["georgia","texas",34,17],["utsa","north-texas",39,38],["ucla","indiana",21,31]];
+
+  it("stamps scores+status only, with the exact home/away orientation", () => {
+    assert.equal((sql26.match(/update games/g) ?? []).length, 5);
+    assert.equal((sql26.match(/g\.week = 14/g) ?? []).length, 5);
+    for (const [h, a, hs, as] of games) {
+      assert.ok(sql26.includes(`home_score = ${hs},\n    away_score = ${as}\n`));
+      assert.ok(sql26.includes(`and h.slug = '${h}' and a.slug = '${a}';`));
+    }
+    assert.doesNotMatch(sql26, /kickoff_at|vegas_spread|vegas_total|\btv\s*=|hx_rating|win_title|make_field/);
+    const header = sql26.split(/update games/i)[0] ?? "";
+    assert.doesNotMatch(header, /\b401\d{6,}\b/);
+  });
+});
