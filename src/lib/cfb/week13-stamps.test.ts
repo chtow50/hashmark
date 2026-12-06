@@ -74,8 +74,8 @@ describe("Week 14 conference championships + Week 15 Army–Navy (0119)", () => 
   });
 
   it("pins the Week 14 featured Texas @ Georgia (SEC Championship): Sat 15:00 CT · ABC · neutral · Vegas blank", () => {
-    assert.equal(BOARD_WEEK, 14);
-    assert.equal(FEATURED_SLATE_WEEK, 14);
+    assert.equal(BOARD_WEEK, 15);
+    assert.equal(FEATURED_SLATE_WEEK, 15);
     assert.equal(WEEK14_FEATURED.homeSlug, "georgia");
     assert.equal(WEEK14_FEATURED.awaySlug, "texas");
     const g = pack.games.find((r) => r.home_slug === "georgia" && r.away_slug === "texas");

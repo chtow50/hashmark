@@ -4,7 +4,7 @@ import type { ScheduleGame } from "./types";
  * Board chrome week (Rankings / home PageHead). Ranking *rows* stay
  * `season = 2026 AND week = 0` — that is what queries read.
  */
-export const BOARD_WEEK = 14;
+export const BOARD_WEEK = 15;
 
 /**
  * Last stamped AP ballot on the live board: Week 14 AP (Nov. 29), ESPN rankings API with an
@@ -34,14 +34,14 @@ export const CFP_STAMP = {
 } as const;
 
 /**
- * Featured kick reads the HASHMARK Week 14 slate (`/schedule?w=14`).
- * Board chrome is Week 14. Live ratings are HX 2026.8 (weekly refit). The Week 13 tape
+ * Featured kick reads the HASHMARK Week 15 slate (`/schedule?w=15`).
+ * Board chrome is Week 15. Live ratings are HX 2026.8 (weekly refit). The Week 14 tape
  * grades the pregame HX 2026.8 locks. Make the 12 is the HX 2026.8
  * 10k table (make-field only on free chrome). Home desk aligns to the
- * Week 14 pin (Texas @ Georgia, SEC Championship), matching `/schedule?w=14` featured —
+ * Week 15 pin (Navy @ Army), matching `/schedule?w=15` featured —
  * not the earliest kick. FCS rows are never featured. Never invent Vegas.
  */
-export const FEATURED_SLATE_WEEK = 14;
+export const FEATURED_SLATE_WEEK = 15;
 
 /** Thursday night flag: Colorado at Georgia Tech, Bobby Dodd. */
 export const WEEK1_FLAG = {
@@ -202,13 +202,22 @@ export const WEEK13_FEATURED = {
  * Sat 2026-12-05 15:00 CT (4 p.m. ET) · ABC (ESPN scoreboard; NCAA.com cross-check; migration 0119).
  * Georgia is the listed home team (ESPN). Vegas blank: CFBD lists no line for this card and
  * ESPN's only book is DraftKings, so no two-book exact match.
- * Home desk FEATURED_SLATE_WEEK is 14.
+ * Historical pin (FINAL). Home desk FEATURED_SLATE_WEEK is 15.
  */
 export const WEEK14_FEATURED = {
   homeSlug: "georgia",
   awaySlug: "texas",
 } as const;
 
+/**
+ * Saturday CBS: Navy at Army, Army–Navy at MetLife Stadium (neutral). The only Week 15 FBS–FBS card.
+ * Sat 2026-12-12 14:00 CT (3 p.m. ET) · CBS (ESPN scoreboard; migration 0119). Army is the listed home team.
+ * Vegas blank (no two-book exact match). Home desk FEATURED_SLATE_WEEK is 15.
+ */
+export const WEEK15_FEATURED = {
+  homeSlug: "army",
+  awaySlug: "navy",
+} as const;
 
 /**
  * Pre-kick Thursday books for Colorado at GT. Used only when the row has no
@@ -269,8 +278,8 @@ export function selectFeaturedKick<
 }
 
 /**
- * Board featured for the live featured slate (Week 14).
- * Prefers the Week 14 pin (Texas @ Georgia) via
+ * Board featured for the live featured slate (Week 15).
+ * Prefers the Week 15 pin (Navy @ Army) via
  * `selectWeekScopedFeatured(FEATURED_SLATE_WEEK, …)`. Falls back to the
  * earliest upcoming kick only when the pin is missing or FINAL.
  * Week 2–5 Research pins stay historical helpers. Never a FINAL. Never
@@ -338,6 +347,12 @@ export function isTexasAtGeorgia(
   return g.homeSlug === WEEK14_FEATURED.homeSlug && g.awaySlug === WEEK14_FEATURED.awaySlug;
 }
 
+export function isNavyAtArmy(
+  g: Pick<ScheduleGame, "homeSlug" | "awaySlug">,
+): boolean {
+  return g.homeSlug === WEEK15_FEATURED.homeSlug && g.awaySlug === WEEK15_FEATURED.awaySlug;
+}
+
 export function isLsuAtTennessee(
   g: Pick<ScheduleGame, "homeSlug" | "awaySlug">,
 ): boolean {
@@ -350,8 +365,8 @@ export function isLsuAtTennessee(
  * kicks earlier. Week 6 pins Iowa State @ BYU (CLEAR), even though midweek
  * cards kick earlier. Week 7 pins Alabama @ Tennessee. Week 8 pins Ole Miss @ Texas.
  * Week 9 pins Ohio State @ USC. Week 10 pins Oregon @ Ohio State.
- * Week 11 pins Michigan @ Oregon. Week 12 pins LSU @ Tennessee. Week 13 pins Auburn @ Alabama. Week 14 pins Texas @ Georgia (SEC Championship).
- * The homepage desk uses FEATURED_SLATE_WEEK (14) and the same Week 14 pin via
+ * Week 11 pins Michigan @ Oregon. Week 12 pins LSU @ Tennessee. Week 13 pins Auburn @ Alabama. Week 14 pins Texas @ Georgia (SEC Championship). Week 15 pins Navy @ Army.
+ * The homepage desk uses FEATURED_SLATE_WEEK (15) and the same Week 15 pin via
  * `selectBoardFeaturedKick`. Never invents a matchup.
  */
 export function selectWeekScopedFeatured<
@@ -388,6 +403,9 @@ export function selectWeekScopedFeatured<
   }
   if (week === 14) {
     return slate.find((g) => !g.isFcs && g.status !== "final" && isTexasAtGeorgia(g)) ?? null;
+  }
+  if (week === 15) {
+    return slate.find((g) => !g.isFcs && g.status !== "final" && isNavyAtArmy(g)) ?? null;
   }
   return null;
 }

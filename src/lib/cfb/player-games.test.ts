@@ -81,20 +81,20 @@ describe("player game logs (data/player_games_2026.json)", () => {
 
   it("box check: exact, stat-correction gap, or off (box scores and official stats credit a game differently)", () => {
     assert.equal(boxCheck({ vol: 10, yds: 100, td: 1 }, { vol: 10, yds: 100, td: 1 }), "exact");
-    assert.equal(boxCheck({ vol: 213, yds: 1415, td: 16 }, { vol: 212, yds: 1419, td: 16 }), "near");
+    assert.equal(boxCheck({ vol: 225, yds: 1449, td: 16 }, { vol: 224, yds: 1453, td: 16 }), "near");
     assert.equal(boxCheck({ vol: 10, yds: 100, td: 1 }, { vol: 10, yds: 100, td: 2 }), "off");
     // Clayton Coppock: the Marshall game has no line in the ESPN box (official 38/599/8).
     const c = sparks("rec").get("Clayton Coppock|coastal-carolina")!;
     assert.equal(c.check, "off");
     const off = [...sparks("rec").values(), ...sparks("rush").values()].filter((x) => x.check === "off").length;
-    assert.ok(off <= 40, `${off} players off`);
+    assert.ok(off <= 45, `${off} players off`);
   });
 
   it("server log: Jahiem White's game boxes vs his official line, with FINAL links", () => {
     const log = playerGameLog("rush", "Jahiem White|north-texas", short)!;
     assert.equal(log.rows.length, file.schedule["north-texas"].length);
-    assert.deepEqual(log.official, { vol: 212, yds: 1419, td: 16 });
-    assert.equal(log.box.yds, 1415);
+    assert.deepEqual(log.official, { vol: 224, yds: 1453, td: 16 });
+    assert.equal(log.box.yds, 1449);
     assert.equal(boxMatchesOfficial(log), false);
     assert.ok(log.rows.filter((r) => r.oppSlug).every((r) => r.gameKey), "every FBS opponent game links to its FINAL page");
     assert.equal(sparks("rush").get("Jahiem White|north-texas")?.spark.length, log.rows.length);

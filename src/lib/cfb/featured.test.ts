@@ -18,6 +18,7 @@ import {
   WEEK12_FEATURED,
   WEEK13_FEATURED,
   WEEK14_FEATURED,
+  WEEK15_FEATURED,
   featuredBook,
   featuredSlateWeek,
   favoriteLine,
@@ -196,12 +197,12 @@ const beforeThursday = Date.parse("2026-09-01T22:00:00.000Z");
 const afterGtKick = Date.parse("2026-09-04T00:01:00.000Z");
 const fridayAfternoon = Date.parse("2026-09-04T18:00:00.000Z");
 
-test("board chrome is Week 14; featured slate is the Week 14 pin", () => {
-  assert.equal(BOARD_WEEK, 14);
-  assert.equal(FEATURED_SLATE_WEEK, 14);
+test("board chrome is Week 15; featured slate is the Week 15 pin", () => {
+  assert.equal(BOARD_WEEK, 15);
+  assert.equal(FEATURED_SLATE_WEEK, 15);
   assert.equal(MODEL.version, "2026.8");
-  assert.equal(MODEL.week, 14);
-  assert.equal(MODEL.weekLabel, "Week 14 board");
+  assert.equal(MODEL.week, 15);
+  assert.equal(MODEL.weekLabel, "Week 15 board");
 });
 
 test("AP chrome is the last stamped Week 14 poll (Nov. 29); CFP is the Dec. 1 committee ranking", () => {
@@ -209,7 +210,7 @@ test("AP chrome is the last stamped Week 14 poll (Nov. 29); CFP is the Dec. 1 co
   assert.equal(AP_STAMP.asOf, "Nov. 29");
   assert.equal(AP_STAMP.label, "Week 14 AP");
   assert.equal(AP_STAMP.columnHint, "W14 stamp");
-  assert.equal(BOARD_WEEK, 14);
+  assert.equal(BOARD_WEEK, 15);
   assert.match(AP_STAMP.vsHx, /Week 14, Nov\. 29/);
   assert.doesNotMatch(AP_STAMP.lede, /HX is Week/);
   assert.match(AP_STAMP.lede, /last stamped poll \(Week 14, Nov\. 29\)/);
@@ -612,8 +613,8 @@ test("FCS Vegas-only rows are never featured (no invented HX)", () => {
 });
 
 test("Week 5 schedule pin is Pittsburgh @ Virginia Tech; home slate week is 6", () => {
-  assert.equal(BOARD_WEEK, 14);
-  assert.equal(FEATURED_SLATE_WEEK, 14);
+  assert.equal(BOARD_WEEK, 15);
+  assert.equal(FEATURED_SLATE_WEEK, 15);
   assert.equal(WEEK5_FEATURED.homeSlug, "virginia-tech");
   assert.equal(WEEK5_FEATURED.awaySlug, "pittsburgh");
   const wku = game({
@@ -654,8 +655,8 @@ test("Week 5 schedule pin is Pittsburgh @ Virginia Tech; home slate week is 6", 
 });
 
 test("Week 6 schedule pin is Iowa State @ BYU; featured slate week is 6", () => {
-  assert.equal(BOARD_WEEK, 14);
-  assert.equal(FEATURED_SLATE_WEEK, 14);
+  assert.equal(BOARD_WEEK, 15);
+  assert.equal(FEATURED_SLATE_WEEK, 15);
   assert.equal(WEEK6_FEATURED.homeSlug, "byu");
   assert.equal(WEEK6_FEATURED.awaySlug, "iowa-state");
   const usm = game({
@@ -1005,7 +1006,7 @@ test("Week 13 schedule pin stays Auburn @ Alabama (historical helper); FINAL dro
   assert.equal(selectWeekScopedFeatured(13, [wmu, alaFinal]), null);
 });
 
-test("home board featured for Week 14 prefers Texas @ Georgia (SEC Championship) over the earliest title game", () => {
+test("Week 14 pin is Texas @ Georgia (SEC Championship) over the earliest title game (historical; home desk is Week 15)", () => {
   const lib = game({
     id: 1401,
     week: 14,
@@ -1034,14 +1035,39 @@ test("home board featured for Week 14 prefers Texas @ Georgia (SEC Championship)
   });
   const now = Date.parse("2026-11-29T16:00:00.000Z");
   assert.equal(selectFeaturedKick([lib, uga], now)?.homeSlug, "liberty");
-  const board = selectBoardFeaturedKick([lib, uga], now);
-  assert.equal(board?.homeSlug, "georgia");
-  assert.equal(board?.awaySlug, "texas");
-  assert.equal(board?.tv, "ABC");
+  const pin = selectWeekScopedFeatured(14, [lib, uga]);
+  assert.equal(pin?.homeSlug, "georgia");
+  assert.equal(pin?.awaySlug, "texas");
+  assert.equal(pin?.tv, "ABC");
   // Vegas stays blank: no two-book exact match for Week 14.
-  assert.equal(board?.vegasSpread, null);
-  assert.equal(board?.vegasTotal, null);
-  assert.equal(selectWeekScopedFeatured(14, [lib, uga])?.homeSlug, "georgia");
+  assert.equal(pin?.vegasSpread, null);
+  assert.equal(pin?.vegasTotal, null);
   const ugaFinal = game({ ...uga, status: "final", homeScore: 1, awayScore: 0 });
-  assert.equal(selectBoardFeaturedKick([lib, ugaFinal], now)?.homeSlug, "liberty");
+  assert.equal(selectWeekScopedFeatured(14, [lib, ugaFinal]), null);
+});
+
+test("home board featured for Week 15 is Navy @ Army (Army–Navy, CBS)", () => {
+  const army = game({
+    id: 1501,
+    week: 15,
+    homeSlug: WEEK15_FEATURED.homeSlug,
+    awaySlug: WEEK15_FEATURED.awaySlug,
+    homeShort: "Army",
+    awayShort: "Navy",
+    kickoffDate: "2026-12-12",
+    kickoffAt: "2026-12-12T20:00:00.000Z",
+    tv: "CBS",
+    vegasSpread: null,
+    vegasTotal: null,
+    neutral: true,
+    location: "MetLife Stadium",
+  });
+  const now = Date.parse("2026-12-06T16:00:00.000Z");
+  const board = selectBoardFeaturedKick([army], now);
+  assert.equal(board?.homeSlug, "army");
+  assert.equal(board?.awaySlug, "navy");
+  assert.equal(board?.tv, "CBS");
+  assert.equal(board?.vegasSpread, null);
+  assert.equal(selectWeekScopedFeatured(15, [army])?.homeSlug, "army");
+  assert.equal(selectWeekScopedFeatured(15, [{ ...army, status: "final" as const }]), null);
 });

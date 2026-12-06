@@ -86,8 +86,8 @@ describe("Week 12 FBS–FBS kick / TV (0101)", () => {
   });
 
   it("pins the Week 12 featured LSU @ Tennessee card: Sat 14:30 CT · ABC · Vegas blank", () => {
-    assert.equal(BOARD_WEEK, 14);
-    assert.equal(FEATURED_SLATE_WEEK, 14);
+    assert.equal(BOARD_WEEK, 15);
+    assert.equal(FEATURED_SLATE_WEEK, 15);
     assert.equal(WEEK12_FEATURED.homeSlug, "tennessee");
     assert.equal(WEEK12_FEATURED.awaySlug, "lsu");
     const g = pack.games.find((r) => r.home_slug === "tennessee" && r.away_slug === "lsu");
@@ -333,8 +333,8 @@ describe("Week 13 FBS–FBS kick / TV / Vegas (0111)", () => {
   });
 
   it("pins the Week 13 featured Auburn @ Alabama card: Sat 18:30 CT · ABC · Vegas blank", () => {
-    assert.equal(BOARD_WEEK, 14);
-    assert.equal(FEATURED_SLATE_WEEK, 14);
+    assert.equal(BOARD_WEEK, 15);
+    assert.equal(FEATURED_SLATE_WEEK, 15);
     assert.equal(WEEK13_FEATURED.homeSlug, "alabama");
     assert.equal(WEEK13_FEATURED.awaySlug, "auburn");
     const g = pack13.games.find((r) => r.home_slug === "alabama" && r.away_slug === "auburn");
