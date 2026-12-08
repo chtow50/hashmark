@@ -254,8 +254,10 @@ export function QbDesk({ desk, onPick, pending }: { desk: Desk; onPick: (key: st
           </p>
           <p>
             Player EPA is raw, not adjusted for opponents. Source: CollegeFootballData play-by-play. Counting stats come from the official box (cfbstats);
-            the before line is the season total minus this game&apos;s box line. Season through {desk.asOf}; the before EPA comes from our {desk.beforeAsOf}{" "}
-            stats build.
+            the before line is the season total minus this game&apos;s box line. Season through {desk.asOf};{" "}
+            {desk.epaBeforeNote
+              ? `the before EPA is blank for this QB.`
+              : `the before EPA comes from our ${desk.beforeAsOf} stats build, the newest saved build that is exactly this QB's season before this game.`}
           </p>
         </div>
       </details>

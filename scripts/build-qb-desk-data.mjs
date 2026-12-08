@@ -2,11 +2,15 @@
 /**
  * Builds data/qb_desk_2026.json for the HASHMARK QB Desk on /stats?tab=qb.
  *
- *   node scripts/build-qb-desk-data.mjs --cfbd <cfbd-data dir> --before <stats_2026.json snapshot>
+ *   node scripts/build-qb-desk-data.mjs --cfbd <cfbd-data dir> --before <earlier stats build> [--before <another earlier build> ...]
  *
  * Inputs are files that were already pulled (no API calls, no key read here):
  *   - data/stats_2026.json: current season lines (official box from cfbstats, PPA from CFBD).
- *   - --before: an earlier stats_2026.json build (the season as it stood before the latest games).
+ *   - --before (repeatable): earlier stats_2026.json builds, or the QB-only copies in data/qb_desk_before/.
+ *     Each QB's "before" EPA comes from the newest earlier build that is exactly "the season before that QB's
+ *     last game" (see the prevOk rule below). One shared earlier build only works for QBs whose last game is the
+ *     latest week; the Dec 6 refresh used only the Nov 28 build and blanked the before EPA for 113 QBs whose last
+ *     game was Week 13 or earlier.
  *   - <cfbd>/cache/games_players__seasonType-regular_week-N_year-2026.json: CFBD /games/players box lines.
  *   - <cfbd>/cache/ppa_players_games__position-QB_seasonType-regular_week-N_year-2026.json: CFBD
  *     /ppa/players/games, average EPA per play for each QB game.
@@ -112,7 +116,10 @@ export function buildQbDesk({ stats, before, cfbdDir }) {
     const c = list.filter((p) => lastName(p.name) === lastName(name) && att > 0 && Math.abs((p.passing_att ?? 0) - att) / att <= 0.15);
     return c.length === 1 ? c[0].player_id : null;
   };
-  const beforeBy = new Map(before.qb.map((q) => [`${q.slug}|${playerKey(q.name)}`, q]));
+  // Newest earlier build first, so each QB gets the build closest to (but before) its last game.
+  const befores = (Array.isArray(before) ? before : [before])
+    .map((b) => ({ meta: b.meta, by: new Map(b.qb.map((q) => [`${q.slug}|${playerKey(q.name)}`, q])) }))
+    .sort((a, b) => b.meta.advanced_through.localeCompare(a.meta.advanced_through));
 
   const qbs = [];
   const seen = new Set();
@@ -139,25 +146,33 @@ export function buildQbDesk({ stats, before, cfbdDir }) {
     // Season EPA before the last game comes from the earlier build, and only when that build is exactly
     // "everything but the last game": the last game kicked off after the earlier build's cutoff, it is the only
     // such game, and current box minus earlier box equals the last game's box line.
-    const b = beforeBy.get(`${q.slug}|${playerKey(q.name)}`);
     const last = log.at(-1);
-    const after = log.filter((g) => g.date > before.meta.advanced_through);
-    const prevOk =
-      b && last && after.length === 1 && after[0] === last &&
-      q.att - b.att === last.a && q.yds - b.yds === last.y && q.td - b.td === last.td && q.int - b.int === last.i;
-    if (prevOk) prevCount++;
+    let prev = null;
+    for (const bf of befores) {
+      const b = bf.by.get(`${q.slug}|${playerKey(q.name)}`);
+      const after = log.filter((g) => g.date > bf.meta.advanced_through);
+      const ok =
+        b && last && after.length === 1 && after[0] === last &&
+        q.att - b.att === last.a && q.yds - b.yds === last.y && q.td - b.td === last.td && q.int - b.int === last.i;
+      if (ok) {
+        prev = { epa: b.epa, tepa: b.tepa, as_of: bf.meta.as_of };
+        break;
+      }
+    }
+    if (prev) prevCount++;
     qbs.push({
       key, name: q.name, slug: q.slug, att_logs: attSum,
-      prev: prevOk ? { epa: b.epa, tepa: b.tepa } : null,
+      prev,
       games: log.map(({ slug: _slug, ...g }) => g),
     });
   }
   return {
     meta: {
       as_of: stats.meta.as_of,
-      before_as_of: before.meta.as_of,
+      before_as_of: befores[0].meta.as_of,
+      before_builds: befores.map((b) => b.meta.as_of),
       advanced_through: stats.meta.advanced_through,
-      before_advanced_through: before.meta.advanced_through,
+      before_advanced_through: befores[0].meta.advanced_through,
       game_source: "CollegeFootballData (CFBD) /games/players box lines and /ppa/players/games EPA per play",
       season_source: "data/stats_2026.json (cfbstats official box; CFBD player PPA)",
       matched: `${qbs.filter((q) => q.games.length).length}/${qbs.length}`,
@@ -175,10 +190,10 @@ function arg(name) {
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const cfbdDir = arg("--cfbd");
-  const beforePath = arg("--before");
-  if (!cfbdDir || !beforePath) throw new Error("usage: --cfbd <cfbd-data dir> --before <stats_2026.json snapshot>");
+  const beforePaths = process.argv.flatMap((a, i) => (a === "--before" && process.argv[i + 1] ? [process.argv[i + 1]] : []));
+  if (!cfbdDir || !beforePaths.length) throw new Error("usage: --cfbd <cfbd-data dir> --before <earlier stats build> [--before ...]");
   const stats = JSON.parse(readFileSync(join(ROOT, "data/stats_2026.json"), "utf8"));
-  const before = JSON.parse(readFileSync(beforePath, "utf8"));
+  const before = beforePaths.map((p) => JSON.parse(readFileSync(p, "utf8")));
   const { _report, ...out } = buildQbDesk({ stats, before, cfbdDir });
   writeFileSync(join(ROOT, QB_DESK_PATH), `${JSON.stringify(out)}\n`);
   console.log(`[qb-desk] wrote ${QB_DESK_PATH} · as_of ${out.meta.as_of} · before ${out.meta.before_as_of} · matched ${out.meta.matched}`);

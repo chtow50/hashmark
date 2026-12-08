@@ -38,9 +38,10 @@ export type DeskGame = {
   ep: number | null;
   er: number | null;
 };
-export type DeskFileQb = { key: string; name: string; slug: string; att_logs: number; prev: { epa: number | null; tepa: number | null } | null; games: DeskGame[] };
+/** Season EPA before this QB's last game, from the newest earlier stats build that is exactly "the season before that game". */
+export type DeskFileQb = { key: string; name: string; slug: string; att_logs: number; prev: { epa: number | null; tepa: number | null; as_of?: string } | null; games: DeskGame[] };
 export type DeskFile = {
-  meta: { as_of: string; before_as_of: string; advanced_through: string; before_advanced_through: string; game_source: string; season_source: string; matched: string; prev_epa: string };
+  meta: { as_of: string; before_as_of: string; before_builds?: string[]; advanced_through: string; before_advanced_through: string; game_source: string; season_source: string; matched: string; prev_epa: string };
   qbs: DeskFileQb[];
 };
 
@@ -54,6 +55,8 @@ export type DeskGameOut = DeskGame & { result: "W" | "L" | "T"; gameKey: string 
 export type QbDesk = {
   asOf: string;
   beforeAsOf: string;
+  /** Earlier stats builds the before EPA can come from (newest first). */
+  beforeBuilds: string[];
   options: DeskOption[];
   qb: { key: string; name: string; slug: string; team: string; conference: string; color: string };
   last: DeskGameOut | null;
@@ -126,11 +129,13 @@ export function buildDesk(args: {
         }),
       )
     : null;
+  const builds = file.meta.before_builds ?? [file.meta.before_as_of];
   const epaBeforeNote = !before
     ? null
     : entry.prev
       ? null
-      : `EPA before this game needs a stats build from just before it. Ours is from ${file.meta.before_as_of}, and this game was not the only one played after that, so the before EPA is left blank.`;
+      : `EPA before this game is left blank: none of our earlier stats builds (${builds.join(", ")}) is exactly this QB's season before this game. ` +
+        `Either this game came before our earliest saved build, or the official box and the game-by-game box disagree on this game.`;
 
   const pools: DeskPool[] = poolsFor(row.conference).map((p) => {
     const others = qualified.filter((r) => r.id !== row.id && p.test(r.conference));
@@ -155,7 +160,8 @@ export function buildDesk(args: {
 
   return {
     asOf: file.meta.as_of,
-    beforeAsOf: file.meta.before_as_of,
+    beforeAsOf: entry.prev?.as_of ?? file.meta.before_as_of,
+    beforeBuilds: builds,
     options: qualified
       .map((r) => ({ key: keyOf(r), name: r.name, team: r.team, conference: r.conference }))
       .sort((a, b) => a.name.localeCompare(b.name)),
