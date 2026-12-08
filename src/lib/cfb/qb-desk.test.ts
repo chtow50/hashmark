@@ -38,21 +38,55 @@ describe("data/qb_desk_2026.json", () => {
 });
 
 describe("QB Desk", () => {
-  it("Marcel Reed: Week 13 vs Texas (no pass attempts), season line before matches the Nov 28 build (no Week 14 game, so no EPA-before)", () => {
+  it("Marcel Reed: Week 13 vs Texas (no pass attempts), EPA before comes from the Nov 21 build (the season before Week 13)", () => {
     const d = qbDesk(DEFAULT_QB, teams)!;
     assert.equal(d.qb.name, "Marcel Reed");
     assert.equal(d.last?.opp, "texas");
     assert.deepEqual([d.last?.c, d.last?.a, d.last?.y, d.last?.td, d.last?.i], [0, 0, 0, 0, 0]);
     assert.deepEqual(d.line.before, { g: 11, att: 287, cmp: 160, yds: 1712, td: 8, int: 9, ruy: 206 });
-    assert.equal(d.values.before?.epa, null);
+    assert.equal(d.values.before?.epa, 0.015);
     assert.equal(d.values.after.epa, 0.015);
-    assert.equal(d.values.before?.tepa, null);
+    assert.equal(d.values.before?.tepa, 4.3);
     assert.equal(d.values.after.tepa, 3.6);
+    assert.equal(d.beforeAsOf, "2026-11-21");
     const sec = d.pools.find((p) => p.label === "SEC")!;
     assert.deepEqual(sec.ranks.eff.after, { rank: 17, n: 17 });
     assert.equal(d.last?.gameKey, "2026-11-27-texas-at-texas-am");
-    assert.match(d.epaBeforeNote ?? "", /EPA before this game needs a stats build from just before it/);
+    assert.equal(d.epaBeforeNote, null);
   });
+  it("before EPA is restored for QBs whose last game was before the title games, and title-game QBs keep the Nov 28 build", () => {
+    const withPrev = file.qbs.filter((q: { prev: unknown }) => q.prev).length;
+    assert.equal(withPrev, 152);
+    assert.deepEqual(file.meta.before_builds, ["2026-11-28", "2026-11-21", "2026-11-14", "2026-11-11"]);
+    for (const q of file.qbs) if (q.prev) assert.ok(file.meta.before_builds.includes(q.prev.as_of), `${q.key} prev.as_of ${q.prev.as_of}`);
+    const w14 = file.qbs.filter((q: { games: { w: number }[] }) => q.games.at(-1)?.w === 14);
+    assert.equal(w14.filter((q: { prev: { as_of: string } | null }) => q.prev?.as_of === "2026-11-28").length, 19);
+    assert.equal(w14.length, 20); // Stone Saunders: CFBD box is short, so his before EPA stays blank
+  });
+  it("every restored before EPA equals the value the desk showed on Nov 29, when its last game is the same game", () => {
+    // data/qb_desk_before holds the earlier stats builds; the Nov 21 build was the desk's "before" on Nov 29.
+    const nov21 = JSON.parse(readFileSync(join(root, "data/qb_desk_before/stats_2026_asof_2026-11-21.json"), "utf8"));
+    const by = new Map(nov21.qb.map((q: { slug: string; name: string }) => [`${q.slug}|${q.name}`, q]));
+    let checked = 0;
+    for (const q of file.qbs) {
+      if (q.prev?.as_of !== "2026-11-21") continue;
+      const b = by.get(`${q.slug}|${q.name}`) as { epa: number; tepa: number } | undefined;
+      assert.ok(b, q.key);
+      assert.equal(q.prev.epa, b.epa, q.key);
+      assert.equal(q.prev.tepa, b.tepa, q.key);
+      checked++;
+    }
+    assert.equal(checked, 109);
+  });
+  it("a QB with no saved build from just before his last game gets a blank before EPA with the reason", () => {
+    const d = qbDesk("avery-johnson-kansas-state", teams)!;
+    assert.equal(d.qb.key, "avery-johnson-kansas-state");
+    assert.equal(d.last?.w, 7);
+    assert.equal(d.values.before?.epa, null);
+    assert.match(d.epaBeforeNote ?? "", /EPA before this game is left blank: none of our earlier stats builds/);
+    assert.equal(d.beforeAsOf, "2026-11-28");
+  });
+
   it("opponents use the database display name (Hawaiʻi with the ʻokina)", () => {
     const named = teams.map((t: { slug: string }) => (t.slug === "hawaii" ? { ...t, name: "Hawaiʻi", shortName: "Hawaiʻi" } : t));
     const vsHawaii = file.qbs.filter((q: { games: { opp: string | null }[] }) => q.games.some((g) => g.opp === "hawaii"));
