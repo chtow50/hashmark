@@ -24,7 +24,7 @@ export function QbLeadersCard({ rows, n, asOf }: { rows: LeaderRow[]; n: number;
             <Link to="/stats" search={{ tab: "qb", qb: r.key }} className="flex min-h-10 items-center gap-2 rounded-md text-sm hover:bg-raised">
               <span className="w-5 shrink-0 text-right tabular text-faint">{r.rank}</span>
               <TeamMark slug={r.slug} color={r.color} logoSize={16} />
-              <span className="min-w-0 flex-1 truncate">
+              <span className="min-w-0 flex-1 leading-tight sm:truncate">
                 {r.name}
                 <span className="text-xs text-muted"> · {r.team}</span>
               </span>

@@ -131,7 +131,7 @@ function Home() {
         </Panel>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[1.2fr_0.8fr]">
         <Panel>
           <div className="mb-4 flex items-baseline justify-between gap-3">
             <h2 className="font-display text-2xl tracking-wide">Top 25</h2>

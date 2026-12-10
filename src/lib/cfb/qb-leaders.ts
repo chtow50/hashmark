@@ -3,7 +3,7 @@
  * sorted by one real stat (default: total EPA). Every other column shows the stat and its FBS rank among
  * the same qualified QBs. Team record and HX rank are context only. Not a rating, not a Heisman prediction.
  */
-import { P4_CONFS, G5_CONFS } from "./qb-desk.ts";
+import { P4_CONFS, G5_CONFS, type QbSpark } from "./qb-desk.ts";
 import { isQualified, metricOf, sortRows, standing, type Metric, type StatRow } from "./stats.ts";
 
 /** Columns shown for every QB, each with its FBS rank. Any column can be the sort. */
@@ -167,6 +167,8 @@ export type LeaderRow = {
   record: string | null;
   hxRank: number | null;
   stats: Record<LeaderCol, { v: number | null; rank: number | null }>;
+  /** EPA per play by team game (QB Desk game logs); attached by the server function, absent in pure builds. */
+  spark?: QbSpark | null;
 };
 
 /**
