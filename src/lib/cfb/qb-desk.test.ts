@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { qbDesk, deskKey, DEFAULT_QB } from "./qb-desk.server.ts";
+import { qbDesk, deskKey, DEFAULT_QB, qbSparks } from "./qb-desk.server.ts";
+import { qbSparkOf } from "./qb-desk.ts";
 
 const root = join(import.meta.dirname, "../../..");
 const text = readFileSync(join(root, "data/qb_desk_2026.json"), "utf8");
@@ -102,5 +103,31 @@ describe("QB Desk", () => {
   it("unknown keys fall back to the default QB", () => {
     assert.equal(qbDesk("nobody-nowhere", teams)?.qb.key, DEFAULT_QB);
     assert.equal(deskKey("Marcel Reed", "texas-am"), "marcel-reed-texas-am");
+  });
+
+  it("leaderboard sparklines: every QB, one slot per team game, values straight from the game logs", () => {
+    const sched = JSON.parse(readFileSync(join(root, "data/player_games_2026.json"), "utf8")).schedule;
+    const sp = qbSparks();
+    assert.equal(sp.size, file.qbs.length);
+    for (const q of file.qbs as { key: string; slug: string; games: { gid: number; a: number; car: number; ea: number | null }[] }[]) {
+      const s = sp.get(q.key)!;
+      assert.equal(s.v.length, sched[q.slug].length, q.key);
+      assert.equal(s.n.filter((x) => x != null).length, q.games.length, q.key);
+      // Played games, in order, carry the logged EPA per play and attempts + carries exactly.
+      const played = s.n.flatMap((n, i) => (n == null ? [] : [{ n, v: s.v[i] }]));
+      assert.deepEqual(played, q.games.map((g) => ({ n: g.a + g.car, v: g.ea })), q.key);
+    }
+    // Marcel Reed: 12 Texas A&M games, 11 played; his Week 13 line is 2 plays (drawn light).
+    const reed = sp.get("marcel-reed-texas-am")!;
+    assert.equal(reed.v.length, 12);
+    assert.equal(reed.n.filter((x) => x == null).length, 1);
+    assert.equal(reed.v[0], 0.397);
+    assert.equal(reed.n.at(-1), 2);
+    assert.equal(reed.v.at(-1), -0.317);
+  });
+  it("qbSparkOf leaves missed games blank and keeps logged games missing from the schedule", () => {
+    const g = (gid: number, ea: number | null) => ({ gid, a: 20, car: 5, ea });
+    assert.deepEqual(qbSparkOf([{ gid: 1 }, { gid: 2 }, { gid: 3 }], [g(1, 0.2), g(3, null)]), { v: [0.2, null, null], n: [25, null, 25] });
+    assert.deepEqual(qbSparkOf([{ gid: 1 }], [g(1, -0.1), g(9, 0.5)]), { v: [-0.1, 0.5], n: [25, 25] });
   });
 });

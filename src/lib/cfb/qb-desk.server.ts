@@ -2,8 +2,9 @@
 import deskRaw from "../../../data/qb_desk_2026.json" with { type: "json" };
 import statsRaw from "../../../data/stats_2026.json" with { type: "json" };
 import keysRaw from "../../../data/game_keys_2026.json" with { type: "json" };
+import pgRaw from "../../../data/player_games_2026.json" with { type: "json" };
 import { chicagoDate, gameKey } from "./game-key.ts";
-import { buildDesk, type DeskFile, type QbDesk } from "./qb-desk.ts";
+import { buildDesk, qbSparkOf, type DeskFile, type QbDesk, type QbSpark } from "./qb-desk.ts";
 import { isQualified, type StatRow } from "./stats.ts";
 import { statRows } from "./stats.server.ts";
 
@@ -45,4 +46,11 @@ export function qbDesk(key: string | undefined, teams: TeamInfo[]): QbDesk | nul
       return finals.has(k) ? k : null;
     },
   });
+}
+
+const schedules = (pgRaw as unknown as { schedule: Record<string, { gid: number }[]> }).schedule;
+
+/** Game-by-game EPA per play for every QB in the desk file, on his team's schedule, keyed by desk key. */
+export function qbSparks(): Map<string, QbSpark> {
+  return new Map(file.qbs.map((q) => [q.key, qbSparkOf(schedules[q.slug] ?? [], q.games)]));
 }

@@ -1,0 +1,1 @@
+import{f as e}from"./stats-C_POFs0H.js";var t=new Set([`SEC`,`Big Ten`,`Big 12`,`ACC`]),n=new Set([`American`,`Sun Belt`,`MAC`,`CUSA`,`Mountain West`,`Pac-12`]),r=[`epa`,`tepa`,`eff`,`ypa`,`aya`,`cmp`,`tdp`,`intp`],i=[`epa`,`tepa`,`eff`,`ypa`],a=t=>e(`qb`,t),o=.6;export{o as a,t as i,r as n,a as o,n as r,i as t};

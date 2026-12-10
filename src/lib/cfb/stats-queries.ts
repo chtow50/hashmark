@@ -55,7 +55,7 @@ export const getQbLeaders = createServerFn({ method: "GET" })
     const { listTeams } = await import("./queries");
     const teams = await listTeams();
     const { statRows, statsMeta } = await import("./stats.server");
-    const { deskKey } = await import("./qb-desk.server");
+    const { deskKey, qbSparks } = await import("./qb-desk.server");
     const board = buildLeaders({
       rows: statRows("qb", teams),
       sort: data.sort ?? DEFAULT_LEADER_SORT,
@@ -63,7 +63,15 @@ export const getQbLeaders = createServerFn({ method: "GET" })
       teams: teams.map((t) => ({ slug: t.slug, w: t.seasonWins, l: t.seasonLosses, hxRank: t.hxRank ?? null })),
     });
     const meta = statsMeta();
-    return { asOf: meta.as_of, advancedThrough: meta.advanced_through, n: board.n, rows: data.limit ? board.rows.slice(0, data.limit) : board.rows };
+    const rows = data.limit ? board.rows.slice(0, data.limit) : board.rows;
+    // Sparklines only for the full board (the homepage top 5 does not draw them).
+    const sparks = data.limit ? null : qbSparks();
+    return {
+      asOf: meta.as_of,
+      advancedThrough: meta.advanced_through,
+      n: board.n,
+      rows: sparks ? rows.map((r) => ({ ...r, spark: sparks.get(r.key) ?? null })) : rows,
+    };
   });
 
 /**

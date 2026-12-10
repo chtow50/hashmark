@@ -72,6 +72,28 @@ export type QbDesk = {
 
 export const deskMetric = (k: string): Metric => metricOf("qb", k)!;
 
+/** Leaderboard sparkline scale: bars stop at +/-0.6 EPA per play (most games fall inside it) so rows share one axis. */
+export const QB_SPARK_CAP = 0.6;
+/** Games with fewer pass attempts + carries than this are drawn light (a few plays swing EPA per play a lot). */
+export const QB_SPARK_LIGHT = 10;
+/** One QB's games on his team's schedule: EPA per play (all plays) and attempts + carries; null where he has no game line or no EPA. */
+export type QbSpark = { v: (number | null)[]; n: (number | null)[] };
+
+/** Lines up a QB's game logs with his team's full schedule (by game id), so missed games show as gaps. */
+export function qbSparkOf(schedule: { gid: number }[], games: Pick<DeskGame, "gid" | "a" | "car" | "ea">[]): QbSpark {
+  const byGid = new Map(games.map((g) => [g.gid, g]));
+  const ids = schedule.map((g) => g.gid);
+  // Any logged game missing from the schedule still counts (appended in log order).
+  for (const g of games) if (!ids.includes(g.gid)) ids.push(g.gid);
+  return {
+    v: ids.map((id) => byGid.get(id)?.ea ?? null),
+    n: ids.map((id) => {
+      const g = byGid.get(id);
+      return g ? g.a + g.car : null;
+    }),
+  };
+}
+
 /** Pools a QB is ranked in: own conference (if it has 4+ qualified QBs), P4 or G5, then FBS. */
 export function poolsFor(conference: string): { label: string; test: (c: string) => boolean }[] {
   const out: { label: string; test: (c: string) => boolean }[] = [];

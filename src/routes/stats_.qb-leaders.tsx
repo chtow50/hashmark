@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { PageHead, Panel } from "@/components/shell";
 import { TeamMark } from "@/components/marks";
 import { PositionSwitch } from "@/components/player-leaders-board";
+import { QbEpaSpark } from "@/components/qb-epa-spark";
 import {
   DEFAULT_LEADER_DIR,
   DEFAULT_LEADER_SCOPE,
@@ -131,7 +132,12 @@ function QbLeadersPage() {
             </Link>
             .
           </li>
-          <li>Tap a QB for his HASHMARK QB Desk: last game, rank moves and game-by-game EPA.</li>
+          <li>
+            <span className="text-fg">By game</span> is EPA per play in each of his team&apos;s games, in order: green bars
+            above the line are better than an average play, red below. Bars stop at ±0.6. Light bars are games with fewer than 10
+            pass attempts and carries; dots are games he didn&apos;t play (or with no play-by-play EPA).
+          </li>
+          <li>Tap a QB for his HASHMARK QB Desk: last game, rank moves and the full game-by-game EPA.</li>
         </ul>
       </Panel>
 
@@ -246,7 +252,10 @@ function QbLeadersPage() {
               <tr className="border-b border-border text-left text-[11px] uppercase tracking-wide text-muted">
                 <th className="w-14 px-3 py-2 text-right font-medium">#</th>
                 <th className="px-3 py-2 font-medium">Quarterback</th>
-                <th className="px-3 py-2 font-medium">Team now</th>
+                <th className="px-2 py-2 font-medium">Team now</th>
+                <th className="px-1 py-2 font-medium" title="EPA per play by game (all plays), team schedule order">
+                  By game
+                </th>
                 {LEADER_COLS.map((k, i) => (
                   <HeaderCell key={k} k={k} scope={scope} sort={sort} dir={dir} alignRight={i >= LEADER_COLS.length - 3} />
                 ))}
@@ -261,11 +270,14 @@ function QbLeadersPage() {
                   <td className="px-3 py-2">
                     <QbName r={r} />
                   </td>
-                  <td className="whitespace-nowrap px-3 py-2 text-xs text-muted">
+                  <td className="whitespace-nowrap px-2 py-2 text-xs text-muted">
                     <TeamContext r={r} />
                   </td>
+                  <td className="px-1 py-2 text-fg/80">
+                    <QbEpaSpark spark={r.spark} name={r.name} />
+                  </td>
                   {LEADER_COLS.map((k) => (
-                    <td key={k} className={cn("whitespace-nowrap px-2 py-2 text-right tabular", k === sort ? "font-semibold text-fg" : "text-fg/90")}>
+                    <td key={k} className={cn("whitespace-nowrap px-1.5 py-2 text-right tabular", k === sort ? "font-semibold text-fg" : "text-fg/90")}>
                       {fmtStat(leaderMetric(k), r.stats[k].v)}
                       <span className="ml-1 text-[10px] text-faint" title={r.stats[k].rank != null ? `FBS #${r.stats[k].rank}` : undefined}>
                         {r.stats[k].rank ?? ""}
@@ -276,7 +288,7 @@ function QbLeadersPage() {
               ))}
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={LEADER_COLS.length + 3} className="px-4 py-10 text-center text-muted">
+                  <td colSpan={LEADER_COLS.length + 4} className="px-4 py-10 text-center text-muted">
                     No qualified QBs in {scopeName}.
                   </td>
                 </tr>
@@ -295,7 +307,7 @@ function QbLeadersPage() {
 
       <p className="mt-4 text-xs leading-relaxed text-muted">
         Sources: EPA from CollegeFootballData (CFBD) play-by-play, through {asOf}; attempts, completions, yards, TDs, INTs and rushing yards from the
-        official box via cfbstats.com. Rushing yards are NCAA net (sack losses count). Definitions for every column are in the{" "}
+        official box via cfbstats.com. By game: EPA per play and attempts + carries from CFBD game box scores and play-by-play (the QB Desk game logs). Rushing yards are NCAA net (sack losses count). Definitions for every column are in the{" "}
         <Link to="/stats" search={{ tab: "qb" }} className="text-accent underline-offset-2 hover:underline">
           stats explorer glossary
         </Link>
@@ -323,7 +335,7 @@ function QbName({ r }: { r: LeaderRow }) {
   return (
     <Link to="/stats" search={{ tab: "qb", qb: r.key }} className="flex min-h-10 min-w-0 items-center gap-2 hover:text-accent">
       <TeamMark slug={r.slug} color={r.color} />
-      <span className="min-w-0">
+      <span className="min-w-0 lg:max-w-[13rem]">
         <span className="block truncate font-medium">{r.name}</span>
         <span className="block truncate text-xs text-muted">
           {r.team} · {r.g} G · {r.att} att
@@ -361,7 +373,7 @@ function HeaderCell({
   const nextDir: LeaderDir = active && dir === "best" ? "worst" : "best";
   return (
     <th
-      className="group/th relative px-2 py-2 text-right font-medium"
+      className="group/th relative px-1.5 py-2 text-right font-medium"
       aria-sort={active ? ((m.hi ? dir === "best" : dir === "worst") ? "descending" : "ascending") : undefined}
     >
       <Link
@@ -413,9 +425,15 @@ function LeaderCard({ r, sort, showFbs }: { r: LeaderRow; sort: LeaderSort; show
           <div className="mt-0.5 text-[10px] uppercase tracking-wide text-fg/80">{sm.s}</div>
         </div>
       </div>
-      <p className="mt-1 pl-16 text-xs text-muted">
-        Team now: <TeamContext r={r} />
-      </p>
+      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 pl-16 text-xs text-muted">
+        <span>
+          Team now: <TeamContext r={r} />
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-fg/80">
+          <span className="text-muted">By game</span>
+          <QbEpaSpark spark={r.spark} name={r.name} />
+        </span>
+      </div>
       <dl className="mt-2 grid grid-cols-4 gap-1 pl-16 text-xs">
         {rest.slice(0, 8).map((k) => (
           <div key={k} className="min-w-0 rounded bg-raised/60 px-1.5 py-1">
