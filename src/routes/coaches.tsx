@@ -23,6 +23,7 @@ import {
   type Window,
 } from "@/lib/cfb/coaches";
 import { getCoaches } from "@/lib/cfb/stats-queries";
+import { CAROUSEL, hcBadge, hcMove, hcNextLine, shortDate } from "@/lib/cfb/coaching-moves";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +40,7 @@ export const Route = createFileRoute("/coaches")({
       path: "/coaches",
       title: "Head coach before and after · every FBS head coach, program record, recruiting and talent · HASHMARK",
       description:
-        "Each current FBS head coach's program in the seasons before he arrived next to the same number of seasons under him: win percentage, recruiting class rank, 247 talent rank and opponent-adjusted EPA. Side-by-side changes with sources, not a coach rating.",
+        "Each FBS head coach who started the 2026 season, with December coaching changes flagged: his program in the seasons before he arrived next to the same number of seasons under him: win percentage, recruiting class rank, 247 talent rank and opponent-adjusted EPA. Side-by-side changes with sources, not a coach rating.",
     }),
 });
 
@@ -57,6 +58,7 @@ function CoachesPage() {
   const nCompared = file.coaches.filter((c) => c.status === "compared").length;
   const nNew = file.coaches.filter((c) => c.status === "too-new").length;
   const nNone = file.coaches.filter((c) => c.status === "no-before").length;
+  const nMoved = file.coaches.filter((c) => hcMove(c.slug, c.name)).length;
   const [open, setOpen] = useState<Record<string, boolean>>(focus ? { [focus]: true } : {});
   const toggle = (k: string) => setOpen((o) => ({ ...o, [k]: !o[k] }));
   useEffect(() => {
@@ -69,7 +71,7 @@ function CoachesPage() {
   return (
     <div>
       <PageHead
-        kicker={`Every current FBS head coach · seasons through ${file.lastCompleted} · built ${file.built}`}
+        kicker={`2026 season head coaches · Dec. coaching changes flagged · seasons through ${file.lastCompleted} · built ${file.built}`}
         title="Head coach before and after"
         lede="For each coach, the program in the seasons before he arrived next to the same number of seasons under him: record, recruiting classes, roster talent and opponent-adjusted EPA, as side-by-side changes. Context, not a verdict: no coach score and no second rating. HX stays the only team rating on HASHMARK."
       />
@@ -129,6 +131,9 @@ function CoachesPage() {
           </span>
         </p>
         <p className="mt-1 text-xs leading-relaxed text-muted">
+          <span data-testid="carousel-note">
+            {nMoved} of these coaches are no longer in the job (fired, resigned, left, or an interim replaced) per the ESPN coaching tracker and school releases through {shortDate(CAROUSEL.asOf)}. Each is flagged with the date and, once announced, the hire. The numbers still describe his tenure.
+          </span>{" "}
           Windows are matched: the same number of seasons (up to {file.maxMatch}) right before he arrived and right after. Green is better, red is worse. Tap a coach for the season-by-season rows, prior head-coaching stops and notes.
         </p>
       </div>
@@ -221,6 +226,7 @@ function SortLink({ col, label, view, sort, dir }: { col: CoachCol; label: strin
 }
 
 function Who({ c, t, slug }: { c: CoachRow; t?: Info[string]; slug: string }) {
+  const moved = hcMove(slug, c.name);
   return (
     <span className="flex min-w-0 items-center gap-2">
       <TeamMark slug={slug} color={t?.color ?? "#888888"} />
@@ -230,14 +236,24 @@ function Who({ c, t, slug }: { c: CoachRow; t?: Info[string]; slug: string }) {
           {c.status === "too-new" ? <Chip>too new</Chip> : null}
           {c.status === "no-before" ? <Chip>no before window</Chip> : null}
           {c.status === "compared" && c.notes.some((n) => n.startsWith("Started partway")) ? <Chip>started midseason</Chip> : null}
+          {moved ? <MovedChip>{hcBadge(moved)}</MovedChip> : null}
         </span>
         <span className="block text-xs text-muted">
           <Link to="/teams/$slug" params={{ slug }} className="underline-offset-2 hover:underline">
             {t?.name ?? c.school}
           </Link>{" "}
           · since {c.first}
+          {moved ? <span className="block text-warn" data-testid="coach-next">{hcNextLine(moved)}</span> : null}
         </span>
       </span>
+    </span>
+  );
+}
+
+function MovedChip({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="ml-1.5 inline-block whitespace-nowrap rounded border border-warn/60 px-1.5 py-px align-middle text-[10px] font-normal uppercase tracking-wide text-warn" data-testid="coach-moved">
+      {children}
     </span>
   );
 }

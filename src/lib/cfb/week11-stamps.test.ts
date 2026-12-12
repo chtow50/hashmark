@@ -181,10 +181,10 @@ describe("Week 10 AP Top 25 stamp (0088, Nov. 1)", () => {
   });
 
   it("was superseded on the chrome by the Week 12 stamp (0112)", () => {
-    assert.equal(AP_STAMP.week, 14);
-    assert.equal(AP_STAMP.asOf, "Nov. 29");
-    assert.equal(AP_STAMP.label, "Week 14 AP");
-    assert.equal(AP_STAMP.columnHint, "W14 stamp");
+    assert.equal(AP_STAMP.week, 15);
+    assert.equal(AP_STAMP.asOf, "Dec. 6");
+    assert.equal(AP_STAMP.label, "Week 15 AP");
+    assert.equal(AP_STAMP.columnHint, "W15 final");
     assert.equal(BOARD_WEEK, 15);
     assert.equal(FEATURED_SLATE_WEEK, 15);
   });
@@ -309,9 +309,9 @@ describe("Week 11 AP (Nov. 8) + CFP committee (Nov. 10) stamp (0092)", () => {
   });
 
   it("was superseded on the chrome by the Week 12 AP + Nov. 17 CFP stamp (0112)", () => {
-    assert.equal(AP_STAMP.week, 14);
-    assert.equal(AP_STAMP.asOf, "Nov. 29");
-    assert.equal(CFP_STAMP.release, "2026-12-01");
+    assert.equal(AP_STAMP.week, 15);
+    assert.equal(AP_STAMP.asOf, "Dec. 6");
+    assert.equal(CFP_STAMP.release, "2026-12-06");
   });
 });
 

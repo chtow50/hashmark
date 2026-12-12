@@ -11,6 +11,7 @@ import { getLandscape } from "@/lib/cfb/landscape-queries";
 import { FbsLandscape } from "@/components/fbs-landscape";
 import { formatSeasonRecord } from "@/lib/cfb/season-record";
 import { make12FreeFromSim } from "@/lib/cfb/season-sim";
+import { CFP_FIELD_SET, cfpFieldLabel, cfpFieldSortValue } from "@/lib/cfb/cfp-field";
 import { ShowMore } from "@/components/show-more";
 import { cn, fmtNum, fmtPct } from "@/lib/utils";
 import type { TeamSummary } from "@/lib/cfb/types";
@@ -58,9 +59,12 @@ const MOBILE_SORTS: { key: SortKey; label: string }[] = [
 const STICKY_RANK = "sticky left-0 z-20 w-16 min-w-16 bg-surface";
 const STICKY_TEAM = "sticky left-16 z-20 min-w-36 border-r border-line bg-surface sm:min-w-52";
 
+/** Once Selection Sunday sets the field: "In · #seed" / "Out" (committee seeds). Before that: the free Make 12 sim. */
 function make12Pct(t: TeamSummary) {
-  return fmtPct(make12FreeFromSim(t.slug, t).makeField ?? t.playoffOdds, 1);
+  return cfpFieldLabel(t.slug) ?? fmtPct(make12FreeFromSim(t.slug, t).makeField ?? t.playoffOdds, 1);
 }
+
+const FIELD_HEAD = CFP_FIELD_SET ? "CFP field" : "Make 12";
 
 function RankingsPage() {
   const { teams, landscape } = Route.useLoaderData();
@@ -92,7 +96,7 @@ function RankingsPage() {
       <PageHead
         kicker={`Week ${BOARD_WEEK} · HX ${MODEL.version}`}
         title="Power rankings"
-        lede={`Every FBS program, ranked by HX — refit weekly from this season’s results. Talent is listed two-deep composite, not class rank — TWO·DEEP / 247. Make 12 is make-field, not title odds; projected wins come from the same 10k draws (FINALs locked, remaining slate plus a conference title game). ${AP_STAMP.lede}`}
+        lede={`Every FBS program, ranked by HX — refit weekly from this season’s results. Talent is listed two-deep composite, not class rank — TWO·DEEP / 247. CFP field is the committee's 12 seeds from Selection Sunday (Dec. 6); projected wins come from the same 10k draws (FINALs locked, remaining slate plus a conference title game). ${AP_STAMP.lede}`}
       />
 
       <ConfPills
@@ -172,7 +176,7 @@ function RankingsPage() {
                   Proj W
                 </Th>
                 <Th onClick={() => toggle("makeField")} active={sort === "makeField"} className="border-b border-line">
-                  Make 12
+                  {FIELD_HEAD}
                 </Th>
                 <Th onClick={() => toggle("talentScore")} active={sort === "talentScore"} className="border-b border-line">
                   <span className="block">Talent</span>
@@ -278,7 +282,7 @@ function RankingCard({ team }: { team: TeamSummary }) {
           <div className="mt-1 tabular text-fg">{team.cfpRank ?? "—"}</div>
         </div>
         <div className="min-w-0 text-right">
-          <div className="text-[11px] uppercase tracking-[0.12em] text-faint">Make 12</div>
+          <div className="text-[11px] uppercase tracking-[0.12em] text-faint">{FIELD_HEAD}</div>
           <div className="mt-1 tabular text-fg">{make12Pct(team)}</div>
         </div>
       </div>
@@ -289,7 +293,7 @@ function RankingCard({ team }: { team: TeamSummary }) {
 function value(t: TeamSummary, key: SortKey) {
   if (key === "apRank") return t.apRank ?? 99;
   if (key === "cfpRank") return t.cfpRank ?? 99;
-  if (key === "makeField") return make12FreeFromSim(t.slug, t).makeField ?? t.playoffOdds;
+  if (key === "makeField") return CFP_FIELD_SET ? cfpFieldSortValue(t.slug) : (make12FreeFromSim(t.slug, t).makeField ?? t.playoffOdds);
   return t[key];
 }
 

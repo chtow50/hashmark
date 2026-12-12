@@ -3,7 +3,7 @@ import recruiting2027 from "../../../data/recruiting_2027_247.json" with { type:
 import { z } from "zod";
 import { getSql } from "@/lib/db";
 import { predictMatchup } from "./model";
-import { POS_SQL_ARRAY, TALENT_UNITS_JOIN } from "./positions";
+import { POS_SQL_ARRAY, TALENT_UNITS_JOIN } from "./positions.ts";
 import { SIZE_UNITS_JOIN } from "./size-groups";
 import { kickoffCivilYmd } from "./chicago";
 import { fcsScheduleGamesForDate, mergeFcsScheduleGames, sortScheduleGames } from "./fcs-stubs";
@@ -524,8 +524,8 @@ export const listSchedule = createServerFn({ method: "GET" })
   });
 
 
-/** HASHMARK week: Aug 29–30 2026 is Week 0; later dates use games.week (NCAA 1–13; Week 14 = conference championships, Week 15 = Army–Navy). */
-export const HASHMARK_MAX_WEEK = 15;
+/** HASHMARK week: Aug 29–30 2026 is Week 0; later dates use games.week (NCAA 1–13; Week 14 = conference championships, Week 15 = Army–Navy, Week 16 = bowls and CFP first round). */
+export const HASHMARK_MAX_WEEK = 16;
 
 export function hashmarkWeekFromRow(kickoffDate: string, ncaaWeek: number): number {
   return kickoffDate <= "2026-08-30" ? 0 : ncaaWeek;

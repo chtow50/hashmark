@@ -4,7 +4,7 @@ import {
   LB_POS_LIST,
   OL_POS_LIST,
   SKILL_POS_LIST,
-} from "./positions";
+} from "./positions.ts";
 
 function sqlIn(list: readonly string[]) {
   return list.map((p) => `'${p}'`).join(",");

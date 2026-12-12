@@ -33,6 +33,7 @@ import {
   type ViewKey,
 } from "@/lib/cfb/coordinators";
 import { getCoordinators } from "@/lib/cfb/stats-queries";
+import { coordBadge, coordMove, type CoordMove } from "@/lib/cfb/coaching-moves";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -269,6 +270,21 @@ function LabelChip({ u }: { u: Unit2026 }) {
   return <span className={cn("ml-1.5 inline-block whitespace-nowrap rounded border border-border px-1.5 py-px align-middle text-[10px] uppercase tracking-wide", tone)}>{text}</span>;
 }
 
+/** Coordinator hired away as a head coach (ESPN tracker). The 2026 unit credit stays his. */
+function MovedLine({ m }: { m: CoordMove | null }) {
+  if (!m) return null;
+  return (
+    <span className="block truncate text-[11px] uppercase tracking-wide text-warn" data-testid="coord-moved" title={m.note}>
+      {coordBadge(m)}
+    </span>
+  );
+}
+
+function unitMove(u: Unit2026): CoordMove | null {
+  const lead = u.coaches[0];
+  return lead ? coordMove(u.unit, u.team, lead.name) : null;
+}
+
 function UnitName({ u, teams }: { u: Unit2026; teams: Teams }) {
   const t = teams[u.team];
   return (
@@ -283,6 +299,7 @@ function UnitName({ u, teams }: { u: Unit2026; teams: Teams }) {
           {t?.name ?? u.team} {UNIT_SIDE[u.unit]}
           <LabelChip u={u} />
         </span>
+        <MovedLine m={unitMove(u)} />
       </span>
     </span>
   );
@@ -307,6 +324,14 @@ function UnitDetail({ r, prior, tn, byCoach, asOf }: { r: Board2026Row; prior: S
             {u.coaches.map((c) => (
               <li key={c.name}>
                 <span className="text-fg">{c.name}</span> <span className="text-muted">· {c.title}</span>
+                {(() => {
+                  const m = coordMove(u.unit, u.team, c.name);
+                  return m ? (
+                    <span className="block text-warn">
+                      {coordBadge(m)} (ESPN coaching tracker).{m.note ? " " + m.note : ""} His 2026 unit numbers stay credited here.
+                    </span>
+                  ) : null;
+                })()}
               </li>
             ))}
           </ul>
@@ -490,6 +515,7 @@ function CoachName({ c, teams, u }: { c: CoachRecord; teams: Teams; u?: Unit2026
           {t?.name ?? c.team} · {c.title}
           {u ? <LabelChip u={u} /> : null}
         </span>
+        <MovedLine m={coordMove(c.unit, c.team, c.name)} />
       </span>
     </span>
   );

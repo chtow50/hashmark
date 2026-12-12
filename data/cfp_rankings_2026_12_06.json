@@ -1,0 +1,348 @@
+{
+  "product": "CFP committee rankings stamp (final, Selection Sunday)",
+  "poll": "CFP",
+  "season": 2026,
+  "release": "2026-12-06",
+  "as_of_label": "Final CFP rankings · Dec. 6",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings (Playoff Committee Rankings + College Football Playoff Seedings, 2026-12-06)",
+  "source_secondary": "NCAA.com /rankings/football/fbs/college-football-playoff cross-check (25/25 ranks and records; through games Dec. 5)",
+  "scope": "Committee top 25 and the 12-team field. Not a HASHMARK number; HX is the only rating.",
+  "teams": [
+    {
+      "rank": 1,
+      "school": "Georgia",
+      "slug": "georgia",
+      "record": "12-1"
+    },
+    {
+      "rank": 2,
+      "school": "Utah",
+      "slug": "utah",
+      "record": "13-0"
+    },
+    {
+      "rank": 3,
+      "school": "Notre Dame",
+      "slug": "notre-dame",
+      "record": "11-1"
+    },
+    {
+      "rank": 4,
+      "school": "Wake Forest",
+      "slug": "wake-forest",
+      "record": "12-1"
+    },
+    {
+      "rank": 5,
+      "school": "Texas",
+      "slug": "texas",
+      "record": "10-3"
+    },
+    {
+      "rank": 6,
+      "school": "Tennessee",
+      "slug": "tennessee",
+      "record": "10-2"
+    },
+    {
+      "rank": 7,
+      "school": "Miami",
+      "slug": "miami",
+      "record": "11-2"
+    },
+    {
+      "rank": 8,
+      "school": "BYU",
+      "slug": "byu",
+      "record": "10-2"
+    },
+    {
+      "rank": 9,
+      "school": "Indiana",
+      "slug": "indiana",
+      "record": "11-2"
+    },
+    {
+      "rank": 10,
+      "school": "Texas Tech",
+      "slug": "texas-tech",
+      "record": "11-2"
+    },
+    {
+      "rank": 11,
+      "school": "Iowa",
+      "slug": "iowa",
+      "record": "10-2"
+    },
+    {
+      "rank": 12,
+      "school": "USC",
+      "slug": "usc",
+      "record": "9-3"
+    },
+    {
+      "rank": 13,
+      "school": "Alabama",
+      "slug": "alabama",
+      "record": "9-3"
+    },
+    {
+      "rank": 14,
+      "school": "Oklahoma",
+      "slug": "oklahoma",
+      "record": "8-4"
+    },
+    {
+      "rank": 15,
+      "school": "UCLA",
+      "slug": "ucla",
+      "record": "10-3"
+    },
+    {
+      "rank": 16,
+      "school": "Arizona",
+      "slug": "arizona",
+      "record": "9-3"
+    },
+    {
+      "rank": 17,
+      "school": "Oregon",
+      "slug": "oregon",
+      "record": "8-4"
+    },
+    {
+      "rank": 18,
+      "school": "Houston",
+      "slug": "houston",
+      "record": "9-3"
+    },
+    {
+      "rank": 19,
+      "school": "Florida",
+      "slug": "florida",
+      "record": "8-4"
+    },
+    {
+      "rank": 20,
+      "school": "Ohio State",
+      "slug": "ohio-state",
+      "record": "8-4"
+    },
+    {
+      "rank": 21,
+      "school": "Ole Miss",
+      "slug": "ole-miss",
+      "record": "8-4"
+    },
+    {
+      "rank": 22,
+      "school": "Washington",
+      "slug": "washington",
+      "record": "8-4"
+    },
+    {
+      "rank": 23,
+      "school": "Auburn",
+      "slug": "auburn",
+      "record": "8-4"
+    },
+    {
+      "rank": 24,
+      "school": "Kentucky",
+      "slug": "kentucky",
+      "record": "8-4"
+    },
+    {
+      "rank": 25,
+      "school": "Wisconsin",
+      "slug": "wisconsin",
+      "record": "8-4"
+    }
+  ],
+  "field": [
+    {
+      "seed": 1,
+      "school": "Georgia",
+      "slug": "georgia",
+      "record": "12-1",
+      "bye": true
+    },
+    {
+      "seed": 2,
+      "school": "Utah",
+      "slug": "utah",
+      "record": "13-0",
+      "bye": true
+    },
+    {
+      "seed": 3,
+      "school": "Notre Dame",
+      "slug": "notre-dame",
+      "record": "11-1",
+      "bye": true
+    },
+    {
+      "seed": 4,
+      "school": "Wake Forest",
+      "slug": "wake-forest",
+      "record": "12-1",
+      "bye": true
+    },
+    {
+      "seed": 5,
+      "school": "Texas",
+      "slug": "texas",
+      "record": "10-3",
+      "bye": false
+    },
+    {
+      "seed": 6,
+      "school": "Tennessee",
+      "slug": "tennessee",
+      "record": "10-2",
+      "bye": false
+    },
+    {
+      "seed": 7,
+      "school": "Miami",
+      "slug": "miami",
+      "record": "11-2",
+      "bye": false
+    },
+    {
+      "seed": 8,
+      "school": "BYU",
+      "slug": "byu",
+      "record": "10-2",
+      "bye": false
+    },
+    {
+      "seed": 9,
+      "school": "Indiana",
+      "slug": "indiana",
+      "record": "11-2",
+      "bye": false
+    },
+    {
+      "seed": 10,
+      "school": "Texas Tech",
+      "slug": "texas-tech",
+      "record": "11-2",
+      "bye": false
+    },
+    {
+      "seed": 11,
+      "school": "Iowa",
+      "slug": "iowa",
+      "record": "10-2",
+      "bye": false
+    },
+    {
+      "seed": 12,
+      "school": "Boise State",
+      "slug": "boise-state",
+      "record": "11-2",
+      "bye": false
+    }
+  ],
+  "first_round": [
+    {
+      "espn_id": "401874295",
+      "kickoff_ct": "2026-12-18 19:00",
+      "tv": "ESPN",
+      "venue": "LaVell Edwards Stadium",
+      "home_slug": "byu",
+      "home_seed": 8,
+      "away_slug": "indiana",
+      "away_seed": 9
+    },
+    {
+      "espn_id": "401874296",
+      "kickoff_ct": "2026-12-19 11:00",
+      "tv": "ABC/ESPN",
+      "venue": "Neyland Stadium",
+      "home_slug": "tennessee",
+      "home_seed": 6,
+      "away_slug": "iowa",
+      "away_seed": 11
+    },
+    {
+      "espn_id": "401874297",
+      "kickoff_ct": "2026-12-19 14:30",
+      "tv": "TNT",
+      "venue": "DKR-Texas Memorial Stadium",
+      "home_slug": "texas",
+      "home_seed": 5,
+      "away_slug": "boise-state",
+      "away_seed": 12
+    },
+    {
+      "espn_id": "401874298",
+      "kickoff_ct": "2026-12-19 18:30",
+      "tv": "TNT",
+      "venue": "Hard Rock Stadium",
+      "home_slug": "miami",
+      "home_seed": 7,
+      "away_slug": "texas-tech",
+      "away_seed": 10
+    }
+  ],
+  "later_rounds": [
+    {
+      "espn_id": "401874299",
+      "name": "College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl",
+      "kickoff_ct": "2026-12-30 18:30",
+      "tv": "TNT",
+      "venue": "State Farm Stadium",
+      "known_team": "Utah"
+    },
+    {
+      "espn_id": "401874320",
+      "name": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
+      "kickoff_ct": "2027-01-01 11:00",
+      "tv": "TNT",
+      "venue": "AT&T Stadium",
+      "known_team": "Notre Dame"
+    },
+    {
+      "espn_id": "401874342",
+      "name": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl",
+      "kickoff_ct": "2027-01-01 15:00",
+      "tv": "ABC/ESPN",
+      "venue": "Mercedes-Benz Stadium",
+      "known_team": "Georgia"
+    },
+    {
+      "espn_id": "401874321",
+      "name": "College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential",
+      "kickoff_ct": "2027-01-01 19:00",
+      "tv": "ESPN",
+      "venue": "Rose Bowl",
+      "known_team": "Wake Forest"
+    },
+    {
+      "espn_id": "401874300",
+      "name": "College Football Playoff Semifinal at the Capital One Orange Bowl",
+      "kickoff_ct": "2027-01-14 18:30",
+      "tv": "TNT",
+      "venue": "Hard Rock Stadium",
+      "known_team": null
+    },
+    {
+      "espn_id": "401874301",
+      "name": "College Football Playoff Semifinal at the Allstate Sugar Bowl",
+      "kickoff_ct": "2027-01-15 18:30",
+      "tv": "ABC/ESPN",
+      "venue": "Caesars Superdome",
+      "known_team": null
+    },
+    {
+      "espn_id": "401874322",
+      "name": "College Football Playoff National Championship Presented by AT&T",
+      "kickoff_ct": "2027-01-25 18:30",
+      "tv": "ABC/ESPN",
+      "venue": "Allegiant Stadium",
+      "known_team": null
+    }
+  ]
+}

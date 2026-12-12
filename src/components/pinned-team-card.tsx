@@ -91,7 +91,7 @@ export function PinnedTeamCard({
             </div>
             <div className="grid grid-cols-2 gap-4">
               <LineStat label="HASHMARK" value={hxLine} empty="No HX line" />
-              <LineStat label="Vegas" value={vegasLine} empty="No line posted" />
+              <LineStat label="Vegas" value={vegasLine} empty="No two-book line" />
             </div>
           </div>
         ) : (

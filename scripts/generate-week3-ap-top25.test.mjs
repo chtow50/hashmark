@@ -79,19 +79,19 @@ test("0030 SQL spot-check: clear-then-set, week 0, no HX/O/D/games touch, Washin
   assert.equal(sql, regenerated);
 });
 
-test("home / rankings / disagreement chrome is on the last stamped Week 14 AP (Nov. 29), not leftover older polls", () => {
+test("home / rankings / disagreement chrome is on the final Week 15 AP (Dec. 6), not leftover older polls", () => {
   const featured = readFileSync(join(root, "src/lib/cfb/featured.ts"), "utf8");
   const home = readFileSync(join(root, "src/routes/index.tsx"), "utf8");
   const rankings = readFileSync(join(root, "src/routes/rankings.tsx"), "utf8");
   const card = readFileSync(join(root, "src/components/truth-pack.tsx"), "utf8");
 
   assert.match(featured, /BOARD_WEEK = 15/);
-  assert.match(featured, /week: 14/);
-  assert.match(featured, /asOf: "Nov\. 29"/);
-  assert.match(featured, /label: "Week 14 AP"/);
-  assert.match(featured, /columnHint: "W14 stamp"/);
+  assert.match(featured, /week: 15/);
+  assert.match(featured, /asOf: "Dec\. 6"/);
+  assert.match(featured, /label: "Week 15 AP"/);
+  assert.match(featured, /columnHint: "W15 final"/);
   assert.doesNotMatch(featured, /HX is Week/);
-  assert.match(featured, /last stamped poll \(Week 14/);
+  assert.match(featured, /final regular-season poll \(Week 15/);
   assert.doesNotMatch(featured, /Week 9 AP/);
   assert.doesNotMatch(featured, /W9 stamp/);
   assert.doesNotMatch(featured, /Week 8 AP/);

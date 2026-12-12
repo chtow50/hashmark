@@ -29,6 +29,8 @@ import { PICKEM_WEEKS } from "@/lib/cfb/pickem";
 import { formatSeasonRecord } from "@/lib/cfb/season-record";
 import { MODEL, predictMatchup } from "@/lib/cfb/model";
 import { make12FreeFromSim } from "@/lib/cfb/season-sim";
+import { CFP_FIELD, CFP_FIELD_SET, cfpFieldLabel } from "@/lib/cfb/cfp-field";
+import { rankedLeaders } from "@/lib/cfb/leaders";
 import {
   liveDisagreementRows,
   SIM_10K_HX_STAMP,
@@ -86,8 +88,9 @@ function Home() {
   const flags = week14BoardFlags();
   const oneMake = one ? make12FreeFromSim(one.slug, one) : null;
 
-  const recLeaders = [...teams].sort((a, b) => a.recRank - b.recRank).slice(0, 5);
-  const talentLeaders = [...teams].sort((a, b) => a.talentRank - b.talentRank).slice(0, 5);
+  // FBS newcomers with no composite class or talent rank (null / 0) never lead these panels.
+  const recLeaders = rankedLeaders(teams, (t) => t.recRank, 5);
+  const talentLeaders = rankedLeaders(teams, (t) => t.talentRank, 5);
 
   return (
     <div className="space-y-10">
@@ -125,11 +128,15 @@ function Home() {
             <div className="grid grid-cols-3 gap-3 sm:gap-6">
               <Stat label="HX" value={fmtNum(one.hxRating, 2)} />
               <Stat label="AP" value={apLabel(one.apRank)} hint={`Week ${AP_STAMP.week} poll`} />
-              <Stat
-                label="Make 12"
-                value={oneMake?.makeField != null ? fmtPct(oneMake.makeField, 1) : fmtPct(one.playoffOdds, 0)}
-                hint={oneMake?.makeFieldSource === "amd-draws" ? `Playoff odds · ${SIM_10K_HX_STAMP} 10k sims` : undefined}
-              />
+              {CFP_FIELD_SET ? (
+                <Stat label="CFP field" value={cfpFieldLabel(one.slug) ?? "—"} hint={`Committee seeds · ${CFP_STAMP.asOf}`} />
+              ) : (
+                <Stat
+                  label="Make 12"
+                  value={oneMake?.makeField != null ? fmtPct(oneMake.makeField, 1) : fmtPct(one.playoffOdds, 0)}
+                  hint={oneMake?.makeFieldSource === "amd-draws" ? `Playoff odds · ${SIM_10K_HX_STAMP} 10k sims` : undefined}
+                />
+              )}
             </div>
           </div>
         </Panel>
@@ -293,7 +300,7 @@ function FeaturedKick({ featured, pred, landscape }: { featured: ScheduleGame; p
             {homeL && awayL ? (
               <WinSplit home={homeL} away={awayL} homePct={pred.homeWinPct} />
             ) : (
-              <WinBar homePct={pred.homeWinPct} homeName={featured.homeShort} awayName={featured.awayShort} />
+              <WinBar homePct={pred.homeWinPct} homeName={featured.homeShort} awayName={featured.awayShort} awayFirst />
             )}
           </div>
         </div>
@@ -345,8 +352,14 @@ function FeaturedKick({ featured, pred, landscape }: { featured: ScheduleGame; p
   );
 }
 
-/** CFP committee top 12 (last stamped release) next to HX rank and make-field. Committee's number, not HASHMARK's. */
+/**
+ * Before Selection Sunday: the committee top 12 (last stamped release) next to HX rank and Make 12.
+ * Once the field is set: the 12 seeds (committee bracket) with each team's final committee rank, so a
+ * conference champion seeded from outside the top 12 (or the top 25) shows up and a ranked team left out
+ * does not. The committee's numbers, not HASHMARK's; HX stays the only rating.
+ */
 function CfpBlock({ teams }: { teams: TeamSummary[] }) {
+  if (CFP_FIELD_SET) return <CfpFieldBlock teams={teams} />;
   const ranked = teams
     .filter((t) => t.cfpRank != null && t.cfpRank <= 12)
     .sort((a, b) => (a.cfpRank ?? 99) - (b.cfpRank ?? 99));
@@ -386,6 +399,62 @@ function CfpBlock({ teams }: { teams: TeamSummary[] }) {
                 <td className="py-2 text-right">{fmtPct(make12FreeFromSim(t.slug, t).makeField ?? 0, 1)}</td>
               </tr>
             ))}
+          </tbody>
+        </table>
+      </div>
+    </Panel>
+  );
+}
+
+/** Selection Sunday is done: the 12 seeds in bracket order, each with its final committee rank. */
+function CfpFieldBlock({ teams }: { teams: TeamSummary[] }) {
+  const bySlug = new Map(teams.map((t) => [t.slug, t]));
+  const out = teams
+    .filter((t) => t.cfpRank != null && t.cfpRank <= 12 && cfpFieldLabel(t.slug) === "Out")
+    .sort((a, b) => (a.cfpRank ?? 99) - (b.cfpRank ?? 99));
+  return (
+    <Panel>
+      <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+        <h2 className="font-display text-2xl tracking-wide">The 12-team field · final CFP</h2>
+        <Link to="/schedule" search={{ w: 16 }} className="text-sm text-muted hover:text-fg">
+          First-round games
+        </Link>
+      </div>
+      <p className="mb-4 text-sm text-muted">
+        {CFP_STAMP.label}: the committee&rsquo;s seeds and final top 25 (ESPN, NCAA.com cross-check). Seeds 1&ndash;4 have a
+        first-round bye; seeds 5&ndash;8 host 12&ndash;9 on campus.
+        {out.length ? " Ranked in the committee top 12 but not in the field: " + out.map((t) => "No. " + t.cfpRank + " " + t.shortName).join(", ") + "." : ""}{" "}
+        The committee&rsquo;s numbers, not HASHMARK&rsquo;s.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[340px] text-sm tabular">
+          <thead>
+            <tr className="border-b border-line text-left text-[11px] uppercase tracking-[0.14em] text-faint">
+              <th className="py-2 pr-3 font-normal">Seed</th>
+              <th className="py-2 pr-3 font-normal">Team</th>
+              <th className="py-2 pr-3 text-right font-normal">CFP</th>
+              <th className="py-2 pr-3 text-right font-normal">Record</th>
+              <th className="py-2 text-right font-normal">HX</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CFP_FIELD.map((f) => {
+              const t = bySlug.get(f.slug);
+              return (
+                <tr key={f.slug} className="border-b border-line last:border-0" data-testid="cfp-field-row">
+                  <td className="py-2 pr-3" data-testid="cfp-field-cell">
+                    #{f.seed}
+                    {f.bye ? <span className="ml-1.5 text-[11px] uppercase tracking-wide text-accent">bye</span> : null}
+                  </td>
+                  <td className="py-2 pr-3">
+                    {t ? <TeamLink slug={t.slug} name={t.shortName} color={t.colorPrimary} /> : f.school}
+                  </td>
+                  <td className="py-2 pr-3 text-right text-muted">{t?.cfpRank ?? "NR"}</td>
+                  <td className="py-2 pr-3 text-right text-muted">{t ? formatSeasonRecord(t.seasonWins, t.seasonLosses) : f.record}</td>
+                  <td className="py-2 text-right">{t ? "#" + t.hxRank : "—"}</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

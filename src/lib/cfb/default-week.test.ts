@@ -25,7 +25,7 @@ test("Week 3 ends 2026-09-20 and Week 4 runs through 2026-09-27", () => {
 });
 
 test("later weeks advance by Sunday until the season cap", () => {
-  assert.equal(SCHEDULE_MAX_WEEK, 15);
+  assert.equal(SCHEDULE_MAX_WEEK, 16);
   assert.equal(defaultWeek("2026-10-04"), 5);
   assert.equal(defaultWeek("2026-10-05"), 6);
   assert.equal(defaultWeek("2026-11-29"), 13);
@@ -35,6 +35,11 @@ test("later weeks advance by Sunday until the season cap", () => {
   assert.equal(defaultWeek("2026-12-06"), 14);
   assert.equal(defaultWeek("2026-12-07"), 15);
   assert.equal(defaultWeek("2026-12-12"), 15);
-  assert.equal(defaultWeek("2027-01-01"), 15);
+  assert.equal(defaultWeek("2026-12-13"), 15);
+  // Week 16 = bowls and the CFP first round (first bowl Tue Dec 15); stays on the cap through January.
+  assert.equal(defaultWeek("2026-12-14"), 16);
+  assert.equal(defaultWeek("2026-12-15"), 16);
+  assert.equal(defaultWeek("2027-01-01"), 16);
+  assert.equal(defaultWeek("2027-01-25"), 16);
   assert.notEqual(defaultWeek("2026-09-23"), 3);
 });

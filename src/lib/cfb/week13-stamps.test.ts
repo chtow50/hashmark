@@ -98,9 +98,9 @@ describe("Week 14 conference championships + Week 15 Army–Navy (0119)", () => 
     assert.match(b, /date '2026-12-04'/);
   });
 
-  it("schedule serves through Week 15", () => {
-    assert.equal(SCHEDULE_MAX_WEEK, 15);
-    assert.match(readFileSync(join(root, "src/lib/cfb/queries.ts"), "utf8"), /HASHMARK_MAX_WEEK = 15;/);
+  it("schedule served through Week 15; superseded by Week 16 bowls + CFP first round (0129)", () => {
+    assert.equal(SCHEDULE_MAX_WEEK, 16);
+    assert.match(readFileSync(join(root, "src/lib/cfb/queries.ts"), "utf8"), /HASHMARK_MAX_WEEK = 16;/);
   });
 });
 
@@ -120,10 +120,10 @@ describe("Week 13 AP (Nov. 22) + CFP committee (Nov. 24) stamp (0120)", () => {
     assert.doesNotMatch(body, /hx_|make_field|win_title|truncate|games/i);
   });
 
-  it("was superseded on the chrome by the Week 14 AP + Dec. 1 CFP stamp (0124)", () => {
-    assert.equal(AP_STAMP.week, 14);
-    assert.equal(AP_STAMP.asOf, "Nov. 29");
-    assert.equal(CFP_STAMP.release, "2026-12-01");
+  it("was superseded on the chrome by later stamps (now the final Week 15 AP + Dec. 6 CFP, 0128)", () => {
+    assert.equal(AP_STAMP.week, 15);
+    assert.equal(AP_STAMP.asOf, "Dec. 6");
+    assert.equal(CFP_STAMP.release, "2026-12-06");
   });
 });
 
@@ -143,10 +143,10 @@ describe("Week 14 AP (Nov. 29) + CFP committee (Dec. 1) stamp (0124)", () => {
     assert.doesNotMatch(body, /hx_|make_field|win_title|truncate|games/i);
   });
 
-  it("is the live chrome", () => {
-    assert.equal(AP_STAMP.week, 14);
-    assert.equal(AP_STAMP.asOf, "Nov. 29");
-    assert.equal(CFP_STAMP.release, "2026-12-01");
+  it("was superseded on the chrome by the final Week 15 AP + Dec. 6 CFP stamp (0128)", () => {
+    assert.equal(AP_STAMP.week, 15);
+    assert.equal(AP_STAMP.asOf, "Dec. 6");
+    assert.equal(CFP_STAMP.release, "2026-12-06");
   });
 });
 

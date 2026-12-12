@@ -12,6 +12,7 @@ import {
   type TeamUnitCard,
 } from "@/lib/cfb/coordinators";
 import { cn } from "@/lib/utils";
+import { coordBadge, coordMove } from "@/lib/cfb/coaching-moves";
 
 type Block = { cards: TeamUnitCard[]; names: Record<string, string>; built: string; asOf: string };
 
@@ -97,6 +98,16 @@ function UnitCard({ c, tn, teamSlug, asOf }: { c: TeamUnitCard; tn: (s: string) 
         {u && u.coaches.length ? whoLine(u) : <span className="text-muted">{u?.label === "hc-calls" ? LABEL_TEXT["hc-calls"] : "No coordinator listed"}</span>}
         {u?.since === 2026 ? <span className="ml-1.5 align-middle text-[10px] uppercase tracking-wide text-accent">1st year</span> : null}
       </p>
+      {u
+        ? u.coaches.map((p) => {
+            const m = coordMove(c.unit, u.team, p.name);
+            return m ? (
+              <p key={p.name} className="mt-0.5 text-xs uppercase tracking-wide text-warn" data-testid="coord-moved">
+                {p.name.split(" ").slice(-1)[0]} · {coordBadge(m)}
+              </p>
+            ) : null;
+          })
+        : null}
       {u ? (
         <p className="mt-0.5 text-xs leading-relaxed text-muted">
           {u.coaches.length === 1 ? u.coaches[0].title : u.coaches.map((p) => `${p.name}: ${p.title}`).join(" · ")}

@@ -275,28 +275,35 @@ export function WinBar({
   homePct,
   homeName,
   awayName,
+  awayFirst = false,
 }: {
   homePct: number;
   homeName: string;
   awayName: string;
+  /** Put the away team on the left, to match an "Away at/vs Home" header. Home keeps the accent color. */
+  awayFirst?: boolean;
 }) {
   const home = Math.round(homePct * 1000) / 10;
   const away = Math.round((100 - home) * 10) / 10;
+  const homeSide = { name: homeName, pct: home, bar: "bg-accent" };
+  const awaySide = { name: awayName, pct: away, bar: "bg-faint" };
+  const left = awayFirst ? awaySide : homeSide;
+  const right = awayFirst ? homeSide : awaySide;
   return (
-    <div>
+    <div data-testid="win-bar">
       <div className="mb-2 flex items-end justify-between gap-4">
         <div>
-          <div className="text-[11px] uppercase tracking-[0.14em] text-faint">{homeName}</div>
-          <div className="font-display text-3xl tabular leading-none">{fmtNum(home, 1)}%</div>
+          <div className="text-[11px] uppercase tracking-[0.14em] text-faint">{left.name}</div>
+          <div className="font-display text-3xl tabular leading-none">{fmtNum(left.pct, 1)}%</div>
         </div>
         <div className="text-right">
-          <div className="text-[11px] uppercase tracking-[0.14em] text-faint">{awayName}</div>
-          <div className="font-display text-3xl tabular leading-none">{fmtNum(away, 1)}%</div>
+          <div className="text-[11px] uppercase tracking-[0.14em] text-faint">{right.name}</div>
+          <div className="font-display text-3xl tabular leading-none">{fmtNum(right.pct, 1)}%</div>
         </div>
       </div>
       <div className="flex h-2 overflow-hidden rounded-full bg-raised">
-        <div className="h-full bg-accent" style={{ width: `${home}%` }} />
-        <div className="h-full bg-faint" style={{ width: `${away}%` }} />
+        <div className={cn("h-full", left.bar)} style={{ width: `${left.pct}%` }} />
+        <div className={cn("h-full", right.bar)} style={{ width: `${right.pct}%` }} />
       </div>
     </div>
   );
@@ -304,13 +311,13 @@ export function WinBar({
 
 /**
  * One labeled line/number cell (HASHMARK, Vegas, FINAL). A missing value renders as a quiet
- * phrase ("No line posted") instead of a bare dash that reads like a failed load.
+ * phrase ("No two-book line": HASHMARK stamps a Vegas line only when two books match) instead of a bare dash that reads like a failed load.
  */
 export function LineStat({
   label,
   value,
   sub,
-  empty = "No line posted",
+  empty = "No two-book line",
   className,
 }: {
   label: string;

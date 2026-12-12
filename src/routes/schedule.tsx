@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { formatKickCt, formatKickDayTitle, todayChicago } from "@/lib/cfb/chicago";
 import { type ConfFilter, parseConf } from "@/lib/cfb/conferences";
 import { defaultWeek } from "@/lib/cfb/default-week";
+import { POSTSEASON_WEEK, postseasonGame } from "@/lib/cfb/postseason";
 import { favoriteLine, featuredBook, selectWeekScopedFeatured, vegasParts } from "@/lib/cfb/featured";
 import { predictMatchup } from "@/lib/cfb/model";
 import { HASHMARK_MAX_WEEK, listScheduleWeek, listTeams } from "@/lib/cfb/queries";
@@ -109,8 +110,8 @@ function SchedulePage() {
   return (
     <div>
       <PageHead
-        kicker={`Week ${week} · The slate`}
-        title={`Week ${week} slate`}
+        kicker={week === POSTSEASON_WEEK ? `Week ${week} · Bowls and the CFP first round` : `Week ${week} · The slate`}
+        title={week === POSTSEASON_WEEK ? "Bowl season slate" : `Week ${week} slate`}
         lede="HASHMARK spread and win% from HX. FCS opponents are unrated — Vegas line only, no invented HASHMARK spread. FINAL is locked on the tape. Sorted by kick, America/Chicago."
       />
 
@@ -214,7 +215,7 @@ function WeekScopedFeatured({ game: g }: { game: ScheduleGame }) {
   return (
     <Panel className="mb-5">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
-        Week {g.week} featured · {g.location}
+        Week {g.week} featured · {postseasonGame(g)?.label ?? g.location}
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
         <span className="inline-flex items-center gap-2">
@@ -273,6 +274,7 @@ function ScheduleRow({ game: g }: { game: ScheduleGame }) {
     ? matchupChips(pred, { neutral: g.neutral, vegasSpread: g.vegasSpread, status: g.status })
     : [];
   const fbsSlug = g.homeSlug.startsWith("fcs-") ? g.awaySlug : g.homeSlug;
+  const post = postseasonGame(g);
 
   const inner = (
     <>
@@ -307,6 +309,7 @@ function ScheduleRow({ game: g }: { game: ScheduleGame }) {
               </span>
             </div>
             <p className="mt-1 text-sm text-muted">
+              {post ? <span className="text-fg" data-testid="bowl-name">{post.label} · </span> : null}
               {g.neutral ? "Neutral site" : null}
               {g.neutral && g.location ? " · " : null}
               {g.location}
