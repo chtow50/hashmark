@@ -20,6 +20,7 @@ const PRIMARY_NAV = [
 const MORE_NAV = [
   { to: "/conferences", label: "Conference races" },
   { to: "/matchup", label: "Matchup" },
+  { to: "/sim", label: "Simulations" },
   { to: "/coordinators", label: "Best coordinators" },
   { to: "/playbook", label: "Playbook Lab" },
   { to: "/recruiting", label: "Recruiting" },
@@ -216,6 +217,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link to="/stories" className="hover:text-fg">Story archive</Link>
             <Link to="/rankings" className="hover:text-fg">Rankings</Link>
             <Link to="/matchup" className="hover:text-fg">Matchup</Link>
+            <Link to="/sim" className="hover:text-fg">Simulations</Link>
             <Link to="/recruiting" className="hover:text-fg">Recruiting</Link>
             <Link to="/talent" className="hover:text-fg">Talent</Link>
             <Link to="/stats" className="hover:text-fg">Stats</Link>

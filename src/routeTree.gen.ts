@@ -24,6 +24,7 @@ import { Route as PlaybookRouteImport } from './routes/playbook'
 import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as RecruitingRouteImport } from './routes/recruiting'
 import { Route as ScheduleRouteImport } from './routes/schedule'
+import { Route as SimRouteImport } from './routes/sim'
 import { Route as StatesRouteImport } from './routes/states'
 import { Route as StatsRouteImport } from './routes/stats'
 import { Route as StoriesRouteImport } from './routes/stories'
@@ -114,6 +115,11 @@ const ScheduleRoute = ScheduleRouteImport.update({
   path: '/schedule',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SimRoute = SimRouteImport.update({
+  id: '/sim',
+  path: '/sim',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StatesRoute = StatesRouteImport.update({
   id: '/states',
   path: '/states',
@@ -201,6 +207,7 @@ export interface FileRoutesByFullPath {
   '/rankings': typeof RankingsRoute
   '/recruiting': typeof RecruitingRoute
   '/schedule': typeof ScheduleRoute
+  '/sim': typeof SimRoute
   '/states': typeof StatesRoute
   '/stats': typeof StatsRoute
   '/stories': typeof StoriesRoute
@@ -232,6 +239,7 @@ export interface FileRoutesByTo {
   '/rankings': typeof RankingsRoute
   '/recruiting': typeof RecruitingRoute
   '/schedule': typeof ScheduleRoute
+  '/sim': typeof SimRoute
   '/states': typeof StatesRoute
   '/stats': typeof StatsRoute
   '/stories': typeof StoriesRoute
@@ -264,6 +272,7 @@ export interface FileRoutesById {
   '/rankings': typeof RankingsRoute
   '/recruiting': typeof RecruitingRoute
   '/schedule': typeof ScheduleRoute
+  '/sim': typeof SimRoute
   '/states': typeof StatesRoute
   '/stats': typeof StatsRoute
   '/stories': typeof StoriesRoute
@@ -297,6 +306,7 @@ export interface FileRouteTypes {
     | '/rankings'
     | '/recruiting'
     | '/schedule'
+    | '/sim'
     | '/states'
     | '/stats'
     | '/stories'
@@ -328,6 +338,7 @@ export interface FileRouteTypes {
     | '/rankings'
     | '/recruiting'
     | '/schedule'
+    | '/sim'
     | '/states'
     | '/stats'
     | '/stories'
@@ -359,6 +370,7 @@ export interface FileRouteTypes {
     | '/rankings'
     | '/recruiting'
     | '/schedule'
+    | '/sim'
     | '/states'
     | '/stats'
     | '/stories'
@@ -391,6 +403,7 @@ export interface RootRouteChildren {
   RankingsRoute: typeof RankingsRoute
   RecruitingRoute: typeof RecruitingRoute
   ScheduleRoute: typeof ScheduleRoute
+  SimRoute: typeof SimRoute
   StatesRoute: typeof StatesRoute
   StatsRoute: typeof StatsRoute
   StoriesRoute: typeof StoriesRoute
@@ -511,6 +524,13 @@ declare module '@tanstack/react-router' {
       path: '/schedule'
       fullPath: '/schedule'
       preLoaderRoute: typeof ScheduleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sim': {
+      id: '/sim'
+      path: '/sim'
+      fullPath: '/sim'
+      preLoaderRoute: typeof SimRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/states': {
@@ -640,6 +660,7 @@ const rootRouteChildren: RootRouteChildren = {
   RankingsRoute: RankingsRoute,
   RecruitingRoute: RecruitingRoute,
   ScheduleRoute: ScheduleRoute,
+  SimRoute: SimRoute,
   StatesRoute: StatesRoute,
   StatsRoute: StatsRoute,
   StoriesRoute: StoriesRoute,
