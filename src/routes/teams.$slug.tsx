@@ -14,6 +14,8 @@ import { getTeam } from "@/lib/cfb/queries";
 import { getTeamAdvanced, getTeamCoordinators } from "@/lib/cfb/stats-queries";
 import { TeamCoordinatorsPanel } from "@/components/team-coordinators";
 import { getSorBoard } from "@/lib/cfb/sor-queries";
+import { getLandscape } from "@/lib/cfb/landscape-queries";
+import { TeamProfileStrip } from "@/components/team-profile-strip";
 import { getHxHistory } from "@/lib/cfb/hx-history-queries";
 import { HxSparkline } from "@/components/hx-sparkline";
 import { AdvancedStatsPanel } from "@/components/advanced-stats-panel";
@@ -25,15 +27,16 @@ import { apLabel, cn, fmtHeight, fmtNum, fmtPct } from "@/lib/utils";
 
 export const Route = createFileRoute("/teams/$slug")({
   loader: async ({ params }) => {
-    const [data, advanced, sor, hxHistory, coordinators] = await Promise.all([
+    const [data, advanced, sor, hxHistory, coordinators, landscape] = await Promise.all([
       getTeam({ data: { slug: params.slug } }),
       getTeamAdvanced({ data: { slug: params.slug } }),
       getSorBoard(),
       getHxHistory({ data: { slug: params.slug } }),
       getTeamCoordinators({ data: { slug: params.slug } }),
+      getLandscape(),
     ]);
     if (!data) throw notFound();
-    return { ...data, advanced, hxHistory, coordinators, sor: sor.rows.find((r) => r.slug === params.slug) ?? null };
+    return { ...data, advanced, hxHistory, coordinators, landscape, sor: sor.rows.find((r) => r.slug === params.slug) ?? null };
   },
   component: TeamPage,
   head: ({ loaderData, params }) =>
@@ -52,7 +55,7 @@ function fmtSigned(v: number) {
 }
 
 function TeamPage() {
-  const { team, players, games, classes, advanced, sor, hxHistory, coordinators } = Route.useLoaderData();
+  const { team, players, games, classes, advanced, sor, hxHistory, coordinators, landscape } = Route.useLoaderData();
   const share = modelShare(team);
   // Free team page: make-field only; win_title is never published on free surfaces.
   const make12 = make12FreeFromSim(team.slug, team);
@@ -160,6 +163,7 @@ function TeamPage() {
       >
         {(
           [
+            ["profile", "Profile"],
             ["upcoming", "Upcoming"],
             ...(advanced ? [["advanced", "Advanced stats"]] : []),
             ...(coordinators ? [["coordinators", "Coordinators"]] : []),
@@ -177,6 +181,10 @@ function TeamPage() {
           </a>
         ))}
       </nav>
+
+      <section id="profile" className="scroll-mt-32">
+        <TeamProfileStrip team={team} rows={landscape.rows} games={games} asOf={landscape.asOf} />
+      </section>
 
       <section id="upcoming" className="scroll-mt-32">
         <RemainingScheduleSection rows={remaining} teamShortName={team.shortName} />

@@ -7,6 +7,8 @@ import { inConf, parseConf, type ConfFilter } from "@/lib/cfb/conferences";
 import { BOARD_WEEK, AP_STAMP, CFP_STAMP } from "@/lib/cfb/featured";
 import { MODEL } from "@/lib/cfb/model";
 import { listTeams } from "@/lib/cfb/queries";
+import { getLandscape } from "@/lib/cfb/landscape-queries";
+import { FbsLandscape } from "@/components/fbs-landscape";
 import { formatSeasonRecord } from "@/lib/cfb/season-record";
 import { make12FreeFromSim } from "@/lib/cfb/season-sim";
 import { ShowMore } from "@/components/show-more";
@@ -20,7 +22,10 @@ export const Route = createFileRoute("/rankings")({
     const conf = parseConf(s.conf);
     return conf === "All" ? {} : { conf };
   },
-  loader: () => listTeams(),
+  loader: async () => {
+    const [teams, landscape] = await Promise.all([listTeams(), getLandscape()]);
+    return { teams, landscape };
+  },
   component: RankingsPage,
   head: () =>
     seo({
@@ -58,7 +63,7 @@ function make12Pct(t: TeamSummary) {
 }
 
 function RankingsPage() {
-  const teams = Route.useLoaderData();
+  const { teams, landscape } = Route.useLoaderData();
   const conf = Route.useSearch().conf ?? "All";
   const [sort, setSort] = useState<SortKey>("hxRank");
   const [dir, setDir] = useState<"asc" | "desc">("asc");
@@ -95,9 +100,14 @@ function RankingsPage() {
         to="/rankings"
         searchFor={(c) => (c === "All" ? {} : { conf: c })}
       />
-      <p className="mb-4 text-xs tabular text-faint">
-        {filtered.length} of {teams.length}
-        {conf !== "All" ? ` · ${conf}` : ""}
+      <p className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs tabular text-faint">
+        <span>
+          {filtered.length} of {teams.length}
+          {conf !== "All" ? ` · ${conf}` : ""}
+        </span>
+        <a href="#landscape" className="inline-flex min-h-9 items-center rounded-full bg-raised px-3 text-muted transition-colors hover:text-fg">
+          FBS Landscape chart ↓
+        </a>
       </p>
 
       <div className="mb-3 flex gap-2 overflow-x-auto pb-1 sm:hidden" role="group" aria-label="Sort rankings">
@@ -213,6 +223,19 @@ function RankingsPage() {
           </table>
         </div>
       </Panel>
+
+      <section id="landscape" className="mt-8 scroll-mt-24">
+        <Panel>
+          <div className="mb-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">FBS Landscape</p>
+            <h2 className="mt-1 font-display text-3xl tracking-wide">Every FBS team on one chart</h2>
+            <p className="mt-1 max-w-2xl text-sm text-muted">
+              Offense against defense on real unit stats, or HX against the schedule each team has played. Filter by league, find a team, and click any dot to open it.
+            </p>
+          </div>
+          <FbsLandscape rows={landscape.rows} asOf={landscape.asOf} />
+        </Panel>
+      </section>
     </div>
   );
 }

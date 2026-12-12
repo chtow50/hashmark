@@ -21,6 +21,9 @@ import {
 import { PinnedTeamCard } from "@/components/pinned-team-card";
 import { QbLeadersCard } from "@/components/qb-leaders-card";
 import { getQbLeaders } from "@/lib/cfb/stats-queries";
+import { getLandscape } from "@/lib/cfb/landscape-queries";
+import { MatchupStatBars, WinSplit } from "@/components/matchup-graphic";
+import type { LandscapeTeam } from "@/lib/cfb/landscape";
 import { listGames, listScheduleWeek, listTeams } from "@/lib/cfb/queries";
 import { PICKEM_WEEKS } from "@/lib/cfb/pickem";
 import { formatSeasonRecord } from "@/lib/cfb/season-record";
@@ -39,11 +42,12 @@ import { apLabel, fmtNum, fmtPct } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const [teams, games, slate, qbLeaders] = await Promise.all([
+    const [teams, games, slate, qbLeaders, landscape] = await Promise.all([
       listTeams(),
       listGames(),
       listScheduleWeek({ data: { week: FEATURED_SLATE_WEEK } }),
       getQbLeaders({ data: { limit: 5 } }),
+      getLandscape(),
     ]);
     const top = new Set(teams.slice(0, 20).map((t) => t.slug));
     const notable = games.filter((g) => top.has(g.homeSlug) && top.has(g.awaySlug));
@@ -51,7 +55,7 @@ export const Route = createFileRoute("/")({
       slate.filter((g) => !g.isFcs),
       Date.now(),
     );
-    return { teams, games: notable.length ? notable : games.slice(0, 12), featured, slate, qbLeaders };
+    return { teams, games: notable.length ? notable : games.slice(0, 12), featured, slate, qbLeaders, landscape: landscape.rows };
   },
   component: Home,
   head: () =>
@@ -64,7 +68,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { teams, games, featured, slate, qbLeaders } = Route.useLoaderData();
+  const { teams, games, featured, slate, qbLeaders, landscape } = Route.useLoaderData();
   const top = teams.slice(0, 25);
   const one = teams[0];
   const featurePred = featured
@@ -93,7 +97,7 @@ function Home() {
         lede="One rating, HX, for all 138 FBS teams. It starts from talent and last year, then gets refit every week from real results."
       />
 
-      {featured && featurePred ? <FeaturedKick featured={featured} pred={featurePred} /> : null}
+      {featured && featurePred ? <FeaturedKick featured={featured} pred={featurePred} landscape={landscape} /> : null}
 
       <PinnedTeamCard teams={teams} slate={slate} week={FEATURED_SLATE_WEEK} />
 
@@ -143,7 +147,7 @@ function Home() {
             {top.map((t) => (
               <li
                 key={t.slug}
-                className="flex items-center gap-3 border-b border-line py-2.5 last:border-0"
+                className="-mx-2 flex items-center gap-3 rounded-lg border-b border-line px-2 py-2.5 transition-colors duration-150 last:border-0 hover:bg-raised/60"
               >
                 <RankNum rank={t.hxRank} className="w-8 text-lg" />
                 <TeamLink slug={t.slug} name={t.name} color={t.colorPrimary} className="min-h-10 flex-1" />
@@ -249,7 +253,9 @@ function Home() {
   );
 }
 
-function FeaturedKick({ featured, pred }: { featured: ScheduleGame; pred: Prediction }) {
+function FeaturedKick({ featured, pred, landscape }: { featured: ScheduleGame; pred: Prediction; landscape: LandscapeTeam[] }) {
+  const homeL = landscape.find((t) => t.slug === featured.homeSlug);
+  const awayL = landscape.find((t) => t.slug === featured.awaySlug);
   const week = featuredSlateWeek(featured);
   const hxLine = favoriteLine(featured.homeShort, featured.awayShort, pred.spread);
   const hxWin = pred.spread >= 0 ? pred.homeWinPct : pred.awayWinPct;
@@ -284,7 +290,11 @@ function FeaturedKick({ featured, pred }: { featured: ScheduleGame; pred: Predic
             {featured.neutral ? " · Neutral site" : ""}
           </p>
           <div className="mt-5 max-w-xl">
-            <WinBar homePct={pred.homeWinPct} homeName={featured.homeShort} awayName={featured.awayShort} />
+            {homeL && awayL ? (
+              <WinSplit home={homeL} away={awayL} homePct={pred.homeWinPct} />
+            ) : (
+              <WinBar homePct={pred.homeWinPct} homeName={featured.homeShort} awayName={featured.awayShort} />
+            )}
           </div>
         </div>
         <div>
@@ -326,6 +336,11 @@ function FeaturedKick({ featured, pred }: { featured: ScheduleGame; pred: Predic
           </div>
         </div>
       </div>
+      {homeL && awayL ? (
+        <div className="mt-6 border-t border-line pt-5">
+          <MatchupStatBars home={homeL} away={awayL} rows={landscape} />
+        </div>
+      ) : null}
     </Panel>
   );
 }
@@ -361,7 +376,7 @@ function CfpBlock({ teams }: { teams: TeamSummary[] }) {
           </thead>
           <tbody>
             {ranked.map((t) => (
-              <tr key={t.slug} className="border-b border-line last:border-0">
+              <tr key={t.slug} className="border-b border-line transition-colors duration-150 last:border-0 even:bg-raised/25 hover:bg-raised/60">
                 <td className="py-2 pr-3 text-muted">{t.cfpRank}</td>
                 <td className="py-2 pr-3">
                   <TeamLink slug={t.slug} name={t.shortName} color={t.colorPrimary} />
