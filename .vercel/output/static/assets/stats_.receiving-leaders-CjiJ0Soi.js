@@ -1,1 +1,0 @@
-import{q as e}from"./shell-B65hr6-m.js";import{a as t}from"./index-C-3FoUVk.js";import{t as n}from"./player-leaders-board-DHYz0i_Z.js";var r=e();function i(){let{asOf:e,rows:i}=t.useLoaderData(),a=t.useSearch();return(0,r.jsx)(n,{pos:`rec`,asOf:e,base:i,search:a})}export{i as component};
