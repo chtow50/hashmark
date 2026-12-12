@@ -4,6 +4,7 @@
  * Title-game and conference-title odds only; national title odds never live here.
  */
 import races from "../../../data/conf_races_2026.json" with { type: "json" };
+import champs from "../../../data/conf_champions_2026.json" with { type: "json" };
 
 export type ConfRaceRow = {
   slug: string;
@@ -54,6 +55,38 @@ export function confRace(conf: RaceConf): ConfRaceRow[] {
 }
 
 export const confRaceFor = (slug: string): ConfRaceRow | undefined => data.teams.find((t) => t.slug === slug);
+
+/** A finished conference title game (stamped FINAL, ESPN re-check). Once it exists the race is decided. */
+export type ConfChampion = {
+  conference: RaceConf;
+  game: string;
+  date: string;
+  location: string;
+  champion: string;
+  runnerUp: string;
+  championScore: number;
+  runnerUpScore: number;
+};
+const CHAMPS = (champs as unknown as { champions: ConfChampion[] }).champions;
+
+export function confChampion(conf: RaceConf): ConfChampion | undefined {
+  return CHAMPS.find((c) => c.conference === conf);
+}
+
+/** Every league with a title game has played it. */
+export const ALL_RACES_DECIDED = RACE_CONFS.every((c) => confChampion(c));
+
+/** Decided league: champion first, then the title-game loser, then everyone else by final conference record. */
+export function decidedOrder(rows: ConfRaceRow[], champ: ConfChampion): ConfRaceRow[] {
+  const tier = (s: string) => (s === champ.champion ? 0 : s === champ.runnerUp ? 1 : 2);
+  return [...rows].sort(
+    (a, b) =>
+      tier(a.slug) - tier(b.slug) ||
+      b.conf_w_now - b.conf_l_now - (a.conf_w_now - a.conf_l_now) ||
+      b.conf_w_now - a.conf_w_now ||
+      a.slug.localeCompare(b.slug),
+  );
+}
 
 /** Shown as "<0.1%" rather than a bare 0 when a team is alive but very unlikely; exact 0 stays 0. */
 export function fmtOdds(x: number | null): string {

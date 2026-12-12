@@ -959,16 +959,26 @@ describe("prebuilt deploy artifacts", () => {
   });
   // END week14-board-test
 
-  it("includes the 2026 conference alignment (0121), Week 13 Pac-12 crossover FINALs (0122), 0123 refit, and 0124 Week 14 AP / Dec. 1 CFP in committed output", () => {
+  it("includes the 2026 conference alignment (0121), Week 13 Pac-12 crossover FINALs (0122), 0123 refit, and 0124 Week 14 AP / Dec. 1 CFP migrations in committed output", () => {
     const text = corpus();
     assert.match(text, /0121_conference_alignment_2026/);
     assert.match(text, /0122_week13_pac12_crossover_finals/);
     assert.match(text, /0123_hx_refit_2026_12_01/);
     assert.match(text, /0124_week14_ap_cfp_rankings/);
-    assert.match(text, /Week 14 AP/);
-    assert.match(text, /W14 stamp/);
-    assert.match(text, /CFP rankings · Dec\. 1/);
     assert.match(text, /Soft-cal FLAG/);
+    assert.doesNotMatch(text, /The board is posted/);
+  });
+
+  it("includes the final Week 15 AP / Dec. 6 CFP + seeds (0128) and the Week 16 bowls + CFP first round (0129) in committed output", () => {
+    const text = corpus();
+    assert.match(text, /0128_week15_final_ap_cfp_rankings/);
+    assert.match(text, /0129_postseason_bowls_cfp_first_round/);
+    assert.match(text, /Week 15 AP/);
+    assert.match(text, /W15 final/);
+    assert.match(text, /Final CFP rankings · Dec\. 6/);
+    assert.match(text, /IS4S Salute to Veterans Bowl/);
+    assert.match(text, /Soft-cal FLAG/);
+    assert.doesNotMatch(text, /W14 stamp/);
     assert.doesNotMatch(text, /The board is posted/);
   });
 

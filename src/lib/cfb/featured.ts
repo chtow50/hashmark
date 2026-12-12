@@ -7,30 +7,31 @@ import type { ScheduleGame } from "./types";
 export const BOARD_WEEK = 15;
 
 /**
- * Last stamped AP ballot on the live board: Week 14 AP (Nov. 29), ESPN rankings API with an
- * NCAA.com cross-check (25/25 ranks, records, points; no ties; through games Nov. 28).
- * Source: data/week14_ap_top25_2026.json (migration 0124).
+ * Last stamped AP ballot on the live board: the final regular-season AP poll (Week 15, Dec. 6), ESPN
+ * rankings API with an NCAA.com cross-check (25/25 ranks and points; no ties; through games Dec. 5).
+ * Source: data/week15_ap_top25_2026.json (migration 0128).
  */
 export const AP_STAMP = {
-  week: 14,
-  asOf: "Nov. 29",
-  label: "Week 14 AP",
-  columnHint: "W14 stamp",
-  vsHx: "the last stamped AP poll (Week 14, Nov. 29)",
-  lede: "AP is the last stamped poll (Week 14, Nov. 29). CFP is the committee ranking of Dec. 1.",
+  week: 15,
+  asOf: "Dec. 6",
+  label: "Week 15 AP",
+  columnHint: "W15 final",
+  vsHx: "the final regular-season AP poll (Week 15, Dec. 6)",
+  lede: "AP is the final regular-season poll (Week 15, Dec. 6). CFP is the committee's final ranking of Dec. 6 (Selection Sunday); the 12-team field is set.",
 } as const;
 
 /**
- * Last stamped CFP committee ranking (top 25), ESPN rankings API with an NCAA.com
- * (25/25 ranks and records). Source: data/cfp_rankings_2026_12_01.json (0124).
- * The committee's number, not HASHMARK's — HX stays the only rating. The 10k sim's
- * committee proxy starts from this same file (scripts/hx-sim-10k.mjs loadCfpRanking).
+ * Last stamped CFP committee ranking (top 25): the final ranking of Selection Sunday, Dec. 6, ESPN
+ * rankings API with an NCAA.com cross-check (25/25 ranks and records). The 12 seeds come from the
+ * same release (data/cfp_rankings_2026_12_06.json, migration 0128; see cfp-field.ts).
+ * The committee's number, not HASHMARK's — HX stays the only rating. The Dec. 1 file
+ * (cfp_rankings_2026_12_01.json) is what the HX 2026.8 10k sim started from.
  */
 export const CFP_STAMP = {
-  release: "2026-12-01",
-  asOf: "Dec. 1",
-  label: "CFP rankings · Dec. 1",
-  columnHint: "Committee · Dec. 1",
+  release: "2026-12-06",
+  asOf: "Dec. 6",
+  label: "Final CFP rankings · Dec. 6",
+  columnHint: "Final · Dec. 6",
 } as const;
 
 /**

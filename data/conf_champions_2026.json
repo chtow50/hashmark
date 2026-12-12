@@ -1,0 +1,128 @@
+{
+  "product": "2026 conference champions",
+  "season": 2026,
+  "source": "Stamped Week 14 FINALs (migrations 0125, 0126), ESPN scoreboard Dec. 4–5 re-check 10/10 (winner and score)",
+  "note": "Title games only. Nothing simulated: the 10k sim odds on /conferences are retired once a league's title game is FINAL.",
+  "champions": [
+    {
+      "conference": "SEC",
+      "game": "SEC Championship",
+      "date": "2026-12-05",
+      "location": "Mercedes-Benz Stadium",
+      "champion": "georgia",
+      "runnerUp": "texas",
+      "championScore": 34,
+      "runnerUpScore": 17,
+      "home": "georgia",
+      "away": "texas"
+    },
+    {
+      "conference": "Big Ten",
+      "game": "Big Ten Championship",
+      "date": "2026-12-05",
+      "location": "Lucas Oil Stadium",
+      "champion": "indiana",
+      "runnerUp": "ucla",
+      "championScore": 31,
+      "runnerUpScore": 21,
+      "home": "ucla",
+      "away": "indiana"
+    },
+    {
+      "conference": "ACC",
+      "game": "ACC Championship",
+      "date": "2026-12-05",
+      "location": "Bank of America Stadium",
+      "champion": "wake-forest",
+      "runnerUp": "miami",
+      "championScore": 34,
+      "runnerUpScore": 31,
+      "home": "miami",
+      "away": "wake-forest"
+    },
+    {
+      "conference": "Big 12",
+      "game": "Big 12 Championship",
+      "date": "2026-12-04",
+      "location": "AT&T Stadium",
+      "champion": "utah",
+      "runnerUp": "texas-tech",
+      "championScore": 34,
+      "runnerUpScore": 33,
+      "home": "utah",
+      "away": "texas-tech"
+    },
+    {
+      "conference": "American",
+      "game": "American Championship",
+      "date": "2026-12-05",
+      "location": "Alamodome",
+      "champion": "utsa",
+      "runnerUp": "north-texas",
+      "championScore": 39,
+      "runnerUpScore": 38,
+      "home": "utsa",
+      "away": "north-texas"
+    },
+    {
+      "conference": "Sun Belt",
+      "game": "Sun Belt Championship",
+      "date": "2026-12-04",
+      "location": "Allen E. Paulson Stadium",
+      "champion": "georgia-southern",
+      "runnerUp": "louisiana-tech",
+      "championScore": 41,
+      "runnerUpScore": 17,
+      "home": "georgia-southern",
+      "away": "louisiana-tech"
+    },
+    {
+      "conference": "MAC",
+      "game": "MAC Championship",
+      "date": "2026-12-05",
+      "location": "Ford Field",
+      "champion": "toledo",
+      "runnerUp": "buffalo",
+      "championScore": 17,
+      "runnerUpScore": 16,
+      "home": "buffalo",
+      "away": "toledo"
+    },
+    {
+      "conference": "CUSA",
+      "game": "Conference USA Championship",
+      "date": "2026-12-04",
+      "location": "Williams Stadium",
+      "champion": "jacksonville-state",
+      "runnerUp": "liberty",
+      "championScore": 20,
+      "runnerUpScore": 17,
+      "home": "liberty",
+      "away": "jacksonville-state"
+    },
+    {
+      "conference": "Mountain West",
+      "game": "Mountain West Championship",
+      "date": "2026-12-04",
+      "location": "University Stadium",
+      "champion": "new-mexico",
+      "runnerUp": "north-dakota-state",
+      "championScore": 30,
+      "runnerUpScore": 27,
+      "home": "new-mexico",
+      "away": "north-dakota-state"
+    },
+    {
+      "conference": "Pac-12",
+      "game": "Pac-12 Championship",
+      "date": "2026-12-04",
+      "location": "Albertsons Stadium",
+      "champion": "boise-state",
+      "runnerUp": "san-diego-state",
+      "championScore": 28,
+      "runnerUpScore": 17,
+      "home": "boise-state",
+      "away": "san-diego-state"
+    }
+  ]
+}

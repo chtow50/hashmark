@@ -23,6 +23,7 @@ import { formatSeasonRecord } from "@/lib/cfb/season-record";
 import { COMPOSITE_SOURCE, ratedStarCount, visibleClassAvg } from "@/lib/cfb/recruiting";
 import { modelShare, MODEL } from "@/lib/cfb/model";
 import { buildRemainingSchedule, buildSeasonSchedule, make12FreeFromSim } from "@/lib/cfb/season-sim";
+import { CFP_FIELD_SET, cfpFieldLabel } from "@/lib/cfb/cfp-field";
 import { apLabel, cn, fmtHeight, fmtNum, fmtPct } from "@/lib/utils";
 
 export const Route = createFileRoute("/teams/$slug")({
@@ -81,7 +82,9 @@ function TeamPage() {
                   { label: "HX rank", value: `No. ${team.hxRank}` },
                   { label: "HX", value: fmtSigned(team.hxRating) },
                   { label: "Proj W", value: fmtNum(team.projectedWins, 1) },
-                  { label: "Make 12", value: make12.makeField == null ? "—" : fmtPct(make12.makeField, 1) },
+                  CFP_FIELD_SET
+                    ? { label: "CFP field", value: cfpFieldLabel(team.slug) ?? "—" }
+                    : { label: "Make 12", value: make12.makeField == null ? "—" : fmtPct(make12.makeField, 1) },
                 ],
                 line:
                   hxHistory && hxHistory.points.length > 1
@@ -93,7 +96,9 @@ function TeamPage() {
                       }
                     : undefined,
                 accent: team.colorPrimary,
-                footer: "Make 12 = odds of making the playoff field (10k HX sims), not title odds.",
+                footer: CFP_FIELD_SET
+                  ? "CFP field = the committee's 12 seeds (Selection Sunday, Dec. 6). HX is the only rating."
+                  : "Make 12 = odds of making the playoff field (10k HX sims), not title odds.",
                 filename: `hashmark-${team.slug}.png`,
               })}
             />
@@ -114,11 +119,15 @@ function TeamPage() {
             <Stat label="HX" value={fmtNum(team.hxRating, 2)} />
             <Stat label="AP" value={apLabel(team.apRank)} hint={apHint(team.hxRank, team.apRank)} />
             <Stat label="Proj W" value={fmtNum(team.projectedWins, 1)} hint="10k-draw mean" />
-            <Stat
-              label="Make 12"
-              value={make12.makeField == null ? "—" : fmtPct(make12.makeField, 1)}
-              hint="Make the field, not title odds"
-            />
+            {CFP_FIELD_SET ? (
+              <Stat label="CFP field" value={cfpFieldLabel(team.slug) ?? "—"} hint="Committee seeds · Dec. 6" />
+            ) : (
+              <Stat
+                label="Make 12"
+                value={make12.makeField == null ? "—" : fmtPct(make12.makeField, 1)}
+                hint="Make the field, not title odds"
+              />
+            )}
           </div>
         </div>
         {hxHistory ? (

@@ -1,0 +1,222 @@
+{
+  "product": "AP Top 25 stamp pack",
+  "poll": "AP",
+  "season": 2026,
+  "poll_week": 15,
+  "as_of": "2026-12-06",
+  "as_of_label": "Final regular-season AP · Dec. 6",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings (AP Top 25 Week 15, 2026-12-06)",
+  "source_secondary": "NCAA.com /rankings/football/fbs/associated-press cross-check (25/25 ranks and points; through games Dec. 5)",
+  "ties": [],
+  "scope": "AP ranks + chrome only",
+  "previous_rank_note": "previous_rank is the Week 14 AP rank from data/week14_ap_top25_2026.json; null = unranked",
+  "dropped": [
+    {
+      "school": "Liberty",
+      "slug": "liberty",
+      "previous_rank": 22
+    }
+  ],
+  "teams": [
+    {
+      "rank": 1,
+      "school": "Georgia",
+      "slug": "georgia",
+      "record": "12-1",
+      "points": 1641.0,
+      "previous_rank": 1
+    },
+    {
+      "rank": 2,
+      "school": "Utah",
+      "slug": "utah",
+      "record": "13-0",
+      "points": 1591.0,
+      "previous_rank": 2
+    },
+    {
+      "rank": 3,
+      "school": "Notre Dame",
+      "slug": "notre-dame",
+      "record": "11-1",
+      "points": 1505.0,
+      "previous_rank": 3
+    },
+    {
+      "rank": 4,
+      "school": "Wake Forest",
+      "slug": "wake-forest",
+      "record": "12-1",
+      "points": 1465.0,
+      "previous_rank": 7
+    },
+    {
+      "rank": 5,
+      "school": "Texas",
+      "slug": "texas",
+      "record": "10-3",
+      "points": 1314.0,
+      "previous_rank": 5
+    },
+    {
+      "rank": 6,
+      "school": "Miami",
+      "slug": "miami",
+      "record": "11-2",
+      "points": 1291.0,
+      "previous_rank": 4
+    },
+    {
+      "rank": 7,
+      "school": "Tennessee",
+      "slug": "tennessee",
+      "record": "10-2",
+      "points": 1268.0,
+      "previous_rank": 6
+    },
+    {
+      "rank": 8,
+      "school": "Indiana",
+      "slug": "indiana",
+      "record": "11-2",
+      "points": 1205.0,
+      "previous_rank": 10
+    },
+    {
+      "rank": 9,
+      "school": "Texas Tech",
+      "slug": "texas-tech",
+      "record": "11-2",
+      "points": 1135.0,
+      "previous_rank": 8
+    },
+    {
+      "rank": 10,
+      "school": "BYU",
+      "slug": "byu",
+      "record": "10-2",
+      "points": 1088.0,
+      "previous_rank": 9
+    },
+    {
+      "rank": 11,
+      "school": "Iowa",
+      "slug": "iowa",
+      "record": "10-2",
+      "points": 1007.0,
+      "previous_rank": 11
+    },
+    {
+      "rank": 12,
+      "school": "USC",
+      "slug": "usc",
+      "record": "9-3",
+      "points": 895.0,
+      "previous_rank": 12
+    },
+    {
+      "rank": 13,
+      "school": "Alabama",
+      "slug": "alabama",
+      "record": "9-3",
+      "points": 854.0,
+      "previous_rank": 13
+    },
+    {
+      "rank": 14,
+      "school": "Arizona",
+      "slug": "arizona",
+      "record": "9-3",
+      "points": 756.0,
+      "previous_rank": 14
+    },
+    {
+      "rank": 15,
+      "school": "UCLA",
+      "slug": "ucla",
+      "record": "10-3",
+      "points": 659.0,
+      "previous_rank": 15
+    },
+    {
+      "rank": 16,
+      "school": "Houston",
+      "slug": "houston",
+      "record": "9-3",
+      "points": 612.0,
+      "previous_rank": 16
+    },
+    {
+      "rank": 17,
+      "school": "Oklahoma",
+      "slug": "oklahoma",
+      "record": "8-4",
+      "points": 572.0,
+      "previous_rank": 17
+    },
+    {
+      "rank": 18,
+      "school": "Florida",
+      "slug": "florida",
+      "record": "8-4",
+      "points": 452.0,
+      "previous_rank": 18
+    },
+    {
+      "rank": 19,
+      "school": "Washington",
+      "slug": "washington",
+      "record": "8-4",
+      "points": 376.0,
+      "previous_rank": 19
+    },
+    {
+      "rank": 20,
+      "school": "Oregon",
+      "slug": "oregon",
+      "record": "8-4",
+      "points": 309.0,
+      "previous_rank": 21
+    },
+    {
+      "rank": 21,
+      "school": "Boise State",
+      "slug": "boise-state",
+      "record": "11-2",
+      "points": 291.0,
+      "previous_rank": 23
+    },
+    {
+      "rank": 22,
+      "school": "Ohio State",
+      "slug": "ohio-state",
+      "record": "8-4",
+      "points": 277.0,
+      "previous_rank": 20
+    },
+    {
+      "rank": 23,
+      "school": "Auburn",
+      "slug": "auburn",
+      "record": "8-4",
+      "points": 253.0,
+      "previous_rank": 25
+    },
+    {
+      "rank": 24,
+      "school": "Ole Miss",
+      "slug": "ole-miss",
+      "record": "8-4",
+      "points": 239.0,
+      "previous_rank": 24
+    },
+    {
+      "rank": 25,
+      "school": "New Mexico",
+      "slug": "new-mexico",
+      "record": "11-2",
+      "points": 137.0,
+      "previous_rank": null
+    }
+  ]
+}

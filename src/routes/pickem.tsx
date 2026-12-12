@@ -24,7 +24,11 @@ import { listScheduleWeek } from "@/lib/cfb/queries";
 import { seo } from "@/lib/seo";
 import { cn, fmtPct } from "@/lib/utils";
 
-const WEEK_TITLES: Record<number, string> = { 14: "Week 14 · Championship weekend", 15: "Week 15 · Army–Navy" };
+const WEEK_TITLES: Record<number, string> = {
+  14: "Week 14 · Championship weekend",
+  15: "Week 15 · Army–Navy",
+  16: "Week 16 · Bowls and CFP first round",
+};
 
 export const Route = createFileRoute("/pickem")({
   loader: async () => {
@@ -38,7 +42,7 @@ export const Route = createFileRoute("/pickem")({
       title: "Beat the Model · College football pick'em vs HX · HASHMARK",
       image: "/og/pickem.jpg",
       description:
-        "Pick every championship game and Army–Navy, then see which side HX took and how you grade against it on the tape. Picks stay on your device.",
+        "Pick Army–Navy, every bowl and the CFP first round, then see which side HX took and how you grade against it on the tape. Picks stay on your device.",
     }),
 });
 
@@ -110,7 +114,7 @@ function PickemPage() {
       <PageHead
         kicker="Beat the Model"
         title="Pick'em vs HX"
-        lede="Pick the winner of every championship game and Army–Navy. Lock a pick and HX's side opens up. Final scores grade you against HX on the same games. Picks change until kickoff and stay on this device."
+        lede="Pick Army–Navy, every bowl and the CFP first round. Lock a pick and HX's side opens up. Final scores grade you against HX on the same games. Picks change until kickoff and stay on this device."
       />
 
       <Panel className="mb-6">
@@ -160,7 +164,7 @@ function PickemPage() {
                 return {
                   kicker: "Beat the Model",
                   title: "My picks vs HX",
-                  subtitle: g.graded > 0 ? `Graded on ${g.graded} FINAL game${g.graded === 1 ? "" : "s"}` : "Championship weekend and Army–Navy",
+                  subtitle: g.graded > 0 ? `Graded on ${g.graded} FINAL game${g.graded === 1 ? "" : "s"}` : "Army–Navy, bowls and the CFP first round",
                   stats,
                   footer: "Pick'em · HX is the only rating · hashmarkcfb.com/pickem",
                   filename: "hashmark-pickem",

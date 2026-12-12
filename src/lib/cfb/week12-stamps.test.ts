@@ -373,9 +373,9 @@ describe("Week 12 AP (Nov. 16) + CFP committee (Nov. 17) stamp (0112)", () => {
   });
 
   it("was superseded on the chrome by the Week 13 AP + Nov. 24 CFP stamp (0120)", () => {
-    assert.equal(AP_STAMP.week, 14);
-    assert.equal(AP_STAMP.asOf, "Nov. 29");
-    assert.equal(CFP_STAMP.release, "2026-12-01");
+    assert.equal(AP_STAMP.week, 15);
+    assert.equal(AP_STAMP.asOf, "Dec. 6");
+    assert.equal(CFP_STAMP.release, "2026-12-06");
   });
 });
 

@@ -126,10 +126,10 @@ describe("Week 8 AP Top 25 stamp (0073, Oct. 18)", () => {
   });
 
   it("was superseded on the chrome by the Week 12 stamp (0112)", () => {
-    assert.equal(AP_STAMP.week, 14);
-    assert.equal(AP_STAMP.asOf, "Nov. 29");
-    assert.equal(AP_STAMP.label, "Week 14 AP");
-    assert.equal(AP_STAMP.columnHint, "W14 stamp");
+    assert.equal(AP_STAMP.week, 15);
+    assert.equal(AP_STAMP.asOf, "Dec. 6");
+    assert.equal(AP_STAMP.label, "Week 15 AP");
+    assert.equal(AP_STAMP.columnHint, "W15 final");
   });
 });
 

@@ -3451,7 +3451,15 @@
 }
 ],
 "staffUrl": "https://12thman.com/sports/football/roster",
-"since": 2024
+"since": 2024,
+"incoming": [
+{
+"name": "Mike Norvell",
+"title": "Offensive Coordinator",
+"announced": "Nov. 30, 2026",
+"sourceUrl": "https://12thman.com/news/2026/11/30/mike-norvell-joins-texas-aandm-as-offensive-coordinator"
+}
+]
 },
 {
 "team": "texas-am",

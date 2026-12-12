@@ -13,8 +13,11 @@ export type Side = "home" | "away";
 export type PickMap = Record<string, { side: Side; at: string }>;
 
 export const PICKEM_STORAGE_KEY = "hashmark:pickem:v1";
-/** Weeks the pick'em covers while the bowl and CFP slate is not on the tape. */
-export const PICKEM_WEEKS = [14, 15] as const;
+/**
+ * Weeks the pick'em covers, open weeks first: Week 15 (Army–Navy), Week 16 (bowls and the CFP first
+ * round), then finished Week 14 last so picks already graded on this device still count.
+ */
+export const PICKEM_WEEKS = [15, 16, 14] as const;
 
 export type PickemGame = {
   key: string;

@@ -463,7 +463,7 @@ describe("Week 6 Oct 5 Vegas CLEAR refresh", () => {
       const block = clearBlock(id);
       const [ymd, hm] = kick.split(" ");
       assert.match(block, new RegExp(`timestamptz '${ymd} ${hm}:00-05'`));
-      assert.match(block, new RegExp(`tv = '${tv.replace("+", "\\+")}'`));
+      assert.match(block, new RegExp(`tv = '${(tv ?? "").replace("+", "\\+")}'`));
       assert.match(block, new RegExp(spread));
       assert.match(block, new RegExp(`vegas_total = ${ou}`));
     }
