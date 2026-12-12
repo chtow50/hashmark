@@ -23,7 +23,9 @@ var headers = ((m) => function headersRouteRule(event) {
 *   - `/`        featured "next kick" card (Date.now in the loader)
 *   - `/matchup` with no home/away pair (opens on that same featured kick)
 *   - `/schedule` default week + week links (Chicago civil date)
-* Those get short or midnight-bounded lifetimes. If you add another
+* Those get short or midnight-bounded lifetimes. Static-content pages such as
+* /playbook (play data ships in the bundle; ?play/?read only pick a view) sit in
+* the long tier. If you add another
 * clock-dependent server render, give it a tier here.
 */
 /** Long tier: data-only pages and GET server functions. */
@@ -613,11 +615,11 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		return r;
 	};
 })();
-var _lazy_cwpR8w = defineLazyEventHandler(() => import("./_chunks/ssr-renderer.mjs"));
+var _lazy_0WLYDm = defineLazyEventHandler(() => import("./_chunks/ssr-renderer.mjs"));
 var findRoute = /* @__PURE__ */ (() => {
 	const data = {
 		route: "/**",
-		handler: _lazy_cwpR8w
+		handler: _lazy_0WLYDm
 	};
 	return ((_m, p) => {
 		return {
