@@ -27,6 +27,8 @@ import {
   type StatTab,
 } from "@/lib/cfb/stats";
 import { getQbDesk, getStatsTab } from "@/lib/cfb/stats-queries";
+import { getLandscape } from "@/lib/cfb/landscape-queries";
+import { FbsLandscape } from "@/components/fbs-landscape";
 import { seo } from "@/lib/seo";
 import { downloadCsv } from "@/lib/download";
 import { cn } from "@/lib/utils";
@@ -68,11 +70,12 @@ export const Route = createFileRoute("/stats")({
   },
   loaderDeps: ({ search }) => ({ tab: search.tab ?? "teams", qb: search.qb }),
   loader: async ({ deps }) => {
-    const [stats, desk] = await Promise.all([
+    const [stats, desk, landscape] = await Promise.all([
       getStatsTab({ data: { tab: deps.tab } }),
       deps.tab === "qb" ? getQbDesk({ data: { qb: deps.qb } }) : Promise.resolve(null),
+      deps.tab === "teams" ? getLandscape() : Promise.resolve(null),
     ]);
-    return { ...stats, desk };
+    return { ...stats, desk, landscape };
   },
   component: StatsPage,
   head: () =>
@@ -101,7 +104,7 @@ function defaultPicks(tab: StatTab, rows: StatRow[]): string[] {
 }
 
 function StatsPage() {
-  const { meta, rows, desk } = Route.useLoaderData();
+  const { meta, rows, desk, landscape } = Route.useLoaderData();
   const [deskPending, setDeskPending] = useState(false);
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/stats" });
@@ -484,6 +487,21 @@ function StatsPage() {
           <StatsLeaders tab={tab} rows={pool} metric={sortMetric} />
         </div>
       </div>
+
+      {tab === "teams" && landscape ? (
+        <Panel className="mt-6">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">FBS Landscape</p>
+              <h2 className="mt-1 font-display text-2xl tracking-wide">Offense vs defense, all 138 teams</h2>
+            </div>
+            <Link to="/rankings" hash="landscape" className="text-sm text-muted hover:text-fg">
+              Also on the HX board →
+            </Link>
+          </div>
+          <FbsLandscape rows={landscape.rows} asOf={landscape.asOf} />
+        </Panel>
+      ) : null}
 
       <Panel className="mt-6">
         <details>
