@@ -21,6 +21,7 @@ const MORE_NAV = [
   { to: "/conferences", label: "Conference races" },
   { to: "/matchup", label: "Matchup" },
   { to: "/coordinators", label: "Best coordinators" },
+  { to: "/playbook", label: "Playbook Lab" },
   { to: "/recruiting", label: "Recruiting" },
   { to: "/talent", label: "Talent" },
   { to: "/accuracy", label: "Accuracy" },
@@ -224,6 +225,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link to="/stats/five-factors" className="hover:text-fg">Five Factors</Link>
             <Link to="/coordinators" className="hover:text-fg">Best coordinators</Link>
             <Link to="/coaches" className="hover:text-fg">Head coach before and after</Link>
+            <Link to="/playbook" className="hover:text-fg">Playbook Lab</Link>
             <Link to="/conferences" className="hover:text-fg">Conference races</Link>
             <Link to="/strength" className="hover:text-fg">Strength of record</Link>
             <Link to="/accuracy" className="hover:text-fg">Accuracy</Link>

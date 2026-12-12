@@ -134,3 +134,17 @@
 @utility enter {
   animation: hx-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* Playbook Lab: pulse ring on the QB's read key (SVG circle). */
+@keyframes pb-pulse {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+.pb-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pb-pulse 1.2s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-pulse { animation: none; opacity: 0; }
+}
