@@ -184,3 +184,18 @@ describe("Week 14 Saturday FINALs (0126)", () => {
     assert.doesNotMatch(header, /\b401\d{6,}\b/);
   });
 });
+
+describe("Week 15 Army–Navy FINAL (0130)", () => {
+  const sql30 = readFileSync(join(root, "migrations/0130_week15_army_navy_final.sql"), "utf8");
+
+  it("stamps scores+status only, with the exact home/away orientation", () => {
+    assert.equal((sql30.match(/update games/g) ?? []).length, 1);
+    assert.equal((sql30.match(/g\.week = 15/g) ?? []).length, 1);
+    assert.ok(sql30.includes("home_score = 27,\n    away_score = 24\n"));
+    assert.ok(sql30.includes("and h.slug = 'army' and a.slug = 'navy';"));
+    assert.doesNotMatch(sql30, /kickoff_at|vegas_spread|vegas_total|\btv\s*=|hx_rating|win_title|make_field/);
+    const header = sql30.split(/update games/i)[0] ?? "";
+    assert.doesNotMatch(header, /\b401\d{6,}\b/);
+  });
+});
+

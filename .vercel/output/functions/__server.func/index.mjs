@@ -615,11 +615,11 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		return r;
 	};
 })();
-var _lazy_2iE6iC = defineLazyEventHandler(() => import("./_chunks/ssr-renderer.mjs"));
+var _lazy_cwpR8w = defineLazyEventHandler(() => import("./_chunks/ssr-renderer.mjs"));
 var findRoute = /* @__PURE__ */ (() => {
 	const data = {
 		route: "/**",
-		handler: _lazy_2iE6iC
+		handler: _lazy_cwpR8w
 	};
 	return ((_m, p) => {
 		return {
