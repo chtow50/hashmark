@@ -4,7 +4,7 @@ import type { ScheduleGame } from "./types";
  * Board chrome week (Rankings / home PageHead). Ranking *rows* stay
  * `season = 2026 AND week = 0` — that is what queries read.
  */
-export const BOARD_WEEK = 15;
+export const BOARD_WEEK = 16;
 
 /**
  * Last stamped AP ballot on the live board: the final regular-season AP poll (Week 15, Dec. 6), ESPN
@@ -35,14 +35,14 @@ export const CFP_STAMP = {
 } as const;
 
 /**
- * Featured kick reads the HASHMARK Week 15 slate (`/schedule?w=15`).
- * Board chrome is Week 15. Live ratings are HX 2026.8 (weekly refit). The Week 14 tape
+ * Featured kick reads the HASHMARK Week 16 slate (`/schedule?w=16`: bowls and the CFP first round).
+ * Board chrome is Week 16. Live ratings are HX 2026.8 (weekly refit). The Week 15 tape
  * grades the pregame HX 2026.8 locks. Make the 12 is the HX 2026.8
  * 10k table (make-field only on free chrome). Home desk aligns to the
- * Week 15 pin (Navy @ Army), matching `/schedule?w=15` featured —
- * not the earliest kick. FCS rows are never featured. Never invent Vegas.
+ * next-kick rule (no Week 16 pin: the earliest upcoming bowl or CFP kick), matching `/schedule?w=16` featured.
+ * Not a finished game. FCS rows are never featured. Never invent Vegas.
  */
-export const FEATURED_SLATE_WEEK = 15;
+export const FEATURED_SLATE_WEEK = 16;
 
 /** Thursday night flag: Colorado at Georgia Tech, Bobby Dodd. */
 export const WEEK1_FLAG = {
@@ -213,7 +213,7 @@ export const WEEK14_FEATURED = {
 /**
  * Saturday CBS: Navy at Army, Army–Navy at MetLife Stadium (neutral). The only Week 15 FBS–FBS card.
  * Sat 2026-12-12 14:00 CT (3 p.m. ET) · CBS (ESPN scoreboard; migration 0119). Army is the listed home team.
- * Vegas blank (no two-book exact match). Home desk FEATURED_SLATE_WEEK is 15.
+ * Vegas blank (no two-book exact match). FINAL Army 27, Navy 24 (0130). Historical pin; home desk FEATURED_SLATE_WEEK is 16.
  */
 export const WEEK15_FEATURED = {
   homeSlug: "army",
@@ -279,10 +279,9 @@ export function selectFeaturedKick<
 }
 
 /**
- * Board featured for the live featured slate (Week 15).
- * Prefers the Week 15 pin (Navy @ Army) via
- * `selectWeekScopedFeatured(FEATURED_SLATE_WEEK, …)`. Falls back to the
- * earliest upcoming kick only when the pin is missing or FINAL.
+ * Board featured for the live featured slate (Week 16: bowls and the CFP first round).
+ * There is no Week 16 pin, so `selectWeekScopedFeatured(FEATURED_SLATE_WEEK, …)` is null and the
+ * card is the earliest upcoming kick (the next kick).
  * Week 2–5 Research pins stay historical helpers. Never a FINAL. Never
  * FCS. Never invent a book or matchup. Blank Vegas stays blank.
  */
@@ -367,8 +366,8 @@ export function isLsuAtTennessee(
  * cards kick earlier. Week 7 pins Alabama @ Tennessee. Week 8 pins Ole Miss @ Texas.
  * Week 9 pins Ohio State @ USC. Week 10 pins Oregon @ Ohio State.
  * Week 11 pins Michigan @ Oregon. Week 12 pins LSU @ Tennessee. Week 13 pins Auburn @ Alabama. Week 14 pins Texas @ Georgia (SEC Championship). Week 15 pins Navy @ Army.
- * The homepage desk uses FEATURED_SLATE_WEEK (15) and the same Week 15 pin via
- * `selectBoardFeaturedKick`. Never invents a matchup.
+ * Week 16 (bowls and CFP) has no pin: the homepage desk uses FEATURED_SLATE_WEEK (16) and the next-kick
+ * fallback in `selectBoardFeaturedKick`. Never invents a matchup.
  */
 export function selectWeekScopedFeatured<
   T extends Pick<ScheduleGame, "status" | "homeSlug" | "awaySlug"> & { isFcs?: boolean },

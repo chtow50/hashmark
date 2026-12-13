@@ -1,0 +1,21 @@
+{
+ "meta": {
+  "as_of": "2026-12-13 CT",
+  "week": 15,
+  "season": 2026,
+  "universe": "FBS–FBS with at least one team in the HX Top 25 entering the week (HX 2026.8 hx_rank <= 25)",
+  "n_games": 0,
+  "closer_n": 0,
+  "hx_closer": "0/0",
+  "hx_closer_pct": null,
+  "su": "0/0",
+  "su_pct": null,
+  "vegas_closer_n": 0,
+  "closer_ties": 0,
+  "full_slate_closer": "0/0 (0%) on Vegas-lined cards",
+  "source_tape": "data/week15_tape_2026.json",
+  "rank_source": "HX 2026.8 board ranks entering Week 15 (not retuned)",
+  "peer_note": "No Week 15 game involves an HX Top 25 team (Army 93, Navy 101), so the Top 25 cut is empty. Public headline is the full slate."
+ },
+ "games": []
+}

@@ -197,12 +197,12 @@ const beforeThursday = Date.parse("2026-09-01T22:00:00.000Z");
 const afterGtKick = Date.parse("2026-09-04T00:01:00.000Z");
 const fridayAfternoon = Date.parse("2026-09-04T18:00:00.000Z");
 
-test("board chrome is Week 15; featured slate is the Week 15 pin", () => {
-  assert.equal(BOARD_WEEK, 15);
-  assert.equal(FEATURED_SLATE_WEEK, 15);
+test("board chrome is Week 16 (bowls and CFP); featured slate is the Week 16 next kick", () => {
+  assert.equal(BOARD_WEEK, 16);
+  assert.equal(FEATURED_SLATE_WEEK, 16);
   assert.equal(MODEL.version, "2026.8");
-  assert.equal(MODEL.week, 15);
-  assert.equal(MODEL.weekLabel, "Week 15 board");
+  assert.equal(MODEL.week, 16);
+  assert.equal(MODEL.weekLabel, "Week 16 board");
 });
 
 test("AP chrome is the final regular-season Week 15 poll (Dec. 6); CFP is the final Dec. 6 committee ranking", () => {
@@ -210,7 +210,7 @@ test("AP chrome is the final regular-season Week 15 poll (Dec. 6); CFP is the fi
   assert.equal(AP_STAMP.asOf, "Dec. 6");
   assert.equal(AP_STAMP.label, "Week 15 AP");
   assert.equal(AP_STAMP.columnHint, "W15 final");
-  assert.equal(BOARD_WEEK, 15);
+  assert.equal(BOARD_WEEK, 16);
   assert.match(AP_STAMP.vsHx, /Week 15, Dec\. 6/);
   assert.doesNotMatch(AP_STAMP.lede, /HX is Week/);
   assert.match(AP_STAMP.lede, /final regular-season poll \(Week 15, Dec\. 6\)/);
@@ -615,8 +615,8 @@ test("FCS Vegas-only rows are never featured (no invented HX)", () => {
 });
 
 test("Week 5 schedule pin is Pittsburgh @ Virginia Tech; home slate week is 6", () => {
-  assert.equal(BOARD_WEEK, 15);
-  assert.equal(FEATURED_SLATE_WEEK, 15);
+  assert.equal(BOARD_WEEK, 16);
+  assert.equal(FEATURED_SLATE_WEEK, 16);
   assert.equal(WEEK5_FEATURED.homeSlug, "virginia-tech");
   assert.equal(WEEK5_FEATURED.awaySlug, "pittsburgh");
   const wku = game({
@@ -657,8 +657,8 @@ test("Week 5 schedule pin is Pittsburgh @ Virginia Tech; home slate week is 6", 
 });
 
 test("Week 6 schedule pin is Iowa State @ BYU; featured slate week is 6", () => {
-  assert.equal(BOARD_WEEK, 15);
-  assert.equal(FEATURED_SLATE_WEEK, 15);
+  assert.equal(BOARD_WEEK, 16);
+  assert.equal(FEATURED_SLATE_WEEK, 16);
   assert.equal(WEEK6_FEATURED.homeSlug, "byu");
   assert.equal(WEEK6_FEATURED.awaySlug, "iowa-state");
   const usm = game({
@@ -1048,7 +1048,7 @@ test("Week 14 pin is Texas @ Georgia (SEC Championship) over the earliest title 
   assert.equal(selectWeekScopedFeatured(14, [lib, ugaFinal]), null);
 });
 
-test("home board featured for Week 15 is Navy @ Army (Army–Navy, CBS)", () => {
+test("Week 15 pin is Navy @ Army (Army–Navy, CBS), historical once FINAL; home desk is Week 16", () => {
   const army = game({
     id: 1501,
     week: 15,
@@ -1065,11 +1065,48 @@ test("home board featured for Week 15 is Navy @ Army (Army–Navy, CBS)", () => 
     location: "MetLife Stadium",
   });
   const now = Date.parse("2026-12-06T16:00:00.000Z");
-  const board = selectBoardFeaturedKick([army], now);
-  assert.equal(board?.homeSlug, "army");
-  assert.equal(board?.awaySlug, "navy");
-  assert.equal(board?.tv, "CBS");
-  assert.equal(board?.vegasSpread, null);
-  assert.equal(selectWeekScopedFeatured(15, [army])?.homeSlug, "army");
+  const pin = selectWeekScopedFeatured(15, [army]);
+  assert.equal(pin?.homeSlug, "army");
+  assert.equal(pin?.awaySlug, "navy");
+  assert.equal(pin?.tv, "CBS");
+  assert.equal(pin?.vegasSpread, null);
   assert.equal(selectWeekScopedFeatured(15, [{ ...army, status: "final" as const }]), null);
+  assert.ok(now > 0);
+});
+
+test("home board featured for Week 16 is the next bowl or CFP kick (no pin), never a FINAL", () => {
+  const tulsa = game({
+    id: 1601,
+    week: 16,
+    homeSlug: "tulsa",
+    awaySlug: "kennesaw-state",
+    kickoffDate: "2026-12-15",
+    kickoffAt: "2026-12-15T22:30:00.000Z",
+    tv: "ESPN",
+    neutral: true,
+  });
+  const unt = game({
+    id: 1602,
+    week: 16,
+    homeSlug: "north-texas",
+    awaySlug: "buffalo",
+    kickoffDate: "2026-12-15",
+    kickoffAt: "2026-12-16T02:00:00.000Z",
+    tv: "ESPN",
+    neutral: true,
+  });
+  const byu = game({
+    id: 1603,
+    week: 16,
+    homeSlug: "byu",
+    awaySlug: "indiana",
+    kickoffDate: "2026-12-18",
+    kickoffAt: "2026-12-19T01:00:00.000Z",
+    tv: "ESPN",
+  });
+  const now = Date.parse("2026-12-13T16:00:00.000Z");
+  assert.equal(selectWeekScopedFeatured(16, [byu, unt, tulsa]), null);
+  assert.equal(selectBoardFeaturedKick([byu, unt, tulsa], now)?.homeSlug, "tulsa");
+  assert.equal(selectBoardFeaturedKick([byu, unt, { ...tulsa, status: "final" as const }], now)?.homeSlug, "north-texas");
+  assert.equal(selectBoardFeaturedKick([byu, unt, tulsa], now)?.vegasSpread, null);
 });

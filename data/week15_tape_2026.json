@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "as_of": "2026-12-13 CT",
+  "week": 15,
+  "season": 2026,
+  "scope": "FBS–FBS only",
+  "n_games": 1,
+  "su": "1/1",
+  "su_pct": 100.0,
+  "closer_n": 0,
+  "hx_closer": "0/0",
+  "hx_closer_pct": null,
+  "vegas_closer": "0/0",
+  "closer_ties": 0,
+  "hx_closer_of_slate": "0/1",
+  "closer_note": "Closer is HX vs the stamped Vegas close, graded only where a close is stamped: 0 of 1 cards. The Army–Navy card stayed blank (no exact two-book match; migration 0119). Same definition as Weeks 8–14.",
+  "ats_hx": "0/0",
+  "ats_hx_pct": null,
+  "ats_note": "Re-derived: HX side vs stamped Vegas close; HX = Vegas and pushes excluded (n=0).",
+  "mae_hx": 1.8,
+  "mae_vegas": null,
+  "mae_note": "MAE HX over the 1 card; no Vegas close stamped.",
+  "brier": 0.219,
+  "season_w1_w15_su": "71.3%",
+  "season_w1_w15_closer": "42.0%",
+  "season_w1_w15_su_frac": "533/748",
+  "season_w1_w15_closer_frac": "163/388",
+  "season_note": "Arithmetic: Week 14 tape W1–W14 rollup (532/747 SU, 163/388 closer) plus this week (SU 1/1, closer 0/0). Not a fresh W1–W14 audit.",
+  "sources": {
+   "finals": "ESPN scoreboard STATUS_FINAL (event 401862844) and Navy Athletics recap; Army 27, Navy 24 (migration 0130)",
+   "grade": "HX 2026.8 pregame board: lock_home_hx / lock_away_hx stamped when the FINAL landed (0131), through the HX spread map (quadratic, HFA 60 Elo, 0 neutral); Vegas blank (0119)",
+   "hx_ranks": "Board ranks entering the week (HX 2026.8 refit 0127; not retuned by this tape)",
+   "method_check": "Same grader as the published Week 14 tape"
+  },
+  "coverage_notes": [
+   "Army–Navy is the only Week 15 FBS–FBS game and is ESPN STATUS_FINAL (0130). Week 16 is the bowls and CFP first round (first kick Dec. 15).",
+   "Vegas: 0 Week 15 cards carry a stamped close. This tape does not add or rewrite lines.",
+   "HX lines are the pregame HX 2026.8 locks; the tape is not a retune.",
+   "Closer 0/0. One-game week: SU is 1/1. Soft-cal FLAG remains.",
+   "Season 533/748 is arithmetic, not a fresh audit."
+  ],
+  "headline_flags": {
+   "closer_below_45": false,
+   "su_below_70": false,
+   "n_su_misses": 0,
+   "n_winner_flip_hits": 0,
+   "n_winner_flip_misses": 0
+  }
+ },
+ "su_misses": [],
+ "winner_flip_hits": [],
+ "winner_flip_misses": [],
+ "games": [
+  {
+   "espn_event_id": "401862844",
+   "kick_ct": "2026-12-12 14:00",
+   "tv": "CBS",
+   "away": "Navy",
+   "home": "Army",
+   "away_slug": "navy",
+   "home_slug": "army",
+   "score_away": 24,
+   "score_home": 27,
+   "ot": false,
+   "closer": null,
+   "su_hit": true,
+   "hx_fav": "Army",
+   "hx_spread_display": "Army -1.2",
+   "vegas_details": null,
+   "home_hx_rank": 93,
+   "away_hx_rank": 101,
+   "flags": []
+  }
+ ]
+}

@@ -3,7 +3,7 @@
   "n_sims": 10000,
   "seed": 20261112,
   "hx_stamp": "HX 2026.8",
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-13",
   "as_of_tz": "America/Chicago",
   "source": "data/sim_10k_2026_hx2026_8.json",
   "title_game_rule": "Every league uses its real, announced title game once the matchup is set (home field where the league plays on campus, neutral otherwise). Before that, the top two by simulated conference win % (then conference wins, then HX, then a coin flip) meet at a neutral site, a simplified tiebreak rather than each league's full rulebook.",
@@ -22,7 +22,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 5,
    "proj_conf_l": 3,
-   "proj_wins": 9
+   "proj_wins": 9.334
   },
   {
    "slug": "akron",
@@ -44,7 +44,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 6,
    "proj_conf_l": 3,
-   "proj_wins": 9
+   "proj_wins": 9.867
   },
   {
    "slug": "app-state",
@@ -55,7 +55,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 4,
    "proj_conf_l": 4,
-   "proj_wins": 7
+   "proj_wins": 7.502
   },
   {
    "slug": "arizona",
@@ -66,7 +66,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 6,
    "proj_conf_l": 3,
-   "proj_wins": 9
+   "proj_wins": 9.607
   },
   {
    "slug": "arizona-state",
@@ -77,7 +77,7 @@
    "conf_l_now": 5,
    "proj_conf_w": 4,
    "proj_conf_l": 5,
-   "proj_wins": 6
+   "proj_wins": 6.343
   },
   {
    "slug": "arkansas",
@@ -106,11 +106,11 @@
    "conference": "American",
    "make_ccg": 0,
    "conf_title": 0,
-   "conf_w_now": 5,
+   "conf_w_now": 6,
    "conf_l_now": 3,
-   "proj_conf_w": 5,
+   "proj_conf_w": 6,
    "proj_conf_l": 3,
-   "proj_wins": 6.532
+   "proj_wins": 7.391
   },
   {
    "slug": "auburn",
@@ -121,7 +121,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 5,
    "proj_conf_l": 4,
-   "proj_wins": 8
+   "proj_wins": 8.451
   },
   {
    "slug": "ball-state",
@@ -143,7 +143,7 @@
    "conf_l_now": 5,
    "proj_conf_w": 4,
    "proj_conf_l": 5,
-   "proj_wins": 6
+   "proj_wins": 6.418
   },
   {
    "slug": "boise-state",
@@ -154,7 +154,7 @@
    "conf_l_now": 1,
    "proj_conf_w": 6,
    "proj_conf_l": 1,
-   "proj_wins": 11
+   "proj_wins": 11.219
   },
   {
    "slug": "boston-college",
@@ -187,7 +187,7 @@
    "conf_l_now": 1,
    "proj_conf_w": 7,
    "proj_conf_l": 1,
-   "proj_wins": 9
+   "proj_wins": 9.391
   },
   {
    "slug": "byu",
@@ -198,7 +198,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 7,
    "proj_conf_l": 2,
-   "proj_wins": 10
+   "proj_wins": 10.536
   },
   {
    "slug": "california",
@@ -220,7 +220,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 4,
    "proj_conf_l": 4,
-   "proj_wins": 6
+   "proj_wins": 6.515
   },
   {
    "slug": "charlotte",
@@ -242,7 +242,7 @@
    "conf_l_now": 6,
    "proj_conf_w": 3,
    "proj_conf_l": 6,
-   "proj_wins": 6
+   "proj_wins": 6.133
   },
   {
    "slug": "clemson",
@@ -253,7 +253,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 5,
    "proj_conf_l": 3,
-   "proj_wins": 8
+   "proj_wins": 8.461
   },
   {
    "slug": "coastal-carolina",
@@ -297,7 +297,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 4,
    "proj_conf_l": 4,
-   "proj_wins": 6
+   "proj_wins": 6.466
   },
   {
    "slug": "duke",
@@ -308,7 +308,7 @@
    "conf_l_now": 5,
    "proj_conf_w": 4,
    "proj_conf_l": 5,
-   "proj_wins": 7
+   "proj_wins": 7.393
   },
   {
    "slug": "east-carolina",
@@ -319,7 +319,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 5,
    "proj_conf_l": 3,
-   "proj_wins": 7
+   "proj_wins": 7.193
   },
   {
    "slug": "eastern-michigan",
@@ -352,7 +352,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 5,
    "proj_conf_l": 4,
-   "proj_wins": 8
+   "proj_wins": 8.535
   },
   {
    "slug": "florida-atlantic",
@@ -363,7 +363,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 5,
    "proj_conf_l": 3,
-   "proj_wins": 8
+   "proj_wins": 8.601
   },
   {
    "slug": "florida-state",
@@ -385,7 +385,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 3,
    "proj_conf_l": 4,
-   "proj_wins": 6
+   "proj_wins": 6.647
   },
   {
    "slug": "georgia",
@@ -407,7 +407,7 @@
    "conf_l_now": 1,
    "proj_conf_w": 7,
    "proj_conf_l": 1,
-   "proj_wins": 9
+   "proj_wins": 9.609
   },
   {
    "slug": "georgia-state",
@@ -451,7 +451,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 6,
    "proj_conf_l": 3,
-   "proj_wins": 9
+   "proj_wins": 9.36
   },
   {
    "slug": "illinois",
@@ -462,7 +462,7 @@
    "conf_l_now": 5,
    "proj_conf_w": 4,
    "proj_conf_l": 5,
-   "proj_wins": 6
+   "proj_wins": 6.462
   },
   {
    "slug": "indiana",
@@ -473,7 +473,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 7,
    "proj_conf_l": 2,
-   "proj_wins": 11
+   "proj_wins": 11.464
   },
   {
    "slug": "iowa",
@@ -484,7 +484,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 7,
    "proj_conf_l": 2,
-   "proj_wins": 10
+   "proj_wins": 10.32
   },
   {
    "slug": "iowa-state",
@@ -495,7 +495,7 @@
    "conf_l_now": 5,
    "proj_conf_w": 4,
    "proj_conf_l": 5,
-   "proj_wins": 6
+   "proj_wins": 6.209
   },
   {
    "slug": "jacksonville-state",
@@ -506,7 +506,7 @@
    "conf_l_now": 1,
    "proj_conf_w": 7,
    "proj_conf_l": 1,
-   "proj_wins": 10
+   "proj_wins": 10.471
   },
   {
    "slug": "james-madison",
@@ -517,7 +517,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 6,
    "proj_conf_l": 2,
-   "proj_wins": 9
+   "proj_wins": 9.617
   },
   {
    "slug": "kansas",
@@ -550,7 +550,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 5,
    "proj_conf_l": 3,
-   "proj_wins": 6
+   "proj_wins": 6.347
   },
   {
    "slug": "kent-state",
@@ -572,7 +572,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 5,
    "proj_conf_l": 4,
-   "proj_wins": 8
+   "proj_wins": 8.51
   },
   {
    "slug": "liberty",
@@ -583,7 +583,7 @@
    "conf_l_now": 0,
    "proj_conf_w": 8,
    "proj_conf_l": 0,
-   "proj_wins": 11
+   "proj_wins": 11.547
   },
   {
    "slug": "louisiana",
@@ -594,7 +594,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 6,
    "proj_conf_l": 2,
-   "proj_wins": 9
+   "proj_wins": 9.529
   },
   {
    "slug": "louisiana-tech",
@@ -605,7 +605,7 @@
    "conf_l_now": 1,
    "proj_conf_w": 7,
    "proj_conf_l": 1,
-   "proj_wins": 9
+   "proj_wins": 9.467
   },
   {
    "slug": "louisville",
@@ -616,7 +616,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 7,
    "proj_conf_l": 2,
-   "proj_wins": 8
+   "proj_wins": 8.549
   },
   {
    "slug": "lsu",
@@ -627,7 +627,7 @@
    "conf_l_now": 5,
    "proj_conf_w": 4,
    "proj_conf_l": 5,
-   "proj_wins": 7
+   "proj_wins": 7.791
   },
   {
    "slug": "marshall",
@@ -638,7 +638,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 4,
    "proj_conf_l": 4,
-   "proj_wins": 7
+   "proj_wins": 7.485
   },
   {
    "slug": "maryland",
@@ -671,7 +671,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 5,
    "proj_conf_l": 3,
-   "proj_wins": 8
+   "proj_wins": 8.533
   },
   {
    "slug": "miami",
@@ -682,7 +682,7 @@
    "conf_l_now": 0,
    "proj_conf_w": 9,
    "proj_conf_l": 0,
-   "proj_wins": 11
+   "proj_wins": 11.63
   },
   {
    "slug": "miami-oh",
@@ -693,7 +693,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 6,
    "proj_conf_l": 2,
-   "proj_wins": 8
+   "proj_wins": 8.534
   },
   {
    "slug": "michigan",
@@ -726,7 +726,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 5,
    "proj_conf_l": 3,
-   "proj_wins": 7
+   "proj_wins": 7.499
   },
   {
    "slug": "minnesota",
@@ -737,7 +737,7 @@
    "conf_l_now": 5,
    "proj_conf_w": 4,
    "proj_conf_l": 5,
-   "proj_wins": 6
+   "proj_wins": 6.487
   },
   {
    "slug": "mississippi-state",
@@ -759,7 +759,7 @@
    "conf_l_now": 5,
    "proj_conf_w": 4,
    "proj_conf_l": 5,
-   "proj_wins": 7
+   "proj_wins": 7.582
   },
   {
    "slug": "missouri-state",
@@ -778,10 +778,10 @@
    "make_ccg": 0,
    "conf_title": 0,
    "conf_w_now": 4,
-   "conf_l_now": 4,
+   "conf_l_now": 5,
    "proj_conf_w": 4,
-   "proj_conf_l": 4,
-   "proj_wins": 5.468
+   "proj_conf_l": 5,
+   "proj_wins": 5
   },
   {
    "slug": "nc-state",
@@ -803,7 +803,7 @@
    "conf_l_now": 5,
    "proj_conf_w": 4,
    "proj_conf_l": 5,
-   "proj_wins": 7
+   "proj_wins": 7.465
   },
   {
    "slug": "nevada",
@@ -825,7 +825,7 @@
    "conf_l_now": 1,
    "proj_conf_w": 7,
    "proj_conf_l": 1,
-   "proj_wins": 11
+   "proj_wins": 11.453
   },
   {
    "slug": "new-mexico-state",
@@ -847,7 +847,7 @@
    "conf_l_now": 5,
    "proj_conf_w": 3,
    "proj_conf_l": 5,
-   "proj_wins": 6
+   "proj_wins": 6.538
   },
   {
    "slug": "north-dakota-state",
@@ -858,7 +858,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 6,
    "proj_conf_l": 2,
-   "proj_wins": 10
+   "proj_wins": 10.633
   },
   {
    "slug": "north-texas",
@@ -869,7 +869,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 6,
    "proj_conf_l": 2,
-   "proj_wins": 8
+   "proj_wins": 8.609
   },
   {
    "slug": "northern-illinois",
@@ -891,7 +891,7 @@
    "conf_l_now": 5,
    "proj_conf_w": 4,
    "proj_conf_l": 5,
-   "proj_wins": 7
+   "proj_wins": 7.624
   },
   {
    "slug": "notre-dame",
@@ -913,7 +913,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 6,
    "proj_conf_l": 2,
-   "proj_wins": 8
+   "proj_wins": 8.367
   },
   {
    "slug": "ohio-state",
@@ -935,7 +935,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 6,
    "proj_conf_l": 3,
-   "proj_wins": 8
+   "proj_wins": 8.55
   },
   {
    "slug": "oklahoma-state",
@@ -946,7 +946,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 6,
    "proj_conf_l": 3,
-   "proj_wins": 8
+   "proj_wins": 8.539
   },
   {
    "slug": "old-dominion",
@@ -968,7 +968,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 5,
    "proj_conf_l": 4,
-   "proj_wins": 8
+   "proj_wins": 8.593
   },
   {
    "slug": "oregon",
@@ -979,7 +979,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 6,
    "proj_conf_l": 3,
-   "proj_wins": 8
+   "proj_wins": 8.64
   },
   {
    "slug": "oregon-state",
@@ -990,7 +990,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 4,
    "proj_conf_l": 3,
-   "proj_wins": 7
+   "proj_wins": 7.604
   },
   {
    "slug": "penn-state",
@@ -1001,7 +1001,7 @@
    "conf_l_now": 5,
    "proj_conf_w": 4,
    "proj_conf_l": 5,
-   "proj_wins": 7
+   "proj_wins": 7.49
   },
   {
    "slug": "pittsburgh",
@@ -1012,7 +1012,7 @@
    "conf_l_now": 6,
    "proj_conf_w": 3,
    "proj_conf_l": 6,
-   "proj_wins": 6
+   "proj_wins": 6.383
   },
   {
    "slug": "purdue",
@@ -1078,7 +1078,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 5,
    "proj_conf_l": 2,
-   "proj_wins": 6
+   "proj_wins": 6.492
   },
   {
    "slug": "san-jose-state",
@@ -1100,7 +1100,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 5,
    "proj_conf_l": 4,
-   "proj_wins": 7
+   "proj_wins": 7.397
   },
   {
    "slug": "south-alabama",
@@ -1111,7 +1111,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 5,
    "proj_conf_l": 3,
-   "proj_wins": 7
+   "proj_wins": 7.353
   },
   {
    "slug": "south-carolina",
@@ -1122,7 +1122,7 @@
    "conf_l_now": 5,
    "proj_conf_w": 4,
    "proj_conf_l": 5,
-   "proj_wins": 6
+   "proj_wins": 6.807
   },
   {
    "slug": "southern-miss",
@@ -1144,7 +1144,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 5,
    "proj_conf_l": 4,
-   "proj_wins": 7
+   "proj_wins": 7.397
   },
   {
    "slug": "syracuse",
@@ -1188,7 +1188,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 7,
    "proj_conf_l": 2,
-   "proj_wins": 10
+   "proj_wins": 10.68
   },
   {
    "slug": "texas",
@@ -1199,7 +1199,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 7,
    "proj_conf_l": 2,
-   "proj_wins": 10
+   "proj_wins": 10.781
   },
   {
    "slug": "texas-am",
@@ -1221,7 +1221,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 5,
    "proj_conf_l": 2,
-   "proj_wins": 7
+   "proj_wins": 7.637
   },
   {
    "slug": "texas-tech",
@@ -1232,7 +1232,7 @@
    "conf_l_now": 1,
    "proj_conf_w": 8,
    "proj_conf_l": 1,
-   "proj_wins": 11
+   "proj_wins": 11.37
   },
   {
    "slug": "toledo",
@@ -1243,7 +1243,7 @@
    "conf_l_now": 1,
    "proj_conf_w": 7,
    "proj_conf_l": 1,
-   "proj_wins": 11
+   "proj_wins": 11.391
   },
   {
    "slug": "troy",
@@ -1265,7 +1265,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 4,
    "proj_conf_l": 4,
-   "proj_wins": 6
+   "proj_wins": 6.535
   },
   {
    "slug": "tulsa",
@@ -1276,7 +1276,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 4,
    "proj_conf_l": 4,
-   "proj_wins": 7
+   "proj_wins": 7.653
   },
   {
    "slug": "uab",
@@ -1298,7 +1298,7 @@
    "conf_l_now": 5,
    "proj_conf_w": 4,
    "proj_conf_l": 5,
-   "proj_wins": 6
+   "proj_wins": 6.514
   },
   {
    "slug": "ucla",
@@ -1309,7 +1309,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 7,
    "proj_conf_l": 2,
-   "proj_wins": 10
+   "proj_wins": 10.603
   },
   {
    "slug": "uconn",
@@ -1320,7 +1320,7 @@
    "conf_l_now": 0,
    "proj_conf_w": 0,
    "proj_conf_l": 0,
-   "proj_wins": 7
+   "proj_wins": 7.4
   },
   {
    "slug": "ul-monroe",
@@ -1342,7 +1342,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 6,
    "proj_conf_l": 2,
-   "proj_wins": 8
+   "proj_wins": 8.508
   },
   {
    "slug": "usc",
@@ -1353,7 +1353,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 6,
    "proj_conf_l": 3,
-   "proj_wins": 9
+   "proj_wins": 9.407
   },
   {
    "slug": "usf",
@@ -1408,7 +1408,7 @@
    "conf_l_now": 1,
    "proj_conf_w": 7,
    "proj_conf_l": 1,
-   "proj_wins": 11
+   "proj_wins": 11.666
   },
   {
    "slug": "vanderbilt",
@@ -1430,7 +1430,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 5,
    "proj_conf_l": 4,
-   "proj_wins": 7
+   "proj_wins": 7.376
   },
   {
    "slug": "virginia-tech",
@@ -1441,7 +1441,7 @@
    "conf_l_now": 6,
    "proj_conf_w": 3,
    "proj_conf_l": 6,
-   "proj_wins": 6
+   "proj_wins": 6.61
   },
   {
    "slug": "wake-forest",
@@ -1463,7 +1463,7 @@
    "conf_l_now": 4,
    "proj_conf_w": 5,
    "proj_conf_l": 4,
-   "proj_wins": 8
+   "proj_wins": 8.657
   },
   {
    "slug": "washington-state",
@@ -1507,7 +1507,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 6,
    "proj_conf_l": 2,
-   "proj_wins": 8
+   "proj_wins": 8.363
   },
   {
    "slug": "wisconsin",
@@ -1518,7 +1518,7 @@
    "conf_l_now": 3,
    "proj_conf_w": 6,
    "proj_conf_l": 3,
-   "proj_wins": 8
+   "proj_wins": 8.45
   },
   {
    "slug": "wyoming",
@@ -1529,7 +1529,7 @@
    "conf_l_now": 2,
    "proj_conf_w": 6,
    "proj_conf_l": 2,
-   "proj_wins": 7
+   "proj_wins": 7.465
   }
  ]
 }

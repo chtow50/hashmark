@@ -85,8 +85,8 @@ test("home / rankings / disagreement chrome is on the final Week 15 AP (Dec. 6),
   const rankings = readFileSync(join(root, "src/routes/rankings.tsx"), "utf8");
   const card = readFileSync(join(root, "src/components/truth-pack.tsx"), "utf8");
 
-  assert.match(featured, /BOARD_WEEK = 15/);
-  assert.match(featured, /week: 15/);
+  assert.match(featured, /BOARD_WEEK = 16/);
+  assert.match(featured, /week: 15/); // AP stamp week (final regular-season poll)
   assert.match(featured, /asOf: "Dec\. 6"/);
   assert.match(featured, /label: "Week 15 AP"/);
   assert.match(featured, /columnHint: "W15 final"/);
