@@ -23,11 +23,12 @@ describe("HX history", () => {
   });
   it("starts late joiners the week they joined and ranks them only from then", () => {
     const h = teamHxHistory(refit.history, "north-dakota-state", late)!;
-    assert.equal(h.points.length, 4);
+    assert.equal(h.points.length, 5);
     assert.equal(h.points[0].week, 12);
     assert.equal(h.points[1].week, 13);
     assert.equal(h.points[2].week, 14);
     assert.equal(h.points[3].week, 15);
+    assert.equal(h.points[4].week, 16);
     assert.equal(h.points[0].of, 138);
     const g = teamHxHistory(refit.history, "georgia", late)!;
     assert.equal(g.points[0].of, 136);

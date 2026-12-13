@@ -96,6 +96,12 @@ import {
   week14TapePack,
   week14Top25Pack,
   week14Top25Tape,
+  week15BoardFlags,
+  week15SeasonTape,
+  week15Tape,
+  week15TapePack,
+  week15Top25Pack,
+  week15Top25Tape,
 } from "./truth-pack.ts";
 import { SIM_FULL_FILE, sim10kFull, simFullTeamBySlug } from "./sim-full.server.ts";
 
@@ -371,7 +377,8 @@ test("Week 3 Top 25 closer cut is 5/21 HX · 20/21 SU", () => {
   const src = readFileSync(join(root, "src/lib/cfb/truth-pack.ts"), "utf8");
   assert.match(src, /function week3Tape\(\)/);
   const home = readFileSync(join(root, "src/routes/index.tsx"), "utf8");
-  assert.match(home, /week14Tape\(\)/);
+  assert.match(home, /week15Tape\(\)/);
+  assert.doesNotMatch(home, /week14Tape\(\)/);
   assert.doesNotMatch(home, /week12Tape\(\)/);
   assert.doesNotMatch(home, /week11Tape\(\)/);
   assert.doesNotMatch(home, /week10Tape\(\)/);
@@ -604,7 +611,7 @@ test("Week 6 tape is 33/56 SU and 27/56 closer (no closer FLAG) on the HX 2026.7
   assert.equal(asu?.score_home, 30);
   assert.equal(asu?.score_away, 12);
   const home = readFileSync(join(root, "src/routes/index.tsx"), "utf8");
-  assert.match(home, /weekLabel="Week 14 tape"/);
+  assert.match(home, /weekLabel="Week 15 tape"/);
   assert.doesNotMatch(home, /The board is posted/);
   assert.doesNotMatch(JSON.stringify(week6TapePack), /win_title/);
 });
@@ -652,8 +659,8 @@ test("Week 7 tape is 34/57 SU; closer 3/6 on the Vegas-lined cards (HX 2026.7 pr
   assert.equal(ore?.score_home, 17);
   assert.equal(ore?.score_away, 14);
   const home = readFileSync(join(root, "src/routes/index.tsx"), "utf8");
-  assert.match(home, /weekLabel="Week 14 tape"/);
-  assert.match(home, /scheduleWeek=\{14\}/);
+  assert.match(home, /weekLabel="Week 15 tape"/);
+  assert.match(home, /scheduleWeek=\{15\}/);
   assert.match(home, /closerScope="Vegas-lined"/);
   assert.doesNotMatch(home, /The board is posted/);
   assert.doesNotMatch(JSON.stringify(week7TapePack), /win_title/);
@@ -751,8 +758,8 @@ test("Week 9 tape is 44/54 SU; closer 3/6 on the Vegas-lined cards, no closer FL
   assert.equal(usc?.score_home, 30);
   assert.equal(usc?.score_away, 18);
   const home = readFileSync(join(root, "src/routes/index.tsx"), "utf8");
-  assert.match(home, /weekLabel="Week 14 tape"/);
-  assert.match(home, /scheduleWeek=\{14\}/);
+  assert.match(home, /weekLabel="Week 15 tape"/);
+  assert.match(home, /scheduleWeek=\{15\}/);
   assert.match(home, /closerScope="Vegas-lined"/);
   assert.doesNotMatch(home, /The board is posted/);
   assert.doesNotMatch(JSON.stringify(week9TapePack), /win_title/);
@@ -804,8 +811,8 @@ test("Week 10 tape is 36/61 SU; closer 3/5 on the Vegas-lined cards, SU FLAG, no
   assert.equal(osu?.score_home, 28);
   assert.equal(osu?.score_away, 41);
   const home = readFileSync(join(root, "src/routes/index.tsx"), "utf8");
-  assert.match(home, /weekLabel="Week 14 tape"/);
-  assert.match(home, /scheduleWeek=\{14\}/);
+  assert.match(home, /weekLabel="Week 15 tape"/);
+  assert.match(home, /scheduleWeek=\{15\}/);
   assert.match(home, /closerScope="Vegas-lined"/);
   assert.doesNotMatch(home, /SU 36\/61 is under 70%/);
   assert.doesNotMatch(home, /The board is posted/);
@@ -985,12 +992,51 @@ test("Week 14 tape is 8/10 SU (conference championship games); no Vegas-lined ca
   assert.equal(sec?.score_home, 34);
   assert.equal(sec?.score_away, 17);
   const home = readFileSync(join(root, "src/routes/index.tsx"), "utf8");
-  assert.match(home, /weekLabel="Week 14 tape"/);
-  assert.match(home, /scheduleWeek=\{14\}/);
-  assert.match(home, /closerScope="Vegas-lined"/);
-  assert.match(home, /SU 8\/10 /);
+  assert.doesNotMatch(home, /weekLabel="Week 14 tape"/); // superseded on the home board by the Week 15 tape
   assert.doesNotMatch(home, /The board is posted/);
   assert.doesNotMatch(JSON.stringify(week14TapePack), /win_title/);
   assert.doesNotMatch(JSON.stringify(week14Top25Pack), /win_title/);
 });
 // END week14-tape-test
+
+// BEGIN week15-tape-test (generated from data/week15_tape_2026.json)
+test("Week 15 tape is 1/1 SU (Army–Navy, the only FBS–FBS card); no Vegas-lined cards so closer is not graded (pregame HX 2026.8 lock)", () => {
+  const tape = week15Tape();
+  assert.equal(tape.n, 1);
+  assert.equal(tape.su, "1/1");
+  assert.equal(tape.su_pct, 100);
+  assert.equal(tape.hx_closer, "0/0");
+  assert.equal(tape.closer_flag, false);
+  assert.equal(tape.vegas_closer, "0/0");
+  assert.equal(tape.hx_ats, "0/0");
+  const m = week15TapePack.meta;
+  assert.equal(m.closer_n, 0);
+  assert.equal(m.headline_flags.su_below_70, false);
+  assert.equal(week15TapePack.games.length, 1);
+  assert.equal(week15TapePack.games.filter((g) => g.vegas_details != null).length, 0);
+  assert.equal(week15TapePack.su_misses.length, 0);
+  assert.equal(week15BoardFlags().length, 0);
+  const season = week15SeasonTape();
+  assert.equal(season.label, "W1–W15");
+  assert.equal(season.su, "533/748");
+  assert.equal(season.hx_closer, "163/388");
+  const top = week15Top25Tape();
+  assert.equal(top.n, 0);
+  assert.equal(week15Top25Pack.games.length, 0);
+  const g = week15TapePack.games[0]!;
+  assert.equal(g.home_slug, "army");
+  assert.equal(g.away_slug, "navy");
+  assert.equal(g.score_home, 27);
+  assert.equal(g.score_away, 24);
+  assert.equal(g.su_hit, true);
+  assert.equal(g.hx_spread_display, "Army -1.2");
+  const home = readFileSync(join(root, "src/routes/index.tsx"), "utf8");
+  assert.match(home, /weekLabel="Week 15 tape"/);
+  assert.match(home, /scheduleWeek=\{15\}/);
+  assert.match(home, /closerScope="Vegas-lined"/);
+  assert.match(home, /SU 1\/1 /);
+  assert.doesNotMatch(home, /The board is posted/);
+  assert.doesNotMatch(JSON.stringify(week15TapePack), /win_title/);
+  assert.doesNotMatch(JSON.stringify(week15Top25Pack), /win_title/);
+});
+// END week15-tape-test

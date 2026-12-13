@@ -54,15 +54,15 @@ function StoriesPage() {
       <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
         <Link
           to="/schedule"
-          search={{ w: 15 }}
+          search={{ w: 16 }}
           className="text-fg underline decoration-border underline-offset-4 hover:text-accent"
         >
-          Week 15 schedule
+          Week 16 schedule
         </Link>
         <span className="mx-2" aria-hidden>
           ·
         </span>
-        HX 2026.8 · Week 15 board · Week 14 tape SU 8/10 · closer not graded (no Vegas-lined cards) · Soft-cal FLAG
+        HX 2026.8 · Week 16 board · Week 15 tape SU 1/1 · closer not graded (no Vegas-lined cards) · Soft-cal FLAG
       </p>
 
       {lead ? (

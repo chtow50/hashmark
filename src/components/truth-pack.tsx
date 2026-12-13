@@ -136,7 +136,9 @@ export function AccountabilityCard({
           <div className="mt-1 font-display text-2xl tabular leading-none text-fg sm:text-3xl">
             {top25.su}
           </div>
-          <div className="mt-1.5 text-xs tabular text-muted">{fmtNum(top25.su_pct, 1)}%</div>
+          <div className="mt-1.5 text-xs tabular text-muted">
+            {top25.n === 0 ? "no HX Top 25 games" : `${fmtNum(top25.su_pct, 1)}%`}
+          </div>
         </div>
         <div
           className={cn(
@@ -156,7 +158,7 @@ export function AccountabilityCard({
             {top25.hx_closer}
           </div>
           <div className="mt-1.5 text-xs tabular text-muted">
-            {top25NoLines ? "no Vegas-lined cards" : `${fmtNum(top25.hx_closer_pct, 1)}%`}
+            {top25.n === 0 ? "no HX Top 25 games" : top25NoLines ? "no Vegas-lined cards" : `${fmtNum(top25.hx_closer_pct, 1)}%`}
           </div>
         </div>
       </div>

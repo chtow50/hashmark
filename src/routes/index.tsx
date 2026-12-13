@@ -34,10 +34,10 @@ import { rankedLeaders } from "@/lib/cfb/leaders";
 import {
   liveDisagreementRows,
   SIM_10K_HX_STAMP,
-  week14BoardFlags,
-  week14SeasonTape,
-  week14Tape,
-  week14Top25Tape,
+  week15BoardFlags,
+  week15SeasonTape,
+  week15Tape,
+  week15Top25Tape,
 } from "@/lib/cfb/truth-pack";
 import type { Prediction, ScheduleGame, TeamSummary } from "@/lib/cfb/types";
 import { apLabel, fmtNum, fmtPct } from "@/lib/utils";
@@ -82,10 +82,10 @@ function Home() {
     : null;
 
   const disagreements = liveDisagreementRows(teams).slice(0, 8);
-  const tape = week14Tape();
-  const top25 = week14Top25Tape();
-  const season = week14SeasonTape();
-  const flags = week14BoardFlags();
+  const tape = week15Tape();
+  const top25 = week15Top25Tape();
+  const season = week15SeasonTape();
+  const flags = week15BoardFlags();
   const oneMake = one ? make12FreeFromSim(one.slug, one) : null;
 
   // FBS newcomers with no composite class or talent rank (null / 0) never lead these panels.
@@ -182,10 +182,10 @@ function Home() {
         top25={top25}
         season={season}
         flags={flags}
-        weekLabel="Week 14 tape"
-        scheduleWeek={14}
+        weekLabel="Week 15 tape"
+        scheduleWeek={15}
         closerScope="Vegas-lined"
-        dek="SU 8/10 (80.0%) is at or above 70%, so no SU FLAG. No Week 14 card carries a stamped Vegas close (CFBD listed DraftKings only, no Bovada), so closer is not graded this week. Season closer 163/388 is still under 45%, and the Soft-cal FLAG stays. Graded on the pregame HX 2026.8 locks (the board live when each game was stamped); the weekly refit runs after the tape."
+        dek="SU 1/1 (100.0%): Army (HX −1.2) beat Navy 27–24, so no SU FLAG. A one-game week, the only Week 15 FBS–FBS card. The Army–Navy card carries no stamped Vegas close, so closer is not graded this week. Season closer 163/388 is still under 45%, and the Soft-cal FLAG stays. Graded on the pregame HX 2026.8 locks (the board live when each game was stamped); the weekly refit runs after the tape."
         flagsKicker="Board flags · pregame HX 2026.8 · none this week (no Vegas-lined cards)"
       />
 

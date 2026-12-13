@@ -57,8 +57,11 @@ describe("QB Desk", () => {
   });
   it("before EPA is restored for QBs whose last game was before the title games, and title-game QBs keep the Nov 28 build", () => {
     const withPrev = file.qbs.filter((q: { prev: unknown }) => q.prev).length;
-    assert.equal(withPrev, 152);
-    assert.deepEqual(file.meta.before_builds, ["2026-11-28", "2026-11-21", "2026-11-14", "2026-11-11"]);
+    // 147 after the Dec 13 refresh: cfbstats revised five QBs' season totals (Ryder Burton UAB, Mason McKenzie BC,
+    // Micah Alejado Hawaii, Keelon Russell Alabama, JC Evans JMU), so "current minus earlier build = last game" no longer
+    // holds for them and their before EPA is left blank rather than guessed.
+    assert.equal(withPrev, 147);
+    assert.deepEqual(file.meta.before_builds, ["2026-12-05", "2026-11-28", "2026-11-21", "2026-11-14", "2026-11-11"]);
     for (const q of file.qbs) if (q.prev) assert.ok(file.meta.before_builds.includes(q.prev.as_of), `${q.key} prev.as_of ${q.prev.as_of}`);
     const w14 = file.qbs.filter((q: { games: { w: number }[] }) => q.games.at(-1)?.w === 14);
     assert.equal(w14.filter((q: { prev: { as_of: string } | null }) => q.prev?.as_of === "2026-11-28").length, 19);
@@ -77,7 +80,7 @@ describe("QB Desk", () => {
       assert.equal(q.prev.tepa, b.tepa, q.key);
       checked++;
     }
-    assert.equal(checked, 109);
+    assert.equal(checked, 103);
   });
   it("a QB with no saved build from just before his last game gets a blank before EPA with the reason", () => {
     const d = qbDesk("avery-johnson-kansas-state", teams)!;
@@ -85,7 +88,7 @@ describe("QB Desk", () => {
     assert.equal(d.last?.w, 7);
     assert.equal(d.values.before?.epa, null);
     assert.match(d.epaBeforeNote ?? "", /EPA before this game is left blank: none of our earlier stats builds/);
-    assert.equal(d.beforeAsOf, "2026-11-28");
+    assert.equal(d.beforeAsOf, "2026-12-05");
   });
 
   it("opponents use the database display name (Hawaiʻi with the ʻokina)", () => {
