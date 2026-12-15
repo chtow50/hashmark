@@ -1,6 +1,6 @@
 import { t as MODEL } from "./model-BaPdwYWn.mjs";
 import { w as require_jsx_runtime, x as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { Lt as PageHead, Rt as Panel } from "./router-BgdEQE5Z.mjs";
+import { Rt as PageHead, zt as Panel } from "./router-BRbg7v8c.mjs";
 import { t as hx_refit_2026_default } from "./hx_refit_2026-sQkiSyN0.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/model-BW-iJcV6.js
 var import_jsx_runtime = require_jsx_runtime();

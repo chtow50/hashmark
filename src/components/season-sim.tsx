@@ -48,7 +48,7 @@ function OddsCell({
   );
 }
 
-function TeamHubScheduleRow({ row }: { row: TeamScheduleRow }) {
+export function TeamHubScheduleRow({ row, heading }: { row: TeamScheduleRow; heading?: string }) {
   const g = row.game;
   const vegasOnly = row.isFcs;
   const pred =
@@ -86,7 +86,7 @@ function TeamHubScheduleRow({ row }: { row: TeamScheduleRow }) {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <div className="text-[11px] uppercase tracking-[0.14em] text-faint">
-              Week {row.week} · {row.kickoffDate}
+              {heading ?? `Week ${row.week}`} · {row.kickoffDate}
               {row.neutral ? " · Neutral" : null}
               {row.location ? ` · ${row.location}` : null}
             </div>
