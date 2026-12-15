@@ -26,3 +26,23 @@ export function postseasonGame(g: { kickoffDate: string; awaySlug: string; homeS
 }
 
 export const POSTSEASON_GAME_COUNT = rows.length;
+
+type TbdRow = { name: string; kickoff_date: string; kickoff_ct: string; venue: string; city: string; state: string | null; tv: string | null; home: string; away: string };
+const tbd = ((raw as unknown as { not_rowed_tbd?: TbdRow[] }).not_rowed_tbd ?? []) as TbdRow[];
+
+/** CFP quarterfinal for a first-round bye team (seeds 1-4). The opponent is the first-round winner, so it stays TBD. */
+export type ByeQuarterfinal = { name: string; date: string; kickCt: string; site: string; tv: string | null };
+
+/** ESPN lists the bye seed as the QF "home" team by school name; match it by name. */
+export function postseasonBye(schoolName: string): ByeQuarterfinal | null {
+  const r = tbd.find((t) => t.home === schoolName && /Quarterfinal/i.test(t.name) && t.away === "TBD");
+  if (!r) return null;
+  const site = [r.venue, [r.city, r.state].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
+  return {
+    name: r.name.replace(/^College Football Playoff /i, "CFP ").replace(/ at the /i, " · ").replace(/ Presented by .*/i, ""),
+    date: r.kickoff_date,
+    kickCt: r.kickoff_ct,
+    site,
+    tv: r.tv,
+  };
+}

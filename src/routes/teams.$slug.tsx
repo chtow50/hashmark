@@ -9,6 +9,8 @@ import { confRaceFor, fmtOdds, parseRaceConf } from "@/lib/cfb/conf-races";
 import { MixBar, RankMove, Stat, TeamMark } from "@/components/marks";
 import { RosterList } from "@/components/roster-duel";
 import { RemainingScheduleSection, SeasonScheduleSection } from "@/components/season-sim";
+import { TeamPostseasonSection } from "@/components/team-postseason";
+import { buildTeamPostseason, isPostseasonRow } from "@/lib/cfb/team-postseason";
 import { TALENT_UNITS } from "@/lib/cfb/positions";
 import { getTeam } from "@/lib/cfb/queries";
 import { getTeamAdvanced, getTeamCoordinators } from "@/lib/cfb/stats-queries";
@@ -61,7 +63,14 @@ function TeamPage() {
   // Free team page: make-field only; win_title is never published on free surfaces.
   const make12 = make12FreeFromSim(team.slug, team);
   const race = confRaceFor(team.slug);
-  const remaining = buildRemainingSchedule(team.slug, games);
+  const allRemaining = buildRemainingSchedule(team.slug, games);
+  const post = buildTeamPostseason(team.slug, team.name, allRemaining);
+  // Bowl / CFP rows live in the Postseason panel; "Remaining schedule" keeps anything else still unplayed.
+  const remaining = allRemaining.filter((r) => !isPostseasonRow(r));
+  const oppRow = post.kind === "game" && post.row.opponentSlug ? landscape.rows.find((r) => r.slug === post.row.opponentSlug) : undefined;
+  const opp = oppRow
+    ? { name: oppRow.name, slug: oppRow.slug, seasonWins: oppRow.w, seasonLosses: oppRow.l, hxRank: oppRow.hxRank, apRank: oppRow.apRank, cfpRank: oppRow.cfpRank }
+    : null;
   const season = buildSeasonSchedule(team.slug, games);
 
   return (
@@ -173,7 +182,8 @@ function TeamPage() {
         {(
           [
             ["profile", "Profile"],
-            ["upcoming", "Upcoming"],
+            ["postseason", "Postseason"],
+            ...(remaining.length ? [["upcoming", "Upcoming"]] : []),
             ...(advanced ? [["advanced", "Advanced stats"]] : []),
             ...(coordinators ? [["coordinators", "Coordinators"]] : []),
             ["results", "HX vs results"],
@@ -195,9 +205,15 @@ function TeamPage() {
         <TeamProfileStrip team={team} rows={landscape.rows} games={games} asOf={landscape.asOf} />
       </section>
 
-      <section id="upcoming" className="scroll-mt-32">
-        <RemainingScheduleSection rows={remaining} teamShortName={team.shortName} />
+      <section id="postseason" className="scroll-mt-32">
+        <TeamPostseasonSection post={post} team={team} opp={opp} />
       </section>
+
+      {remaining.length ? (
+        <section id="upcoming" className="scroll-mt-32">
+          <RemainingScheduleSection rows={remaining} teamShortName={team.shortName} />
+        </section>
+      ) : null}
 
       {advanced ? (
         <section id="advanced" className="scroll-mt-32">
