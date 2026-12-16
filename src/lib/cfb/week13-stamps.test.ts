@@ -199,3 +199,20 @@ describe("Week 15 Army–Navy FINAL (0130)", () => {
   });
 });
 
+
+describe("Week 16 bowl FINALs (0132)", () => {
+  const sql32 = readFileSync(join(root, "migrations/0132_week16_bowl_finals.sql"), "utf8");
+  const games32: [string, string, number, number][] = [["tulsa","kennesaw-state",29,23],["north-texas","buffalo",44,35]];
+
+  it("stamps scores+status only, with the exact home/away orientation", () => {
+    assert.equal((sql32.match(/update games/g) ?? []).length, 2);
+    assert.equal((sql32.match(/g\.week = 16/g) ?? []).length, 2);
+    for (const [h, a, hs, as] of games32) {
+      assert.ok(sql32.includes(`home_score = ${hs},\n    away_score = ${as}\n`));
+      assert.ok(sql32.includes(`and h.slug = '${h}' and a.slug = '${a}';`));
+    }
+    assert.doesNotMatch(sql32, /kickoff_at|vegas_spread|vegas_total|\btv\s*=|hx_rating|win_title|make_field|lock_/);
+    const header = sql32.split(/update games/i)[0] ?? "";
+    assert.doesNotMatch(header, /\b401\d{6,}\b/);
+  });
+});
