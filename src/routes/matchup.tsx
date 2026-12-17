@@ -7,7 +7,8 @@ import { CompareRow, DeskChip, Stat, TeamMark, WinBar } from "@/components/marks
 import { RosterDuel } from "@/components/roster-duel";
 import { UnitEdges } from "@/components/unit-edges";
 import { getMatchupEdges } from "@/lib/cfb/stats-queries";
-import { formatKickCt } from "@/lib/cfb/chicago";
+import { formatKickCt, formatKickDayTitle } from "@/lib/cfb/chicago";
+import { postseasonGameEither } from "@/lib/cfb/postseason";
 import {
   FEATURED_SLATE_WEEK,
   favoriteLine,
@@ -115,6 +116,8 @@ function MatchupPage() {
           status: game?.status ?? "scheduled",
         })
       : [];
+  // Bowl / CFP label for the stamped game, whichever way the page has home/away (null outside the postseason).
+  const post = game ? postseasonGameEither(String(game.kickoffDate).slice(0, 10), game.homeSlug, game.awaySlug) : null;
   const flip = prediction != null ? isWinnerFlip(prediction, game?.vegasSpread ?? null) : false;
   // Same-favorite note only at |HX − Vegas| >= SPREAD_GAP_MIN_PTS (matches the chip and home note).
   const notableGap =
@@ -226,6 +229,12 @@ function MatchupPage() {
                 ) : null}
                 {game ? (
                   <p className="mt-2 text-sm text-muted">
+                    {post ? (
+                      <>
+                        <span className="font-medium text-fg" data-testid="matchup-postseason">{post.label}</span>
+                        {` · ${formatKickDayTitle(game.kickoffAt, String(game.kickoffDate).slice(0, 10))} · `}
+                      </>
+                    ) : null}
                     {game.kickoffAt ? formatKickCt(game.kickoffAt) : null}
                     {game.tv ? `${game.kickoffAt ? " · " : ""}${game.tv}` : null}
                     {game.location ? ` · ${game.location}` : null}

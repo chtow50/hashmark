@@ -64,14 +64,15 @@ function TeamPage() {
   const make12 = make12FreeFromSim(team.slug, team);
   const race = confRaceFor(team.slug);
   const allRemaining = buildRemainingSchedule(team.slug, games);
-  const post = buildTeamPostseason(team.slug, team.name, allRemaining);
+  const season = buildSeasonSchedule(team.slug, games);
+  // Played rows count too: once a bowl goes FINAL the panel shows the result instead of "no game on the board".
+  const post = buildTeamPostseason(team.slug, team.name, season);
   // Bowl / CFP rows live in the Postseason panel; "Remaining schedule" keeps anything else still unplayed.
   const remaining = allRemaining.filter((r) => !isPostseasonRow(r));
   const oppRow = post.kind === "game" && post.row.opponentSlug ? landscape.rows.find((r) => r.slug === post.row.opponentSlug) : undefined;
   const opp = oppRow
     ? { name: oppRow.name, slug: oppRow.slug, seasonWins: oppRow.w, seasonLosses: oppRow.l, hxRank: oppRow.hxRank, apRank: oppRow.apRank, cfpRank: oppRow.cfpRank }
     : null;
-  const season = buildSeasonSchedule(team.slug, games);
 
   return (
     <div>

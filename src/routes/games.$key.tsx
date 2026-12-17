@@ -3,6 +3,7 @@ import { PageHead, Panel } from "@/components/shell";
 import { TeamMark } from "@/components/marks";
 import { formatKickCt, formatKickDayTitle } from "@/lib/cfb/chicago";
 import { favoriteLine } from "@/lib/cfb/featured";
+import { postseasonGame } from "@/lib/cfb/postseason";
 import { getGamePage, type BoxSide, type GamePage } from "@/lib/cfb/game-queries";
 import { seo } from "@/lib/seo";
 import OG_CARDS from "@/lib/og/cards.json";
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/games/$key")({
   head: ({ loaderData, params }) => {
     const g = loaderData as Page | undefined;
     const final = g && g.homeScore != null && g.awayScore != null && g.status === "final";
+    const post = g ? postseasonOf(g) : null;
     return seo({
       path: `/games/${params.key}`,
       image: g && OG_CARDS.games.includes(g.key) ? `/og/games/${g.key}.jpg` : undefined,
@@ -28,11 +30,16 @@ export const Route = createFileRoute("/games/$key")({
         ? `${g.away.shortName} ${final ? g.awayScore : ""} at ${g.home.shortName} ${final ? g.homeScore : ""} · ${final ? "box score, EPA, HX grade" : "HX line"} · HASHMARK`.replace(/\s+/g, " ")
         : "Game · HASHMARK",
       description: g
-        ? `${g.away.name} at ${g.home.name}, ${g.kickoffDate}: ${final ? "final score, advanced box score (EPA per play, success rate, explosiveness, line yards) and the frozen pregame HX line" : "kickoff, Vegas line and the HX matchup"}.`
+        ? `${g.away.name} at ${g.home.name}, ${post ? `${post.label}, ` : ""}${g.kickoffDate}: ${final ? "final score, advanced box score (EPA per play, success rate, explosiveness, line yards) and the frozen pregame HX line" : "kickoff, Vegas line and the HX matchup"}.`
         : "HASHMARK game page.",
     });
   },
 });
+
+/** Bowl / CFP first-round label for a stamped postseason game (data/postseason_2026_schedule.json), else null. */
+function postseasonOf(g: Page) {
+  return postseasonGame({ kickoffDate: String(g.kickoffDate).slice(0, 10), awaySlug: g.away.slug, homeSlug: g.home.slug });
+}
 
 const pct = (v: unknown) => (v == null ? "—" : `${Number(v).toFixed(1)}%`);
 const dec = (d: number) => (v: unknown) => (v == null ? "—" : `${Number(v) < 0 ? "−" : ""}${Math.abs(Number(v)).toFixed(d)}`);
@@ -126,6 +133,7 @@ function GamePageView() {
   const hxLine = gr?.graded && gr.hxSpread != null ? favoriteLine(g.home.shortName, g.away.shortName, gr.hxSpread) : null;
   const hxFavP = gr?.graded && gr.pHome != null && gr.hxSpread != null ? (gr.hxSpread >= 0 ? gr.pHome : 1 - gr.pHome) : null;
   const winner = final ? (g.homeScore! > g.awayScore! ? "home" : "away") : null;
+  const post = postseasonOf(g);
   const sideRow = (t: Page["home"], score: number | null, side: "home" | "away") => (
     <div className="flex items-center justify-between gap-3">
       <Link to="/teams/$slug" params={{ slug: t.slug }} className="flex min-w-0 items-center gap-3 hover:text-accent">
@@ -142,7 +150,7 @@ function GamePageView() {
   return (
     <div>
       <PageHead
-        kicker={`Week ${g.week} · ${formatKickDayTitle(g.kickoffAt, g.kickoffDate)}${g.neutral ? " · Neutral site" : ""}`}
+        kicker={`${post ? post.label : `Week ${g.week}`} · ${formatKickDayTitle(g.kickoffAt, g.kickoffDate)}${g.neutral ? " · Neutral site" : ""}`}
         title={`${g.away.shortName} at ${g.home.shortName}`}
         lede={[final ? "FINAL" : g.kickoffAt ? formatKickCt(g.kickoffAt) : null, g.tv, g.location].filter(Boolean).join(" · ")}
       />

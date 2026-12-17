@@ -91,7 +91,9 @@ export function TeamPostseasonSection({
           <p className="mt-1 text-sm text-muted">
             {post.kind === "bye"
               ? "First-round bye. The quarterfinal opponent is the winner of a first-round game."
-              : "Bowl or CFP game with the HASHMARK line from HX. Tap the game for the full matchup."}
+              : post.final
+                ? "Final score and the pregame HASHMARK line from HX. Tap the game for its game page."
+                : "Bowl or CFP game with the HASHMARK line from HX. Tap the game for the full matchup."}
           </p>
         </div>
         <span className="text-xs tabular text-faint">{field && field !== "Out" ? `CFP ${field.replace("In · ", "")}` : "Bowl game"}</span>
