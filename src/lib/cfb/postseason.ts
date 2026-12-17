@@ -25,6 +25,17 @@ export function postseasonGame(g: { kickoffDate: string; awaySlug: string; homeS
   return { label, cfp: r.cfp, homeSeed: r.home_seed, awaySeed: r.away_seed };
 }
 
+/**
+ * Same lookup for a page whose home/away may be flipped from ESPN's (the matchup engine lets you swap sides).
+ * The label always describes the real game, e.g. "CFP first round · #9 at #8", whichever way the page is oriented.
+ */
+export function postseasonGameEither(kickoffDate: string, slugA: string, slugB: string): ReturnType<typeof postseasonGame> {
+  return (
+    postseasonGame({ kickoffDate, awaySlug: slugA, homeSlug: slugB }) ??
+    postseasonGame({ kickoffDate, awaySlug: slugB, homeSlug: slugA })
+  );
+}
+
 export const POSTSEASON_GAME_COUNT = rows.length;
 
 type TbdRow = { name: string; kickoff_date: string; kickoff_ct: string; venue: string; city: string; state: string | null; tv: string | null; home: string; away: string };

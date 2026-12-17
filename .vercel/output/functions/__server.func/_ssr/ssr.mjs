@@ -104,7 +104,7 @@ var HEADERS = { TSS_SHELL: "X-TSS_SHELL" };
 * the dev styles URL for route-scoped CSS collection.
 */
 async function getStartManifest(matchedRoutes) {
-	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-PvVCufjJ.mjs");
+	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-BShcEu7f.mjs");
 	const startManifest = tsrStartManifest();
 	let routes = startManifest.routes;
 	routes[rootRouteId];
@@ -146,7 +146,7 @@ var manifest = {
 	},
 	"212fff7d2072b94c01d35d756a6846efbcca652fa93e6206b5e625d8fd64ecc1": {
 		functionName: "listTeams_createServerFn_handler",
-		importer: () => import("./queries-Ctoj2V2E.mjs")
+		importer: () => import("./queries-CJm0LBsl.mjs")
 	},
 	"220b891fa1b2c877e58974174eb860fa929c44aad8b70cb2cca723e72ab63e4c": {
 		functionName: "getPosLeaders_createServerFn_handler",
@@ -154,7 +154,7 @@ var manifest = {
 	},
 	"245d4daa33d1f4543fb00eb58f19731eeb1b55fa11f6b5859d8efe1c0915d423": {
 		functionName: "listGames_createServerFn_handler",
-		importer: () => import("./queries-Ctoj2V2E.mjs")
+		importer: () => import("./queries-CJm0LBsl.mjs")
 	},
 	"60e35b2ffd644ddb2e83807be9a0fb1d04e3409a5ee71a6e5f49ce16c53bbcd1": {
 		functionName: "getLandscape_createServerFn_handler",
@@ -162,7 +162,7 @@ var manifest = {
 	},
 	"7bd9c5bd2dac37273cb6e205f595eb0bc550bfd9c6ffff5b5b31dcf74c2250bb": {
 		functionName: "getTeam_createServerFn_handler",
-		importer: () => import("./queries-Ctoj2V2E.mjs")
+		importer: () => import("./queries-CJm0LBsl.mjs")
 	},
 	"7cba28caef6366f2b3b9e0aa127de363c311313e22ff03bd2002ee536b45f7a5": {
 		functionName: "getFiveFactors_createServerFn_handler",
@@ -178,15 +178,15 @@ var manifest = {
 	},
 	"9ad172d35fd2eca98874454de1af972b7e747ffcef39b3001b6739144dfe4457": {
 		functionName: "listSchedule_createServerFn_handler",
-		importer: () => import("./queries-Ctoj2V2E.mjs")
+		importer: () => import("./queries-CJm0LBsl.mjs")
 	},
 	"9e7264d9dac7ca986bcb4f134e9bd2a0a4dbce110f243ebdee63580e3b08ec00": {
 		functionName: "listStates_createServerFn_handler",
-		importer: () => import("./queries-Ctoj2V2E.mjs")
+		importer: () => import("./queries-CJm0LBsl.mjs")
 	},
 	"a86900331928441127b7b8d77aaf20878746d66deb7c81c2cb47f2c898494144": {
 		functionName: "listScheduleWeek_createServerFn_handler",
-		importer: () => import("./queries-Ctoj2V2E.mjs")
+		importer: () => import("./queries-CJm0LBsl.mjs")
 	},
 	"abbcd1d8320134b5980dcde52a6634c25897891df0c2e0b703446b41a255ccf9": {
 		functionName: "getGamePage_createServerFn_handler",
@@ -194,15 +194,15 @@ var manifest = {
 	},
 	"bab9328854859b702258836ae2f74acf39b2bd6bc01cd038d2facb244149f301": {
 		functionName: "getStateDetail_createServerFn_handler",
-		importer: () => import("./queries-Ctoj2V2E.mjs")
+		importer: () => import("./queries-CJm0LBsl.mjs")
 	},
 	"e848cc7c6a78d9034685b108649e3e18d710ecbbe452bcc72388a9cb1e28bc5d": {
 		functionName: "getMatchup_createServerFn_handler",
-		importer: () => import("./queries-Ctoj2V2E.mjs")
+		importer: () => import("./queries-CJm0LBsl.mjs")
 	},
 	"eefaa67313e68bdbcc1c8f6789d44047383841a9720a2e2ed8b4294d8674c7ca": {
 		functionName: "listRecruiting_createServerFn_handler",
-		importer: () => import("./queries-Ctoj2V2E.mjs")
+		importer: () => import("./queries-CJm0LBsl.mjs")
 	},
 	"f02fcd197bdd92dee70be7603963f1e133990bb6ad49dc47ee80efea7152b19f": {
 		functionName: "getPlayerGameLog_createServerFn_handler",
@@ -1631,7 +1631,7 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./router-DwHeBM68.mjs").then((n) => n.t),
+		import("./router-iInH68LW.mjs").then((n) => n.t),
 		import("./start-5Z2QO8AU.mjs"),
 		import("./empty-plugin-adapters-D9UWiqvJ.mjs")
 	]);

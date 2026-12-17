@@ -6,6 +6,7 @@ import { predictMatchup } from "./model";
 import { POS_SQL_ARRAY, TALENT_UNITS_JOIN } from "./positions.ts";
 import { SIZE_UNITS_JOIN } from "./size-groups";
 import { kickoffCivilYmd } from "./chicago";
+import { MATCHUP_GAME_ORDER } from "./matchup-game";
 import { fcsScheduleGamesForDate, mergeFcsScheduleGames, sortScheduleGames } from "./fcs-stubs";
 import { compositeClassAvg } from "./recruiting";
 import { SEASON_RECORD_JOIN } from "./season-record";
@@ -618,7 +619,7 @@ async function fetchMatchupGame(sql: Awaited<ReturnType<typeof getSql>>, homeSlu
      join rankings hr on hr.team_id = ht.id and hr.season = 2026 and hr.week = 0
      join rankings ar on ar.team_id = at.id and ar.season = 2026 and ar.week = 0
      where (ht.slug = $1 and at.slug = $2) or (ht.slug = $2 and at.slug = $1)
-     order by g.kickoff_date
+     ${MATCHUP_GAME_ORDER}
      limit 1`,
     [homeSlug, awaySlug],
   );

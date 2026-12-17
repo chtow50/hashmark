@@ -66,6 +66,9 @@ function toScheduleRow(teamSlug: string, g: ScheduleGame): TeamScheduleRow {
     awayScore: g.awayScore,
     isFcs: false,
     game: g,
+    // Kick and TV live on the games row (bowls: migration 0129). Without these the team-hub row showed a date only.
+    kickoffAt: g.kickoffAt ?? null,
+    tv: g.tv ?? null,
   };
 }
 
