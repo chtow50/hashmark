@@ -233,3 +233,20 @@ describe("Week 16 San Juan Bowl FINAL (0133)", () => {
     assert.doesNotMatch(header, /\b401\d{6,}\b/);
   });
 });
+
+describe("Week 16 Friday bowl + CFP first-round FINALs (0134)", () => {
+  const sql34 = readFileSync(join(root, "migrations/0134_week16_friday_bowl_cfp_finals.sql"), "utf8");
+  const games34: [string, string, number, number][] = [["florida-atlantic","uconn",17,42],["alabama","cincinnati",37,27],["byu","indiana",31,21]];
+
+  it("stamps scores+status only, with the exact home/away orientation", () => {
+    assert.equal((sql34.match(/update games/g) ?? []).length, 3);
+    assert.equal((sql34.match(/g\.week = 16/g) ?? []).length, 3);
+    for (const [h, a, hs, as] of games34) {
+      assert.ok(sql34.includes(`home_score = ${hs},\n    away_score = ${as}\n`));
+      assert.ok(sql34.includes(`and h.slug = '${h}' and a.slug = '${a}';`));
+    }
+    assert.doesNotMatch(sql34, /kickoff_at|vegas_spread|vegas_total|\btv\s*=|hx_rating|win_title|make_field|lock_/);
+    const header = sql34.split(/update games/i)[0] ?? "";
+    assert.doesNotMatch(header, /\b401\d{6,}\b/);
+  });
+});
